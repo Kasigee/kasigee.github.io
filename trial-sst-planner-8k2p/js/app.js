@@ -251,6 +251,13 @@ window.initUNEPlannerApp = function () {
     const c = getCurrentCourse();
     if (!state.savedPlansByCourse[c.code]) {
       const fresh = Engine.createDefaultPlan(c, DATA);
+      if (typeof Engine.getDefaultT3Strategy === "function") {
+        const defT3 = Engine.getDefaultT3Strategy(c, DATA);
+        if (defT3 === "none" || defT3 === "spread" || defT3 === "accelerate") {
+          fresh.t3Strategy = defT3;
+          fresh.includeT3InAuto = defT3 !== "none";
+        }
+      }
       fresh.hasUserEdits = false;
       state.savedPlansByCourse[c.code] = fresh;
     }
@@ -1724,7 +1731,7 @@ window.initUNEPlannerApp = function () {
     hdr.innerHTML = `
       <div class="brand-group">
         <button class="une-brand-btn" id="btn-brand-home" title="Browse all ${DATA.meta.counts.courses} UNE 2027 Courses">
-          <img class="une-logo-img" src="assets/une-logo.png?v=2027.12" alt="University of New England" width="46" height="46" />
+          <img class="une-logo-img" src="assets/une-logo.png?v=2027.13" alt="University of New England" width="46" height="46" />
           <div class="une-brand-text">
             <span class="une-brand-name">University of New England</span>
             <span class="une-brand-sub">2027 Course &amp; Unit Planner</span>
@@ -3190,6 +3197,36 @@ window.initUNEPlannerApp = function () {
     } else if (state.sidebarTab === "requirements") {
       bodyHtml = buckets
         .map((b) => {
+          if (b.isMissingAosPrompt) {
+            const selId = b.aosSelectorId || "sel-major-1";
+            const groupId = b.aosGroupId || "";
+            const roleLbl =
+              b.aosRoleLabel ||
+              (b.category === "major2" ? "2nd Major" : b.category === "minor" ? "Minor / Stream" : "Major");
+            const cpText = b.cpMin ? `0 / ${b.cpMin} CP` : "Not selected";
+            return `
+              <div class="bucket-card req-bucket missing-aos" data-missing-aos-bucket="${esc(b.id)}">
+                <div class="bucket-header missing-aos-header">
+                  <div class="bucket-title-row">
+                    <span class="cat-dot" style="background:${CAT_COLORS[b.category] || "var(--warn)"};"></span>
+                    <span style="overflow:hidden;text-overflow:ellipsis;">${esc(b.title)}</span>
+                  </div>
+                  <span class="badge-mini badge-action-req">Action Required</span>
+                </div>
+                <div class="bucket-body">
+                  <div class="bucket-desc" style="margin-bottom:8px;">
+                    <strong>${esc(cpText)}</strong> · ${esc(
+              b.description || `Select your required ${roleLbl} in the configuration bar above to load its prescribed units.`
+            )}
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary" data-focus-aos="${esc(selId)}" data-focus-aos-group="${esc(groupId)}">
+                    Select ${esc(roleLbl)} ↑
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
           const isCollapsed = !!state.collapsedBuckets[b.id];
           const cpLabel =
             b.cpMin && b.cpMax && b.cpMin !== b.cpMax
@@ -3518,6 +3555,59 @@ window.initUNEPlannerApp = function () {
       };
     });
 
+    sb.querySelectorAll("[data-focus-aos]").forEach((btn) => {
+      btn.onclick = () => {
+        const selId = btn.dataset.focusAos || "sel-major-1";
+        const grpId = btn.dataset.focusAosGroup || "";
+        if (isTabletViewport() && state.tabletDrawerOpen) {
+          state.tabletDrawerOpen = false;
+          syncResponsiveClasses();
+        }
+        if (isMobileViewport()) {
+          state.mobilePane = "plan";
+          state.mobileConfigOpen = true;
+          syncResponsiveClasses();
+          const ribbonEl = document.getElementById("config-ribbon");
+          if (ribbonEl) ribbonEl.classList.add("open-mobile");
+          const mobTog = document.getElementById("btn-mobile-config-toggle");
+          if (mobTog && mobTog.querySelector("span:last-child")) {
+            mobTog.querySelector("span:last-child").textContent = "Hide ▴";
+          }
+        }
+        let targetEl = document.getElementById(selId);
+        if (!targetEl && grpId) {
+          const dynSelects = document.querySelectorAll("#config-ribbon select[data-dyn-aos]");
+          for (const s of dynSelects) {
+            if (s.dataset.dynAos === grpId) {
+              targetEl = s;
+              break;
+            }
+          }
+        }
+        if (!targetEl) {
+          targetEl =
+            document.getElementById("sel-major-1") ||
+            document.getElementById("sel-major-2") ||
+            document.getElementById("sel-minor") ||
+            document.querySelector("#config-ribbon select[data-dyn-aos]");
+        }
+        if (targetEl) {
+          try {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          } catch (_) {}
+          try {
+            targetEl.focus();
+          } catch (_) {}
+          targetEl.classList.remove("config-highlight-pulse");
+          void targetEl.offsetWidth;
+          targetEl.classList.add("config-highlight-pulse");
+          setTimeout(() => {
+            if (targetEl) targetEl.classList.remove("config-highlight-pulse");
+          }, 1900);
+        }
+      };
+    });
+
     const jumpBtn = document.getElementById("btn-jump-catalog");
     if (jumpBtn) {
       jumpBtn.onclick = () => {
@@ -3720,6 +3810,41 @@ window.initUNEPlannerApp = function () {
     `;
   }
 
+  function renderOfferingCycleBadge(u, cycleInfo) {
+    const cyc = (cycleInfo && cycleInfo.cycle) || u?.offeringCycle;
+    if (!cyc) return "";
+    const note = (cycleInfo && cycleInfo.note) || u?.offeringCycleNote || "";
+    const offCycle = Boolean(cycleInfo && cycleInfo.offCycle);
+    const label =
+      cyc === "even"
+        ? "🔁 Even Years"
+        : cyc === "odd"
+        ? "🔁 Odd Years"
+        : "🔁 Alternate Years";
+    const tip =
+      note ||
+      (cyc === "even"
+        ? "Offered in even-numbered years (e.g. 2028, 2030) — confirm offering with your Course Coordinator"
+        : cyc === "odd"
+        ? "Offered in odd-numbered years (e.g. 2027, 2029) — confirm offering with your Course Coordinator"
+        : "Offered in alternating years — confirm offering with your Course Coordinator");
+    return `<span class="badge-mini badge-cycle${offCycle ? " is-off-cycle" : ""}" title="${esc(tip)}">${label}</span>`;
+  }
+
+  function renderPrereqNoticeBadge(item) {
+    if (!item || !item.requiresPrereqNotice) return "";
+    const label = item.unmetPrereqSummary
+      ? String(item.unmetPrereqSummary).replace(/^Requires\s+/i, "Needs pre-req: ")
+      : Array.isArray(item.unmetPrereqCodes) && item.unmetPrereqCodes.length
+      ? `Needs pre-req: ${item.unmetPrereqCodes.slice(0, 3).join(" / ")}`
+      : "Needs pre-req";
+    const tip =
+      item.prereqReason ||
+      item.unmetPrereqSummary ||
+      "Prerequisite is not yet placed in an earlier trimester — you can still pick this unit and place the prerequisite earlier.";
+    return `<span class="badge-mini badge-prereq-notice" title="${esc(tip)}">⚠ ${esc(label)}</span>`;
+  }
+
   function renderSlotSwapCard(item, plan, slotEval) {
     const u = item.unit;
     const targetYr = state.targetSlot
@@ -3728,7 +3853,7 @@ window.initUNEPlannerApp = function () {
     const swapShort = item.swapPlaceholderShort || item.swapPlaceholderLabel || "Elective";
     const swapTip = `Places ${item.code} in Year ${slotEval.yearNum} T${item.siblingTri} and moves your T${item.siblingTri} ${swapShort} slot to T${slotEval.triNum}`;
     return `
-      <div class="pool-unit swap-unit-card ${item.majorRequiredBy ? "major-req" : ""}" draggable="true" data-drag-pool-code="${esc(item.code)}">
+      <div class="pool-unit swap-unit-card ${item.majorRequiredBy ? "major-req" : ""} ${item.requiresPrereqNotice ? "has-prereq-notice" : ""}" draggable="true" data-drag-pool-code="${esc(item.code)}">
         <div class="pool-unit-top">
           <button class="unit-code-link" data-inspect-unit="${esc(item.code)}">${esc(item.code)} · ${esc(u.cp ?? 6)} CP</button>
           <button class="btn btn-sm btn-swap-add" data-swap-add="${esc(item.code)}|${item.siblingTri}|${esc(item.swapPlaceholderId)}" title="${esc(swapTip)}">Swap &amp; Add →</button>
@@ -3737,6 +3862,7 @@ window.initUNEPlannerApp = function () {
         <div class="pool-unit-meta">
           <div class="tri-pills">
             <span class="badge-mini badge-swap-tri" title="${esc(swapTip)}">↔ T${item.siblingTri} · Swaps with ${esc(swapShort)}</span>
+            ${renderPrereqNoticeBadge(item)}
             <span class="badge-mini" style="${
               item.inCoursePool
                 ? "background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary-border);"
@@ -3745,6 +3871,7 @@ window.initUNEPlannerApp = function () {
             ${item.helpsLevelMin ? `<span class="badge-mini" style="background:var(--cat-major1-bg);color:var(--cat-major1);border:1px solid var(--cat-major1);">L${esc(u.level)} Target</span>` : ""}
             ${renderIntensiveBadgeMini(u, item.siblingTri, plan?.preferredMode, targetYr)}
             ${u.yearLong ? `<span class="badge-mini badge-yearlong">Year-Long</span>` : ""}
+            ${renderOfferingCycleBadge(u)}
             ${item.modeWarning ? `<span class="badge-mini badge-intensive">${esc(item.modeWarning)}</span>` : ""}
           </div>
           <div class="tri-pills">${renderUnitTrimesterPills(u, item.siblingTri)}</div>
@@ -3865,7 +3992,7 @@ window.initUNEPlannerApp = function () {
       ? state.targetSlot.planYear || getPlanYear(plan?.years?.[state.targetSlot.yearIdx], state.targetSlot.yearIdx)
       : 2027;
     return `
-      <div class="pool-unit ${item.majorRequiredBy ? "major-req" : ""}" draggable="true" data-drag-pool-code="${esc(item.code)}">
+      <div class="pool-unit ${item.majorRequiredBy ? "major-req" : ""} ${item.requiresPrereqNotice ? "has-prereq-notice" : ""}" draggable="true" data-drag-pool-code="${esc(item.code)}">
         <div class="pool-unit-top">
           <button class="unit-code-link" data-inspect-unit="${esc(item.code)}">${esc(item.code)} · ${esc(u.cp ?? 6)} CP</button>
           <button class="btn btn-sm btn-primary" data-add-unit="${esc(item.code)}">Select →</button>
@@ -3873,6 +4000,7 @@ window.initUNEPlannerApp = function () {
         <div class="pool-unit-title">${esc(u.title)}</div>
         <div class="pool-unit-meta">
           <div class="tri-pills">
+            ${renderPrereqNoticeBadge(item)}
             <span class="badge-mini" style="${
               item.inCoursePool
                 ? "background:var(--primary-soft);color:var(--primary);border:1px solid var(--primary-border);"
@@ -3881,6 +4009,7 @@ window.initUNEPlannerApp = function () {
             ${item.helpsLevelMin ? `<span class="badge-mini" style="background:var(--cat-major1-bg);color:var(--cat-major1);border:1px solid var(--cat-major1);">L${esc(u.level)} Target</span>` : ""}
             ${renderIntensiveBadgeMini(u, targetTri, plan?.preferredMode, targetYr)}
             ${u.yearLong ? `<span class="badge-mini badge-yearlong">Year-Long</span>` : ""}
+            ${renderOfferingCycleBadge(u)}
             ${item.modeWarning ? `<span class="badge-mini badge-intensive">${esc(item.modeWarning)}</span>` : ""}
           </div>
           <div class="tri-pills">${renderUnitTrimesterPills(u, targetTri)}</div>
@@ -3955,6 +4084,7 @@ window.initUNEPlannerApp = function () {
             ${renderUnitTrimesterPills(u)}
             ${renderIntensiveBadgeMini(u, null, plan?.preferredMode, 2027)}
             ${u.yearLong ? `<span class="badge-mini badge-yearlong">Year-Long</span>` : ""}
+            ${renderOfferingCycleBadge(u)}
             ${reqByMajors ? `<span class="badge-mini badge-major-req">Req: ${esc(reqByMajors.join(", "))}</span>` : ""}
             ${!reqByMajors && choiceMajors.length ? `<span class="badge-mini badge-major-req">Choice: ${esc(choiceMajors[0])}</span>` : ""}
           </div>
@@ -4287,7 +4417,10 @@ window.initUNEPlannerApp = function () {
     const yearsHtml = (plan.years || [])
       .map((yr, yIdx) => {
         const planYear = getPlanYear(yr, yIdx);
-        const yrTotalCp = [1, 2, 3].reduce((s, t) => s + (report.trimesterLoads[`${yIdx}_${t}`]?.cp || 0), 0);
+        const yrTotalCp = [1, 2, 3].reduce((s, t) => {
+          const tl = report.trimesterLoads[`${yIdx}_${t}`];
+          return s + (tl ? (tl.effCp !== undefined ? tl.effCp : tl.cp || 0) : 0);
+        }, 0);
         return `
           <div class="year-card">
             <div class="year-header">
@@ -4303,6 +4436,7 @@ window.initUNEPlannerApp = function () {
               ${[1, 2, 3]
                 .map((tNum) => {
                   const slots = yr.trimesters[tNum] || [];
+                  const contSlots = (report.continuationSlotsByTri && report.continuationSlotsByTri[`${yIdx}_${tNum}`]) || [];
                   const tLoad = report.trimesterLoads[`${yIdx}_${tNum}`] || { cp: 0, intensives: 0 };
                   const isFutureYear = Boolean(tLoad.isFutureYear !== undefined ? tLoad.isFutureYear : planYear > 2027);
                   const isTarget =
@@ -4323,13 +4457,16 @@ window.initUNEPlannerApp = function () {
                     .join(" | ");
                   const maxTriLoad = tLoad.maxLoad || (plan.studyLoad === "Part-time" ? 12 : 24);
                   const effCp = tLoad.effCp !== undefined ? tLoad.effCp : tLoad.cp;
+                  const freeCp = Math.max(0, maxTriLoad - effCp);
+                  const isTriAtCap = effCp >= maxTriLoad;
                   const isOverloaded = tLoad.isOverloaded !== undefined ? Boolean(tLoad.isOverloaded) : effCp > maxTriLoad;
-                  const loadTip =
-                    effCp !== tLoad.cp
-                      ? `${tLoad.cp} CP enrolled (${effCp} CP effective load${
-                          tLoad.carryOverCp ? `, incl. +${tLoad.carryOverCp} CP year-long carry-over` : ""
-                        }; max ${maxTriLoad} CP)`
-                      : `${tLoad.cp} CP (standard max ${maxTriLoad} CP)`;
+                  const loadTip = tLoad.yearLongSplitSummary
+                    ? `${effCp} / ${maxTriLoad} CP this trimester (${tLoad.yearLongSplitSummary})`
+                    : effCp !== tLoad.cp
+                    ? `${effCp} / ${maxTriLoad} CP effective load (${tLoad.cp} CP enrolled${
+                        tLoad.carryOverCp ? `, incl. +${tLoad.carryOverCp} CP year-long continuation` : ""
+                      }; standard max ${maxTriLoad} CP)`
+                    : `${effCp} / ${maxTriLoad} CP (standard max ${maxTriLoad} CP)`;
 
                   let intensivePillHtml = "";
                   if (tLoad.intensives > 0) {
@@ -4351,13 +4488,34 @@ window.initUNEPlannerApp = function () {
                   if (tNum === 3) {
                     t3ColCls =
                       t3Strat === "none"
-                        ? `is-t3 t3-off${slots.length === 0 ? " is-empty" : ""}`
+                        ? `is-t3 t3-off${slots.length === 0 && contSlots.length === 0 ? " is-empty" : ""}`
                         : t3Strat === "accelerate"
                         ? "is-t3 t3-active-fast"
                         : "is-t3 t3-active-spread";
                     t3TagHtml = `<span class="tri-t3-tag is-${t3Key}">${esc(t3Key === "off" ? "Optional" : T3_PILL_LABELS[t3Key])}</span>`;
                   }
-                  const loadCls = isOverloaded ? "overload" : effCp >= maxTriLoad ? "is-full" : tLoad.cp > 0 ? "is-light" : "";
+                  const loadCls = isOverloaded ? "overload" : effCp >= maxTriLoad ? "is-full" : effCp > 0 ? "is-light" : "";
+
+                  const triFooterHtml = isTriAtCap
+                    ? `<div class="tri-cap-full no-print${isTarget ? " is-picking" : ""}">
+                         <span class="tri-cap-label">${
+                           isOverloaded
+                             ? `⚠ Overloaded (${effCp} / ${maxTriLoad} CP)`
+                             : `✓ Full load (${effCp} / ${maxTriLoad} CP)`
+                         }</span>
+                         <button type="button" class="btn-tri-overload" data-pick-target="${yIdx}_${tNum}" title="Open unit picker for 0 CP practicums or manual overload">
+                           ${isTarget ? "🎯 Picking…" : "+ 0 CP / Overload"}
+                         </button>
+                       </div>`
+                    : `<div class="tri-empty-drop no-print" data-pick-target="${yIdx}_${tNum}">
+                         ${
+                           isTarget
+                             ? "🎯 Picking unit…"
+                             : tNum === 3 && t3Strat === "none" && slots.length === 0 && contSlots.length === 0
+                             ? `+ Optional T3 (${freeCp} CP free)`
+                             : `+ Pick unit (${freeCp} CP free)`
+                         }
+                       </div>`;
 
                   return `
                     <div class="tri-col ${t3ColCls} ${isTarget ? "target-active" : ""} ${mobHidden ? "mobile-hidden-tri" : ""}"
@@ -4388,7 +4546,7 @@ window.initUNEPlannerApp = function () {
                               : ""
                           }
                         </div>
-                        <span class="tri-load-badge ${loadCls}" title="${esc(loadTip)}">${tLoad.cp} CP</span>
+                        <span class="tri-load-badge ${loadCls}" title="${esc(loadTip)}">${effCp} / ${maxTriLoad} CP</span>
                       </div>
                       <div class="tri-slots">
                         ${slots
@@ -4396,9 +4554,10 @@ window.initUNEPlannerApp = function () {
                             renderBoardSlot(slot, yIdx, tNum, plan, report, bucketMap, attributedBucketByCode, t3PlacedByAuto ? t3Ta.status : "")
                           )
                           .join("")}
-                        <div class="tri-empty-drop no-print" data-pick-target="${yIdx}_${tNum}">
-                          ${isTarget ? "🎯 Picking unit…" : tNum === 3 && t3Strat === "none" && slots.length === 0 ? "+ Optional T3: tap or drop a unit" : "+ Tap to pick eligible unit"}
-                        </div>
+                        ${contSlots
+                          .map((cs) => renderContinuationCard(cs, yIdx, tNum, plan, report, bucketMap))
+                          .join("")}
+                        ${triFooterHtml}
                       </div>
                     </div>
                   `;
@@ -4410,6 +4569,13 @@ window.initUNEPlannerApp = function () {
       })
       .join("");
 
+    const hasFutureYears = (plan.years || []).some((yr, i) => getPlanYear(yr, i) > 2027);
+    const blinkingNoteHtml = hasFutureYears
+      ? `<div class="blinking-disclaimer-note">
+           ℹ <strong>Multi-year note:</strong> Some disciplines rotate ('blink') units across alternating years not recorded in the Handbook — confirm future-year (2028+) availability with your Course Coordinator.
+         </div>`
+      : "";
+
     const footerControls = `
       <div class="no-print" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <button class="btn" id="btn-add-year">+ Add Year ${(plan.years?.length || 0) + 1}</button>
@@ -4417,7 +4583,7 @@ window.initUNEPlannerApp = function () {
       </div>
     `;
 
-    board.innerHTML = renderT3BannerHtml(course, plan, t3Preview) + progressHtml + emptyWelcome + mobileTriBar + yearsHtml + footerControls;
+    board.innerHTML = renderT3BannerHtml(course, plan, t3Preview) + progressHtml + emptyWelcome + mobileTriBar + yearsHtml + blinkingNoteHtml + footerControls;
 
     const jumpNextPh = document.getElementById("btn-jump-next-placeholder");
     if (jumpNextPh && openPlaceholders.length > 0) {
@@ -4566,8 +4732,326 @@ window.initUNEPlannerApp = function () {
       };
     });
 
+    board.querySelectorAll("[data-suggest-prereq]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const [uCode, yIdxStr, tNumStr] = (btn.dataset.suggestPrereq || "").split("|");
+        if (uCode) openPrereqSuggestModal(uCode, Number(yIdxStr), Number(tNumStr));
+      };
+    });
+
+    board.querySelectorAll("[data-yl-continuation]").forEach((card) => {
+      card.onclick = (e) => {
+        if (e.target && e.target.closest && e.target.closest("button")) return;
+        const code = card.dataset.ylContinuation;
+        if (code) openUnitModal(code);
+      };
+    });
+
     bindUnitTriggers(board, plan);
     bindDropZones(board, plan);
+  }
+
+  function renderContinuationCard(cont, yIdx, tNum, plan, report, bucketMap) {
+    const u = cont.unit || Engine.getUnit(cont.code, DATA, plan.customUnits);
+    const bInfo = cont.bucketInfo || getUnitBucketInfo(cont.code, report, bucketMap);
+    const cat = safeCat(bInfo?.category);
+    const roleLbl = bInfo?.badgeRole || CAT_LABELS[cat] || "Unit";
+    const startRef = `Y${cont.startYearNum || (cont.startYearIdx || 0) + 1} T${cont.startTri || 1}`;
+    const partCp = cont.partCp ?? Math.ceil((cont.totalCp ?? u?.cp ?? 6) / Math.max(2, cont.totalParts || 2));
+    const totalCp = cont.totalCp ?? u?.cp ?? 6;
+    return `
+      <div class="slot-card yl-continuation cat-${cat}"
+           data-yl-continuation="${esc(cont.code)}"
+           data-yl-source="${cont.startYearIdx ?? 0}|${cont.startTri ?? 1}|${esc(cont.sourceSlotId || "")}"
+           data-unit-code="${esc(cont.code)}"
+           title="Year-Long continuation from ${esc(startRef)} (${partCp} CP this trimester / ${totalCp} CP total — edit or move from ${esc(startRef)})">
+        <div class="slot-top">
+          <button class="unit-code-link" data-inspect-unit="${esc(cont.code)}">
+            ${esc(cont.code)} <span style="font-weight:500;color:var(--text-subtle);">· ${esc(partCp)} CP this tri</span>
+          </button>
+          <span class="badge-mini badge-yl-cont">Part ${esc(cont.partNum || 2)} of ${esc(cont.totalParts || 2)}</span>
+        </div>
+        <div class="slot-title">${esc(u ? u.title : cont.code)}</div>
+        <div class="slot-footer">
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+            <span class="cat-tag cat-${cat}" title="${esc(bInfo?.bucketTitle || roleLbl)}">${esc(roleLbl)}</span>
+            <span class="badge-mini badge-yearlong">Year-Long cont. from ${esc(startRef)}</span>
+          </div>
+          <span style="font-size:10.5px;color:var(--text-subtle);font-weight:600;">${esc(totalCp)} CP total</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function isPrereqDiagnosticMessage(msg, unmetWarnSet) {
+    if (!msg) return false;
+    if (unmetWarnSet && unmetWarnSet.has(msg)) return true;
+    const s = String(msg);
+    if (/co-?requisite|restricted|incompatible|not offered|overload|excluded/i.test(s)) return false;
+    return /^(Missing prerequisite|Prerequisite not satisfied|Required units not satisfied|Requires\s+(?:at\s+least|\d+\s*cp|completion))/i.test(s);
+  }
+
+  function openPrereqSuggestModal(unitCode, yearIdx, triNum) {
+    const course = getCurrentCourse();
+    const plan = getCurrentPlan();
+    const u = Engine.getUnit(unitCode, DATA, plan.customUnits);
+    if (!u) return;
+
+    const sug =
+      typeof Engine.suggestPrereqPlacements === "function"
+        ? Engine.suggestPrereqPlacements(unitCode, yearIdx, triNum, course, plan, DATA)
+        : null;
+
+    if (!sug) {
+      openUnitModal(unitCode);
+      return;
+    }
+
+    const groups = Array.isArray(sug.groups) ? sug.groups : [];
+    const targetYrNum = sug.targetYearNum || plan.years[yearIdx]?.yearNum || yearIdx + 1;
+    const targetLbl = sug.targetLabel || `Year ${targetYrNum} · Trimester ${triNum}`;
+
+    const groupsHtml = groups.length
+      ? `<div class="prereq-suggest-list">
+          ${groups
+            .map((grp) => {
+              const opts = Array.isArray(grp.options) ? grp.options : [];
+              const depthTag =
+                grp.chainDepth && grp.chainDepth > 0 && grp.forUnit
+                  ? `<span class="badge-mini" style="background:var(--surface-alt);color:var(--text-subtle);border:1px solid var(--border);">Needed for ${esc(grp.forUnit)}</span>`
+                  : "";
+              const orTag = grp.isOrGroup
+                ? `<span class="badge-mini badge-prereq-notice">Choose 1</span>`
+                : "";
+              const rowsHtml = opts
+                .map((opt, oIdx) => {
+                  const optU = Engine.getUnit(opt.code, DATA, plan.customUnits);
+                  const tris = Array.isArray(opt.offeredTris) && opt.offeredTris.length
+                    ? opt.offeredTris.map((t) => `<span class="tri-pill active-tri">T${t}</span>`).join("")
+                    : optU
+                    ? renderUnitTrimesterPills(optU)
+                    : "";
+                  const sugYrNum = opt.suggestedYearNum || (opt.suggestedYearIdx != null ? opt.suggestedYearIdx + 1 : null);
+                  const sugPlanYr = opt.suggestedPlanYear || (opt.suggestedYearIdx != null ? getPlanYear(plan.years[opt.suggestedYearIdx], opt.suggestedYearIdx) : null);
+                  const canPlace = Boolean(opt.canAutoPlace && opt.suggestedYearIdx != null && opt.suggestedTriNum != null);
+                  const actionVerb = opt.alreadyPlannedAt ? "Move" : "Place";
+                  const btnLabel = canPlace
+                    ? `${actionVerb} ${opt.code} in Y${sugYrNum} T${opt.suggestedTriNum}`
+                    : "";
+                  const detailLine = canPlace
+                    ? `Recommended: <strong>Year ${sugYrNum}${sugPlanYr ? ` (${sugPlanYr})` : ""} · Trimester ${opt.suggestedTriNum}</strong>${
+                        opt.replacePlaceholderLabel ? ` (fills ${esc(opt.replacePlaceholderLabel)})` : ""
+                      }${opt.alreadyPlannedAt ? ` · currently in ${esc(opt.alreadyPlannedAt)}` : ""}`
+                    : esc(opt.note || (opt.alreadyPlannedAt ? `Already planned in ${opt.alreadyPlannedAt} — move it earlier or move ${unitCode} later.` : "No earlier open slot available."));
+                  return `
+                    ${grp.isOrGroup && oIdx > 0 ? `<div class="prereq-suggest-or"><span>OR</span></div>` : ""}
+                    <div class="prereq-suggest-row">
+                      <div style="min-width:0;flex:1;">
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          <button type="button" class="unit-code-link" data-jump-unit="${esc(opt.code)}">${esc(opt.code)} · ${esc(opt.cp ?? optU?.cp ?? 6)} CP</button>
+                          <div class="tri-pills">${tris}</div>
+                        </div>
+                        <div style="font-size:12px;font-weight:600;color:var(--text);margin-top:2px;">${esc(opt.title || optU?.title || opt.code)}</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${detailLine}</div>
+                        ${canPlace && opt.note ? `<div style="font-size:11px;color:var(--text-subtle);margin-top:2px;">${esc(opt.note)}</div>` : ""}
+                      </div>
+                      <div style="flex-shrink:0;">
+                        ${
+                          canPlace
+                            ? `<button type="button" class="btn btn-sm btn-primary" data-place-prereq="${esc(opt.code)}|${opt.suggestedYearIdx}|${opt.suggestedTriNum}|${esc(opt.replacePlaceholderId || "")}">${esc(btnLabel)}</button>`
+                            : `<button type="button" class="btn btn-sm btn-soft" data-jump-unit="${esc(opt.code)}">View unit →</button>`
+                        }
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("");
+
+              return `
+                <div class="prereq-suggest-group">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                    <span class="config-label">${esc(grp.label || "Missing Prerequisite")}</span>
+                    <div style="display:flex;gap:4px;align-items:center;">${orTag}${depthTag}</div>
+                  </div>
+                  ${rowsHtml}
+                </div>
+              `;
+            })
+            .join("")}
+        </div>`
+      : `<div style="font-size:12.5px;color:var(--text-muted);padding:8px 0;">${esc(sug.summary || "Check prerequisite requirements in the Unit Handbook.")}</div>`;
+
+    const cpHintHtml = sug.cpHint
+      ? `<div class="slot-msg info" style="font-size:12px;">ℹ ${esc(sug.cpHint)}</div>`
+      : "";
+
+    const mts = sug.moveTargetSuggestion;
+    const moveTargetHtml =
+      mts && mts.yearIdx != null && mts.triNum != null
+        ? `<div class="prereq-suggest-group" style="border-style:dashed;">
+             <div class="prereq-suggest-row">
+               <div style="min-width:0;flex:1;">
+                 <div style="font-weight:700;font-size:12.5px;">Or move ${esc(unitCode)} later</div>
+                 <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${esc(
+                   mts.note || `Moving ${unitCode} to Year ${mts.yearNum || mts.yearIdx + 1} · Trimester ${mts.triNum} creates earlier room for prerequisites.`
+                 )}</div>
+               </div>
+               <button type="button" class="btn btn-sm btn-soft" id="btn-prereq-move-target" data-move-target="${mts.yearIdx}|${mts.triNum}|${esc(mts.replacePlaceholderId || "")}">
+                 Move ${esc(unitCode)} → Y${esc(mts.yearNum || mts.yearIdx + 1)} T${esc(mts.triNum)}
+               </button>
+             </div>
+           </div>`
+        : "";
+
+    openModal(
+      `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+         <span class="course-code-pill teal">${esc(unitCode)}</span>
+         <span style="font-weight:800;font-size:15px;">Pre-Requisite Placement Guide</span>
+       </div>
+       <div style="font-size:12px;color:var(--text-subtle);margin-top:2px;">${esc(u.title)} · Scheduled in ${esc(targetLbl)}</div>`,
+      `
+        ${sug.summary ? `<div style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">${esc(sug.summary)}</div>` : ""}
+        ${cpHintHtml}
+        ${groupsHtml}
+        ${moveTargetHtml}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-sm" id="btn-prereq-open-unit">📖 Open ${esc(unitCode)} Details</button>
+          <button type="button" class="btn btn-sm btn-soft" id="btn-prereq-done">Done</button>
+        </div>
+      `,
+      (modal) => {
+        const doneBtn = modal.querySelector("#btn-prereq-done");
+        if (doneBtn) doneBtn.onclick = closeModal;
+        const openUnitBtn = modal.querySelector("#btn-prereq-open-unit");
+        if (openUnitBtn) openUnitBtn.onclick = () => openUnitModal(unitCode);
+
+        modal.querySelectorAll("[data-jump-unit]").forEach((b) => {
+          b.onclick = () => openUnitModal(b.dataset.jumpUnit);
+        });
+
+        modal.querySelectorAll("[data-place-prereq]").forEach((b) => {
+          b.onclick = () => {
+            const [pCode, pYStr, pTStr, phId] = (b.dataset.placePrereq || "").split("|");
+            const pY = Number(pYStr);
+            const pT = Number(pTStr);
+            const curPlan = getCurrentPlan();
+            const curCourse = getCurrentCourse();
+            if (!pCode || !Number.isFinite(pY) || !Number.isFinite(pT)) return;
+
+            while (curPlan.years.length <= pY) {
+              const n = curPlan.years.length + 1;
+              curPlan.years.push({
+                id: Engine.uid("yr"),
+                yearNum: n,
+                year: 2026 + n,
+                name: `Year ${n} (${2026 + n})`,
+                trimesters: { 1: [], 2: [], 3: [] },
+              });
+            }
+
+            const pUnit = Engine.getUnit(pCode, DATA, curPlan.customUnits);
+            // If already planned in a different trimester (e.g. too late), move that existing slot cleanly!
+            let movedSlot = null;
+            if (!pUnit?.repeatable) {
+              for (const yr of curPlan.years) {
+                for (const t of [1, 2, 3]) {
+                  const idx = (yr.trimesters[t] || []).findIndex((s) => s.type === "unit" && s.code === pCode);
+                  if (idx !== -1) {
+                    movedSlot = yr.trimesters[t].splice(idx, 1)[0];
+                    break;
+                  }
+                }
+                if (movedSlot) break;
+              }
+            }
+            const slotToPlace = movedSlot || { id: Engine.uid("u"), type: "unit", code: pCode };
+            const destSlots = curPlan.years[pY].trimesters[pT];
+            let replacedLbl = "";
+            if (phId) {
+              const phIdx = destSlots.findIndex((s) => s.id === phId);
+              if (phIdx !== -1) {
+                replacedLbl = destSlots[phIdx].label || "open slot";
+                if (state.targetSlot?.replaceSlotId === phId) exitSlotPicker();
+                destSlots[phIdx] = slotToPlace;
+              } else {
+                destSlots.push(slotToPlace);
+              }
+            } else {
+              destSlots.push(slotToPlace);
+            }
+
+            curPlan.hasUserEdits = true;
+            saveState();
+            renderAll({ resetSidebarScroll: false });
+
+            // Re-evaluate target unit to see whether all missing prereqs are now resolved or another chain step remains!
+            const nextRep = Engine.validatePlan(curCourse, curPlan, DATA);
+            const targetSlotObj = (curPlan.years[yearIdx]?.trimesters?.[triNum] || []).find(
+              (s) => s.type === "unit" && s.code === unitCode
+            );
+            const targetDiag = targetSlotObj ? nextRep.slotDiagnostics[targetSlotObj.id] : null;
+            const stillHasPrereq = Boolean(
+              targetDiag &&
+                (targetDiag.hasUnmetPrereqs ||
+                  (targetDiag.unmetPrereqWarnings && targetDiag.unmetPrereqWarnings.length > 0))
+            );
+            const placedYrNum = curPlan.years[pY]?.yearNum || pY + 1;
+            const verb = movedSlot ? "Moved" : "Placed";
+            if (stillHasPrereq) {
+              showToast(`${verb} ${pCode} in Y${placedYrNum} T${pT}${replacedLbl ? ` (filled ${replacedLbl})` : ""} — check remaining prerequisite(s).`, { tone: "info" });
+              openPrereqSuggestModal(unitCode, yearIdx, triNum);
+            } else {
+              closeModal();
+              showToast(`${verb} ${pCode} in Y${placedYrNum} T${pT} — prerequisites for ${unitCode} satisfied!`, { tone: "success" });
+            }
+          };
+        });
+
+        const moveTargetBtn = modal.querySelector("#btn-prereq-move-target");
+        if (moveTargetBtn) {
+          moveTargetBtn.onclick = () => {
+            const [toYStr, toTStr, phId] = (moveTargetBtn.dataset.moveTarget || "").split("|");
+            const toY = Number(toYStr);
+            const toT = Number(toTStr);
+            const curPlan = getCurrentPlan();
+            const fromSlots = curPlan.years[yearIdx]?.trimesters?.[triNum];
+            if (!fromSlots || !Number.isFinite(toY) || !Number.isFinite(toT)) return;
+            const idx = fromSlots.findIndex((s) => s.type === "unit" && s.code === unitCode);
+            if (idx === -1) return;
+            const [moved] = fromSlots.splice(idx, 1);
+            while (curPlan.years.length <= toY) {
+              const n = curPlan.years.length + 1;
+              curPlan.years.push({
+                id: Engine.uid("yr"),
+                yearNum: n,
+                year: 2026 + n,
+                name: `Year ${n} (${2026 + n})`,
+                trimesters: { 1: [], 2: [], 3: [] },
+              });
+            }
+            const destSlots = curPlan.years[toY].trimesters[toT];
+            if (phId) {
+              const phIdx = destSlots.findIndex((s) => s.id === phId);
+              if (phIdx !== -1) {
+                const swappedPh = destSlots[phIdx];
+                destSlots[phIdx] = moved;
+                fromSlots.push(swappedPh);
+              } else {
+                destSlots.push(moved);
+              }
+            } else {
+              destSlots.push(moved);
+            }
+            curPlan.hasUserEdits = true;
+            saveState();
+            closeModal();
+            renderAll({ resetSidebarScroll: false });
+            showToast(`Moved ${unitCode} → Y${curPlan.years[toY]?.yearNum || toY + 1} T${toT}.`, { tone: "success" });
+          };
+        }
+      }
+    );
   }
 
   function inferPlaceholderCategory(slot) {
@@ -4675,7 +5159,12 @@ window.initUNEPlannerApp = function () {
     const histClashes = diag.historicalIntensiveClashes || [];
     const intGuides = diag.intensiveGuides || [];
     const rollingInfos = diag.rollingStartInfos || [];
-    const statusCls = diag.errors.length ? "has-error" : diag.warnings.length || intClashes.length ? "has-warning" : "";
+    const unmetWarnSet = new Set(Array.isArray(diag.unmetPrereqWarnings) ? diag.unmetPrereqWarnings : []);
+    const hasClickablePrereq =
+      Boolean(diag.hasUnmetPrereqs || unmetWarnSet.size > 0) ||
+      (diag.warnings || []).some((m) => isPrereqDiagnosticMessage(m, unmetWarnSet));
+    const statusCls =
+      diag.errors.length || hasClickablePrereq ? "has-error" : diag.warnings.length || intClashes.length ? "has-warning" : "";
     const curFlatIdx = yIdx * 3 + (tNum - 1);
     const minFlatIdx = Math.max(0, (plan.commencingTrimester || 1) - 1);
     const disableMoveBack = curFlatIdx === 0 || curFlatIdx === minFlatIdx;
@@ -4686,6 +5175,30 @@ window.initUNEPlannerApp = function () {
       isMandatory ? "Required" : "Choice"
     }</span>`;
     const t3Cls = tNum === 3 && t3AutoStatus ? ` t3-moved${t3AutoStatus === "accelerated" ? " is-fasttrack" : ""}` : "";
+    const canSuggestPrereq = typeof Engine.suggestPrereqPlacements === "function";
+
+    const renderClickablePrereqBtn = (m) =>
+      `<button type="button" class="slot-msg err clickable-prereq" data-suggest-prereq="${esc(slot.code)}|${yIdx}|${tNum}" title="Click to see when to take the missing prerequisite(s) and place them in 1 click"><span>⛔ ${esc(
+        m
+      )}</span><span class="prereq-suggest-cta">↗ Suggest when to take</span></button>`;
+
+    const errorsHtml = (diag.errors || [])
+      .map((m) =>
+        canSuggestPrereq && isPrereqDiagnosticMessage(m, unmetWarnSet)
+          ? renderClickablePrereqBtn(m)
+          : `<div class="slot-msg err">⛔ ${esc(m)}</div>`
+      )
+      .join("");
+    const prereqWarningsHtml = (diag.warnings || [])
+      .filter((m) => isPrereqDiagnosticMessage(m, unmetWarnSet))
+      .map((m) =>
+        canSuggestPrereq ? renderClickablePrereqBtn(m) : `<div class="slot-msg err">⛔ ${esc(m)}</div>`
+      )
+      .join("");
+    const otherWarningsHtml = (diag.warnings || [])
+      .filter((m) => !isPrereqDiagnosticMessage(m, unmetWarnSet))
+      .map((m) => `<div class="slot-msg warn">⚠ ${esc(m)}</div>`)
+      .join("");
 
     return `
       <div class="slot-card cat-${cat} ${statusCls} ${kindCls}${t3Cls}" draggable="true" data-unit-code="${esc(slot.code)}" data-drag-board="${yIdx}|${tNum}|${esc(slot.id)}|${esc(slot.code)}"${
@@ -4707,15 +5220,17 @@ window.initUNEPlannerApp = function () {
             <span class="cat-tag cat-${cat}" title="${esc(bInfo.bucketTitle)}">${esc(bInfo.badgeRole)}</span>
             ${kindTag}
             ${u?.yearLong ? `<span class="badge-mini badge-yearlong">Year-Long</span>` : ""}
+            ${renderOfferingCycleBadge(u, diag.offeringCycleInfo)}
             ${renderBoardNoteChips(u)}
           </div>
           <div class="tri-pills">${u ? renderUnitTrimesterPills(u, tNum) : ""}</div>
         </div>
-        ${diag.errors.map((m) => `<div class="slot-msg err">⛔ ${esc(m)}</div>`).join("")}
+        ${errorsHtml}
+        ${prereqWarningsHtml}
         ${intClashes.map((m) => `<div class="slot-msg int-clash">⛔ ${esc(m)}</div>`).join("")}
         ${(diag.intensiveAlerts || []).map((m) => `<div class="slot-msg int-tba">🔴 ${esc(m)}</div>`).join("")}
         ${histClashes.map((m) => `<div class="slot-msg int-hist">ℹ ${esc(m)}</div>`).join("")}
-        ${diag.warnings.map((m) => `<div class="slot-msg warn">⚠ ${esc(m)}</div>`).join("")}
+        ${otherWarningsHtml}
         ${intGuides.map((m) => `<div class="slot-msg int-guide">📅 ${esc(m)}</div>`).join("")}
         ${rollingInfos.map((m) => `<div class="slot-msg rolling">🗓 ${esc(m)}</div>`).join("")}
         ${diag.infos.map((m) => `<div class="slot-msg info">ℹ ${esc(m)}</div>`).join("")}
@@ -5318,6 +5833,7 @@ window.initUNEPlannerApp = function () {
          <span style="font-weight:800;font-size:15.5px;">${esc(u.title)}</span>
          ${modalBucketInfo ? `<span class="cat-tag cat-${modalBucketInfo.category}" title="${esc(modalBucketInfo.bucketTitle)}">${esc(modalBucketInfo.badgeRole)}</span>` : ""}
          ${u.yearLong ? `<span class="badge-mini badge-yearlong">Year-Long</span>` : ""}
+         ${renderOfferingCycleBadge(u)}
          ${u.repeatable ? `<span class="badge-mini badge-int-cohort">Repeatable</span>` : ""}
          ${isRolling ? `<span class="badge-mini badge-rolling">🗓 Indicative from ${esc(u.rollingStartYear)}</span>` : ""}
        </div>
@@ -5327,7 +5843,7 @@ window.initUNEPlannerApp = function () {
           <div>
             ${
               plannedLoc && !u.repeatable
-                ? `<span style="color:var(--ok);font-weight:700;">✓ Planned in ${esc(plannedLoc)}${plannedYear ? ` (${plannedYear})` : ""}</span>`
+                ? `<span style="color:var(--ok);font-weight:700;">✓ Planned ${u.yearLong ? "starting " : "in "}${esc(plannedLoc)}${plannedYear ? ` (${plannedYear})` : ""}${u.yearLong ? " · Year-Long" : ""}</span>`
                 : isArchived
                 ? `<span style="color:var(--text-muted);font-weight:700;">${esc(Engine.getNoOfferingLabel(u))}</span>`
                 : `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -5373,6 +5889,15 @@ window.initUNEPlannerApp = function () {
               ? `<div class="slot-msg warn" style="margin-bottom:8px;">⚠ Trimester 3 is available to repeating students only (requires Head of School permission).</div>`
               : ""
           }
+          ${
+            u.offeringCycle
+              ? `<div class="slot-msg warn" style="margin-bottom:8px;">🔁 <strong>Alternating / Biennial Offering (${esc(
+                  u.offeringCycle === "even" ? "Even Years" : u.offeringCycle === "odd" ? "Odd Years" : "Alternate Years"
+                )}):</strong> ${esc(
+                  u.offeringCycleNote || "This unit rotates across alternating years — confirm availability for your target year."
+                )}</div>`
+              : ""
+          }
           ${renderUnitModalIntensiveBox(u, plan?.preferredMode, contextYear)}
           ${
             (u.offerings || []).length
@@ -5392,6 +5917,9 @@ window.initUNEPlannerApp = function () {
                     : esc(Engine.getNoOfferingLabel(u)) + "."
                 }</div>`
           }
+          <div class="blinking-disclaimer-note" style="margin-top:8px;">
+            ℹ Some disciplines rotate ('blink') units across alternating years not recorded in the Handbook — confirm future-year availability with your Course Coordinator.
+          </div>
         </div>
         ${
           (u.assessments || []).length
@@ -5796,6 +6324,13 @@ window.initUNEPlannerApp = function () {
           if (!ok) return;
           const snap = takeUndoSnapshot(course, current);
           const blank = Engine.createDefaultPlan(course, DATA);
+          if (typeof Engine.getDefaultT3Strategy === "function") {
+            const defT3 = Engine.getDefaultT3Strategy(course, DATA);
+            if (defT3 === "none" || defT3 === "spread" || defT3 === "accelerate") {
+              blank.t3Strategy = defT3;
+              blank.includeT3InAuto = defT3 !== "none";
+            }
+          }
           blank.hasUserEdits = false;
           state.savedPlansByCourse[course.code] = blank;
           exitSlotPicker();
@@ -6119,6 +6654,7 @@ window.initUNEPlannerApp = function () {
       "Intensive School dates or campus",
       "Auto-Plan sequence / T3 issue",
       "Trimester offering / missing unit",
+      "Blinking / Alternate-Year Unit",
       "Course / Major / Minor rule",
       "Mobile / Tablet / Search glitch",
       "General suggestion",
@@ -6251,7 +6787,7 @@ window.initUNEPlannerApp = function () {
             id: d.id || feedbackId(),
             email: d.email,
             sent: false,
-            appVersion: "v2027.12",
+            appVersion: "v2027.13",
             reviewer: reviewer || "Staff Tester",
             category,
             units,
