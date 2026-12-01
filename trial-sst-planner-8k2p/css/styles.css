@@ -4506,11 +4506,172 @@ html.dark .config-highlight-pulse {
   border-color: var(--warn-border);
 }
 
+/* ==========================================================================
+   v2027.15 — LOCKED-IN (SOLID GREEN) VS SWAPPABLE (DOTTED AMBER) BOARD VISUALS,
+              BOARD LEGEND STRIP, 1-CLICK SWAP BUTTON & COORDINATOR PATHWAY BANNER
+   ========================================================================== */
+:root {
+  --flex-locked: #256f3a;
+  --flex-locked-border: #8ec99a;
+  --flex-swap: #9a4a08;
+  --flex-swap-border: #d97706;
+  --flex-swap-bg: #fffaf0;
+}
+
+html.dark {
+  --flex-locked: #7ec845;
+  --flex-locked-border: rgba(149, 194, 54, 0.45);
+  --flex-swap: #fbbf24;
+  --flex-swap-border: #f59e0b;
+  --flex-swap-bg: rgba(245, 158, 11, 0.12);
+}
+
+/* Board Flexibility Legend Strip */
+.board-flex-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.flex-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.flex-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.flex-swatch.is-locked {
+  background: var(--surface-alt);
+  border: 1px solid var(--flex-locked-border);
+  border-left: 4px solid var(--flex-locked);
+}
+
+.flex-swatch.is-swappable {
+  background: var(--flex-swap-bg);
+  border: 1.5px dotted var(--flex-swap-border);
+  border-left: 3.5px dotted var(--flex-swap-border);
+}
+
+/* Concrete Unit Cards: Locked-In Pathway (Solid Green) vs Swappable Choice (Dotted Amber) */
+.slot-card.flex-locked:not(.has-error) {
+  border-top: 1px solid var(--flex-locked-border);
+  border-right: 1px solid var(--flex-locked-border);
+  border-bottom: 1px solid var(--flex-locked-border);
+  border-left: 4px solid var(--flex-locked);
+}
+
+.slot-card.flex-locked.has-warning:not(.has-error) {
+  border-top-color: var(--warn-border);
+  border-right-color: var(--warn-border);
+  border-bottom-color: var(--warn-border);
+}
+
+.slot-card.yl-continuation.flex-locked:not(.has-error) {
+  border-top-style: dashed;
+  border-right-style: dashed;
+  border-bottom-style: dashed;
+}
+
+.slot-card.flex-swappable:not(.has-error) {
+  border: 1.5px dotted var(--flex-swap-border);
+  border-left: 4px dotted var(--flex-swap-border);
+  background-image: none;
+}
+
+.slot-card.flex-swappable:not(.has-error):hover {
+  background-color: var(--flex-swap-bg);
+}
+
+.slot-card.is-swap-target,
+.slot-card.selected {
+  border-style: solid !important;
+  border-color: var(--info) !important;
+  background: var(--info-bg);
+  box-shadow: 0 0 0 2px var(--info-border);
+}
+
+/* Open choice placeholders share the matching dotted amber choice language */
+.slot-placeholder:not(.selected):not(.is-selected):not(.drop-swap-over) {
+  border-top: 1.5px dotted var(--flex-swap-border);
+  border-right: 1.5px dotted var(--flex-swap-border);
+  border-bottom: 1.5px dotted var(--flex-swap-border);
+}
+
+/* Compact 1-Click Swap Action Button on Swappable Concrete Unit Cards */
+.btn-swap-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  min-height: 22px;
+  border-radius: 5px;
+  border: 1px dashed var(--flex-swap-border);
+  background: var(--flex-swap-bg);
+  color: var(--flex-swap);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-swap-unit:hover {
+  background: var(--flex-swap);
+  border-style: solid;
+  border-color: var(--flex-swap);
+  color: #ffffff;
+}
+
+html.dark .btn-swap-unit:hover {
+  background: var(--flex-swap);
+  border-color: var(--flex-swap);
+  color: #11151b;
+}
+
+/* Coordinator-Curated Pathway Callout Banner */
+.coord-pathway-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: linear-gradient(100deg, var(--primary-soft) 0%, var(--surface) 75%);
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--une-lime-dark);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+html.dark .coord-pathway-banner {
+  border-left-color: var(--une-lime);
+}
+
 /* ---------- (7) Keyboard Focus ---------- */
 :where(.t3-cta, .t3-cta-ghost, .t3-banner-dismiss, button.t3-chain-step, .t3-chain-step > button,
   .seg-btn, .btn-cancel, .btn-confirm, .confirm-modal-check input, .toast-undo-btn,
   .toast-close-btn, .unit-code-link, .slot-card, .slot-placeholder, .tri-empty-drop,
-  .slot-msg.clickable-prereq, .btn-tri-overload,
+  .slot-msg.clickable-prereq, .btn-tri-overload, .btn-swap-unit,
   .btn, .config-toggle-mobile, .select-input, .text-input, .icon-action, .preset-chip):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
@@ -4704,6 +4865,23 @@ html.dark .config-highlight-pulse {
   .prereq-suggest-row .btn {
     width: 100%;
   }
+
+  .board-flex-legend {
+    padding: 6px 10px;
+    gap: 6px 12px;
+    font-size: 11px;
+  }
+
+  .btn-swap-unit {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .coord-pathway-banner {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
 }
 
 /* ---------- Print ---------- */
@@ -4716,6 +4894,11 @@ html.dark .config-highlight-pulse {
     --t3-fast-border: #b5d47a;
     --t3-fast-strong: #6f951f;
     --t3-hatch: transparent;
+    --flex-locked: #1f5e31;
+    --flex-locked-border: #76b884;
+    --flex-swap: #854007;
+    --flex-swap-border: #b45309;
+    --flex-swap-bg: #fffaf0;
   }
 
   .t3-banner-actions,
@@ -4726,7 +4909,8 @@ html.dark .config-highlight-pulse {
   .toast-undo-btn,
   .toast-countdown,
   .tri-cap-full,
-  .btn-tri-overload {
+  .btn-tri-overload,
+  .btn-swap-unit {
     display: none !important;
   }
 
@@ -4799,6 +4983,31 @@ html.dark .config-highlight-pulse {
   .config-highlight-pulse {
     animation: none !important;
     box-shadow: none !important;
+  }
+
+  .slot-card.flex-locked:not(.has-error) {
+    border-top-color: var(--flex-locked-border) !important;
+    border-right-color: var(--flex-locked-border) !important;
+    border-bottom-color: var(--flex-locked-border) !important;
+    border-left: 4px solid var(--flex-locked) !important;
+  }
+
+  .slot-card.flex-swappable:not(.has-error) {
+    border: 1.5px dotted var(--flex-swap-border) !important;
+    border-left: 4px dotted var(--flex-swap-border) !important;
+  }
+
+  .slot-placeholder {
+    border-top: 1.5px dotted var(--flex-swap-border) !important;
+    border-right: 1.5px dotted var(--flex-swap-border) !important;
+    border-bottom: 1.5px dotted var(--flex-swap-border) !important;
+  }
+
+  .board-flex-legend,
+  .coord-pathway-banner {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
   }
 
   .slot-placeholder-label::before {

@@ -143,14 +143,15 @@
     if (cp === 0) return { cp: 0, effCp: 0, spanTris: 1, carryPerTri: 0, isSmallUnit: false };
     const isSmallUnit = cp > 0 && cp <= 3;
 
-    // Dual-offered unit placed in a single-trimester-only period (e.g. ZOOL111 in T2, COSC593 in T3)
+    // Dual-offered unit placed in a single-trimester-only period (e.g. ZOOL111 in T2, COSC593 in T3),
+    // OR standard <= 6 CP unit offered single-trimester in startTriOpt alongside optional Year Long (e.g. WORK300 / WORK500!)
     if (
       startTriOpt &&
       u.yearLong &&
       u.yearLongOnly === false &&
       Array.isArray(u.standardTris) &&
       u.standardTris.includes(startTriOpt) &&
-      !(Array.isArray(u.yearLongStartTris) && u.yearLongStartTris.includes(startTriOpt))
+      (cp <= 6 || !(Array.isArray(u.yearLongStartTris) && u.yearLongStartTris.includes(startTriOpt)))
     ) {
       return { cp, effCp: cp, spanTris: 1, carryPerTri: 0, isSmallUnit };
     }
@@ -1002,10 +1003,28 @@
   }
 
   /**
-   * Phase 5 (Will #4): Determines the smart default T3 study strategy for a fresh course plan.
-   * Returns "spread" (3+3+2) when the course advertises T3 offerings, requires >= 48 CP of study
-   * (excluding 24-CP Grad Certs / 1-trimester awards), and genuinely spreads into T3 without
-   * extending graduation beyond the standard calendar finish year; otherwise returns "none".
+   * Phase 7: Counts genuine non-repeat T3 curriculum units (Core/Major/Minor/Listed/Capstone)
+   * on a course (using dataset `t3DirectCurriculumUnitCount` / `t3CurriculumUnitCount` when present).
+   */
+  function getCourseT3CurriculumCount(course, data) {
+    if (!course) return 0;
+    if (typeof course.t3DirectCurriculumUnitCount === "number") {
+      // If a course has direct curriculum T3 units OR has AOS curriculum T3 units, report the total curriculum count
+      return typeof course.t3CurriculumUnitCount === "number"
+        ? course.t3CurriculumUnitCount
+        : course.t3DirectCurriculumUnitCount;
+    }
+    if (typeof course.t3CurriculumUnitCount === "number") return course.t3CurriculumUnitCount;
+    if (typeof course.t3UnitCount === "number") return course.t3UnitCount;
+    return 0;
+  }
+
+  /**
+   * Phase 5/7 (Will #4): Determines the smart default T3 study strategy for a fresh course plan.
+   * Returns "spread" when the course advertises T3 offerings AND has genuine curriculum T3 units
+   * (Core/Major/Listed — NOT solely generic open Electives!), requires >= 48 CP of study
+   * (excluding 24-CP Grad Certs / 1-yr Honours), and genuinely spreads into T3 without
+   * relying purely on open Electives or extending graduation beyond the standard finish year.
    * Memoized per course/data pair for instant O(1) subsequent lookups.
    */
   const defaultT3StrategyCache = new WeakMap();
@@ -1024,9 +1043,13 @@
       course.advertisesT3 !== undefined
         ? Boolean(course.advertisesT3)
         : (course.intakes || []).includes("Trimester 3") || (course.t3UnitCount || 0) >= 2;
+    const t3CurrCount = getCourseT3CurriculumCount(course, data);
+    // Avoid defaulting to spread when default (0-AOS) board has 0 direct curriculum T3 units and relies only on open Electives
+    const directT3Curr =
+      typeof course.t3DirectCurriculumUnitCount === "number" ? course.t3DirectCurriculumUnitCount : t3CurrCount;
 
     const isOneYearHonours = course.studyLevel === "Bachelor Honours" && studyCp <= 48;
-    if (advertises && studyCp >= 48 && !isOneYearHonours) {
+    if (advertises && studyCp >= 48 && !isOneYearHonours && t3CurrCount >= 1) {
       try {
         const probeBase = createDefaultPlan(course, data, { t3StrategyOverride: "none" });
         const probeSpread = autoSchedulePlan(
@@ -1034,7 +1057,13 @@
           { ...probeBase, t3Strategy: "spread", includeT3InAuto: true },
           data
         );
-        if (probeSpread.t3Analysis && probeSpread.t3Analysis.status === "spread") {
+        const ta = probeSpread.t3Analysis;
+        if (
+          ta &&
+          ta.status === "spread" &&
+          !ta.onlyElectivesInT3 &&
+          (directT3Curr >= 1 || ta.t3ConcreteUnitsPlaced >= 1 || ta.t3CurriculumPlaceholdersPlaced >= 1)
+        ) {
           strategy = "spread";
         }
       } catch (_) {
@@ -1460,6 +1489,59 @@
   }
 
   /**
+   * Returns true if uA restricts uB OR uB restricts uA (directional bridging pairs like
+   * MTHS110 -> MTHS120, CHEM100 -> CHEM110, PHYS100 -> PHYS131, MUSI111 -> MUSI110, or mutual pairs).
+   * Used inside single-bucket compatibility & flexibility checks so at most one unit of a bridging
+   * pair counts toward a bucket's achievable credit points.
+   */
+  function hasAnyDirectionRestriction(uA, uB) {
+    if (!uA || !uB || uA.code === uB.code) return false;
+    return (
+      (uA.restrictedUnits || []).includes(uB.code) ||
+      (uB.restrictedUnits || []).includes(uA.code)
+    );
+  }
+
+  /**
+   * Computes the maximum compatible CP achievable from `codes` inside a single bucket,
+   * excluding `excludeCode`, honoring:
+   * 1. Explicit container `exclusiveUnitGroups` (at most ONE unit per OR-group counts toward CP),
+   * 2. Any-direction internal restrictions (directional bridging pairs + mutual restrictions).
+   */
+  function computeMaxCompatibleCpForBucket(codes, excludeCode, exclusiveUnitGroups, data, customUnits) {
+    const groups = Array.isArray(exclusiveUnitGroups) ? exclusiveUnitGroups : [];
+    const codeToGroupIdx = new Map();
+    groups.forEach((grp, gIdx) => {
+      for (const gc of grp || []) codeToGroupIdx.set(gc, gIdx);
+    });
+
+    // Sort candidates so higher-CP units are considered first within any mutually-exclusive pair/group
+    const candidates = [];
+    for (const c of codes || []) {
+      if (c === excludeCode) continue;
+      const u = getUnit(c, data, customUnits);
+      if (!u) continue;
+      candidates.push(u);
+    }
+    candidates.sort((a, b) => (b.cp ?? 6) - (a.cp ?? 6));
+
+    const picked = [];
+    const usedGroups = new Set();
+    let sum = 0;
+    for (const u of candidates) {
+      const gIdx = codeToGroupIdx.has(u.code) ? codeToGroupIdx.get(u.code) : -1;
+      if (gIdx !== -1 && usedGroups.has(gIdx)) continue;
+      const clashes = picked.some((pu) => hasAnyDirectionRestriction(u, pu));
+      if (!clashes) {
+        picked.push(u);
+        if (gIdx !== -1) usedGroups.add(gIdx);
+        sum += u.cp ?? 6;
+      }
+    }
+    return sum;
+  }
+
+  /**
    * Computes direct container effective cpMin/cpMax, resolving parent-child cpMin double-counting,
    * mutually-restricted pairs inside a single container (e.g. MDSC Core STAT210/STAT410),
    * and impossible cpMin > sum(non-repeatable compatible direct units).
@@ -1521,7 +1603,18 @@
       return s;
     })(children);
 
-    if (children.length > 0 && unitItems.length > 0) {
+    // Phase 7: Honor explicit effectiveCpMin on split compulsory+choice parent containers (zero double-counting!)
+    if (
+      children.length > 0 &&
+      unitItems.length > 0 &&
+      cont.effectiveCpMin !== undefined &&
+      cont.effectiveCpMin !== null &&
+      cont.effectiveCpMin > 0
+    ) {
+      cpMin = maxCompatibleDirectSum > 0 && !prose.isTwice && !hasRepeatableUnit
+        ? Math.min(maxCompatibleDirectSum, cont.effectiveCpMin)
+        : cont.effectiveCpMin;
+    } else if (children.length > 0 && unitItems.length > 0) {
       if (prose.explicitProse && prose.min !== null && (cpMin === null || cpMin === undefined || prose.min < cpMin)) {
         cpMin = prose.min;
         if (prose.max !== null) cpMax = prose.max;
@@ -1644,6 +1737,11 @@
 
         if (unitItems.length) {
           const { cpMin, cpMax } = computeEffectiveContainerBounds(cont, unitItems, data);
+          const rawExclGroups = Array.isArray(cont.exclusiveGroups)
+            ? cont.exclusiveGroups
+            : Array.isArray(cont.exclusiveChoiceGroups)
+            ? cont.exclusiveChoiceGroups
+            : [];
           out.push({
             id: `aos_${aosCode}_${cont.title}`,
             title: `${labelPrefix}: ${cont.title}`,
@@ -1657,6 +1755,8 @@
             cpMax: cpMax !== null ? cpMax : (cpMin && cpMin > 0 ? cpMin : null),
             description: cont.description || "",
             units: unitItems.map((u) => u.code),
+            mandatoryUnits: Array.isArray(cont.mandatoryUnits) ? [...cont.mandatoryUnits] : [],
+            exclusiveUnitGroups: rawExclGroups.map((g) => [...g]),
             exclusiveGroupId: ownExcl ? ownExcl.groupId : null,
             exclusiveOptionId: ownExcl ? ownExcl.optionId : null,
             exclusiveGroupTitle: ownExcl ? ownExcl.groupTitle : null,
@@ -1993,6 +2093,12 @@
             cpMin = null;
           }
 
+          const rawExclGroups = Array.isArray(cont.exclusiveGroups)
+            ? cont.exclusiveGroups
+            : Array.isArray(cont.exclusiveChoiceGroups)
+            ? cont.exclusiveChoiceGroups
+            : [];
+
           buckets.push({
             id: `course_${cont.title}`,
             title: parentTitle && !cont.title.startsWith(parentTitle) ? `${cont.title}` : cont.title,
@@ -2004,6 +2110,8 @@
             cpMax: cpMax !== null ? cpMax : (cat === "core" && cpMin !== null ? cpMin : null),
             description: cont.description || "",
             units: unitItems.map((u) => u.code),
+            mandatoryUnits: Array.isArray(cont.mandatoryUnits) ? [...cont.mandatoryUnits] : [],
+            exclusiveUnitGroups: rawExclGroups.map((g) => [...g]),
             exclusiveGroupId: ownExcl ? ownExcl.groupId : null,
             exclusiveOptionId: ownExcl ? ownExcl.optionId : null,
             exclusiveGroupTitle: ownExcl ? ownExcl.groupTitle : null,
@@ -2403,6 +2511,134 @@
       }
     }
 
+    // Phase 7: Deterministic, board-order-independent Locked-In vs Swappable Unit Flexibility Classification!
+    // Classifies every placed unit in unitBucketMap[code] as:
+    //   "locked"    — mathematically unavoidable in its mandatory Core/Major/Minor/Capstone bucket,
+    //                 required by an active Major Core directive, OR uniquely necessary prerequisite/co-requisite
+    //                 spine unit for another locked unit in the plan;
+    //   "swappable" — sits in a genuine choice bucket (Core Choice, Major Choice, Listed, Elective) and can be
+    //                 swapped in 1 click without violating compulsory pathway requirements.
+    {
+      const bucketByIdFlex = new Map(orderedBuckets.map((b) => [b.id, b]));
+      const studyCpFlex = Math.max(24, (course.totalCp || 144) - advCp);
+      const maxPlanYearFlex = 2026 + Math.max(1, Math.ceil(studyCpFlex / (plan.studyLoad === "Part-time" ? 24 : 48)));
+      const lockedSet = new Set();
+
+      for (const [uCode, info] of Object.entries(unitBucketMap)) {
+        const b = bucketByIdFlex.get(info.bucketId);
+        const uObj = getUnit(uCode, data, plan.customUnits);
+        const uCp = uObj?.cp ?? 6;
+        const shortLbl = info.shortTitle || info.bucketTitle || info.badgeRole;
+
+        if (majorCoreHints.mandatory[uCode]) {
+          info.flexibility = "locked";
+          info.flexibilityReason = `Required by ${majorCoreHints.mandatory[uCode].join(" & ")}`;
+          lockedSet.add(uCode);
+          continue;
+        }
+
+        if (!b || b.category === "elective" || !b.cpMin || b.cpMin <= 0) {
+          info.flexibility = "swappable";
+          info.flexibilityReason =
+            info.category === "elective"
+              ? "Elective choice — swap for any eligible unit"
+              : `Choice in ${shortLbl} — swap for another eligible option`;
+          continue;
+        }
+
+        // If bucket belongs to an exclusive choice group with >=2 options where this option is not strictly forced,
+        // still evaluate compulsion within the student's active chosen option!
+        const explicitMand = Array.isArray(b.mandatoryUnits) && b.mandatoryUnits.includes(uCode);
+        if (explicitMand) {
+          info.flexibility = "locked";
+          info.flexibilityReason = `Compulsory ${info.badgeRole} unit`;
+          lockedSet.add(uCode);
+          continue;
+        }
+
+        const availInBucket = (b.units || []).filter((c) => {
+          const cu = getUnit(c, data, plan.customUnits);
+          return cu && !isUnitExcludedForCourse(cu, course) && isUnitAvailableForHorizon(cu, maxPlanYearFlex);
+        });
+        const exclGrps = b.exclusiveUnitGroups || [];
+        const totalCompat = computeMaxCompatibleCpForBucket(availInBucket, null, exclGrps, data, plan.customUnits);
+        const isCompulsory =
+          uCp === 0
+            ? totalCompat <= b.cpMin
+            : computeMaxCompatibleCpForBucket(availInBucket, uCode, exclGrps, data, plan.customUnits) < b.cpMin;
+
+        if (isCompulsory) {
+          info.flexibility = "locked";
+          info.flexibilityReason = `Compulsory ${info.badgeRole} unit`;
+          lockedSet.add(uCode);
+        } else {
+          info.flexibility = "swappable";
+          info.flexibilityReason = `Choice in ${shortLbl} — swap for another eligible option`;
+        }
+      }
+
+      // Fixed-point unique prerequisite & co-requisite spine closure for locked units on the board
+      const plannedSetFlex = new Set(Object.keys(unitBucketMap));
+      for (let iter = 0; iter < 5; iter++) {
+        let upgraded = false;
+        const lockedSorted = Array.from(lockedSet).sort();
+        for (const vCode of lockedSorted) {
+          const v = getUnit(vCode, data, plan.customUnits);
+          if (!v) continue;
+
+          // Unique prerequisite spine check
+          const pm = v.prereqMeta;
+          if (pm && !(pm.pgWaiver && isHonoursOrPostgrad(course.studyLevel)) && Array.isArray(pm.tokens) && pm.tokens.length > 0) {
+            const directCands = (pm.codes || []).filter((rc) => {
+              const ru = getUnit(rc, data, plan.customUnits);
+              return (
+                ru &&
+                !isUnitExcludedForCourse(ru, course) &&
+                isUnitAvailableForHorizon(ru, maxPlanYearFlex) &&
+                !isIntroductoryBridgingUnit(ru)
+              );
+            });
+            const candPool = directCands.length > 0 ? directCands : (pm.codes || []);
+            for (const pCode of candPool) {
+              if (!plannedSetFlex.has(pCode) || lockedSet.has(pCode)) continue;
+              const withoutP = new Set([...plannedSetFlex, ...candPool]);
+              withoutP.delete(pCode);
+              if (!evalPrereqTokens(pm.tokens, withoutP)) {
+                unitBucketMap[pCode].flexibility = "locked";
+                unitBucketMap[pCode].flexibilityReason = `Required prerequisite for ${vCode}`;
+                lockedSet.add(pCode);
+                upgraded = true;
+              }
+            }
+          }
+
+          // Unique co-requisite spine check
+          const cm = v.coreqMeta;
+          if (cm) {
+            const branches = Array.isArray(cm.branches) && cm.branches.length > 0 ? cm.branches : [cm];
+            for (const br of branches) {
+              const courseOk = !br.onlyCourses || br.onlyCourses.includes(course.code);
+              const ruleOk = !br.onlyRulePattern || matchesRulePattern(plan.admissionRule, br.onlyRulePattern);
+              const waived = br.pgWaiver && isHonoursOrPostgrad(course.studyLevel);
+              if (!courseOk || !ruleOk || waived || !Array.isArray(br.tokens) || !br.tokens.length) continue;
+              for (const cCode of br.codes || []) {
+                if (!plannedSetFlex.has(cCode) || lockedSet.has(cCode)) continue;
+                const withoutC = new Set([...plannedSetFlex, ...(br.codes || [])]);
+                withoutC.delete(cCode);
+                if (!evalPrereqTokens(br.tokens, withoutC)) {
+                  unitBucketMap[cCode].flexibility = "locked";
+                  unitBucketMap[cCode].flexibilityReason = `Required co-requisite for ${vCode}`;
+                  lockedSet.add(cCode);
+                  upgraded = true;
+                }
+              }
+            }
+          }
+        }
+        if (!upgraded) break;
+      }
+    }
+
     // 4. Detect Major 1 vs Major 2 200/300-level overlap
     const m1Units = new Set();
     const m2Units = new Set();
@@ -2532,6 +2768,21 @@
     for (const x of unitPlacements) {
       if (!unitChronosByCode.has(x.code)) unitChronosByCode.set(x.code, []);
       unitChronosByCode.get(x.code).push(x.chrono);
+    }
+
+    // Phase 7: Precompute container exclusiveUnitGroups ("choose only ONE of A or B") for duplicate-choice detection
+    const exclUnitGroupsByCode = new Map();
+    if (Array.isArray(resolvedBucketsOpt)) {
+      for (const b of resolvedBucketsOpt) {
+        if (!Array.isArray(b.exclusiveUnitGroups) || b.exclusiveUnitGroups.length === 0) continue;
+        for (const grp of b.exclusiveUnitGroups) {
+          if (!Array.isArray(grp) || grp.length < 2) continue;
+          for (const gc of grp) {
+            if (!exclUnitGroupsByCode.has(gc)) exclUnitGroupsByCode.set(gc, []);
+            exclUnitGroupsByCode.get(gc).push({ bucketTitle: b.shortTitle || b.title, group: grp });
+          }
+        }
+      }
     }
 
     // Phase 6: Precompute early-completion bucket rules ("first 24 CP" / "first 2 trimesters", excluding advanced standing)
@@ -2877,6 +3128,16 @@
         errors.push(`Incompatible / Restricted with ${triggeredRestrictions.join(", ")}.`);
       }
 
+      // Phase 7: Container-level mutually exclusive unit choice groups ("choose only ONE of ECON101 or ECON102")
+      for (const eg of exclUnitGroupsByCode.get(p.code) || []) {
+        const otherPlanned = eg.group.filter((gc) => gc !== p.code && allCodes.has(gc));
+        if (otherPlanned.length > 0 && !triggeredRestrictions.some((tr) => otherPlanned.some((oc) => tr.includes(oc)))) {
+          warnings.push(
+            `Course rule: Choose only ONE of (${eg.group.join(" or ")}) for ${eg.bucketTitle} (also planned: ${otherPlanned.join(", ")}).`
+          );
+        }
+      }
+
       // Co-requisites (supports course-scoped branches, CP/prefixCp/minUnitsFrom, and tokens)
       const sameOrPriorCtx = {
         units: sameOrPriorUnits,
@@ -3169,9 +3430,18 @@
           text: `⚡ T3 Fast-Track Active: Finishes in ${ta.accFinishLabel} instead of ${ta.stdFinishLabel} (${ta.trimestersSaved} trimester period${ta.trimestersSaved === 1 ? "" : "s"} earlier).`,
         });
       } else if (ta.status === "spread") {
+        const patTxt = ta.t3Pattern ? ` (${ta.t3Pattern})` : "";
+        const concN = ta.t3ConcreteUnitsPlaced || 0;
+        const currPhN = ta.t3CurriculumPlaceholdersPlaced || 0;
+        const elecN = Math.max(0, (ta.t3PlaceholderSlotsPlaced || 0) - currPhN);
+        const parts = [];
+        if (concN > 0) parts.push(`${concN} curriculum unit${concN === 1 ? "" : "s"}`);
+        if (currPhN > 0) parts.push(`${currPhN} curriculum choice${currPhN === 1 ? "" : "s"}`);
+        if (elecN > 0) parts.push(`${elecN} elective/open slot${elecN === 1 ? "" : "s"}`);
+        const breakdown = parts.length ? ` — ${parts.join(", ")}` : "";
         globalIssues.push({
           severity: "info",
-          text: `🌿 T3 Load-Spread Active: Scheduled ${ta.t3PlacedCount ?? "available"} T3 slots. Finishes in ${ta.accFinishLabel}.`,
+          text: `🌿 T3 Load-Spread Active${patTxt}: ${ta.t3PlacedCount ?? "available"} T3 slot${ta.t3PlacedCount === 1 ? "" : "s"}${breakdown}. Finishes in ${ta.accFinishLabel}.`,
         });
       } else if (ta.status === "spread_fallback") {
         globalIssues.push({
@@ -3647,21 +3917,9 @@
       return true;
     }
 
-    // Computes max compatible CP achievable from a list of codes (respecting internal mutual restrictions)
-    function computeMaxCompatibleCp(codes, excludeCode) {
-      const picked = [];
-      let sum = 0;
-      for (const c of codes) {
-        if (c === excludeCode) continue;
-        const u = getUnit(c, data, nextPlan.customUnits);
-        if (!u) continue;
-        const clashes = picked.some((pu) => isMutualRestriction(u, pu));
-        if (!clashes) {
-          picked.push(u);
-          sum += u.cp ?? 6;
-        }
-      }
-      return sum;
+    // Computes max compatible CP achievable from a list of codes (respecting explicit OR-groups AND directional/mutual restrictions!)
+    function computeMaxCompatibleCp(codes, excludeCode, exclusiveUnitGroups) {
+      return computeMaxCompatibleCpForBucket(codes, excludeCode, exclusiveUnitGroups, data, nextPlan.customUnits);
     }
 
     let accCp = 0;
@@ -3754,7 +4012,9 @@
       });
       if (!availUnits.length) continue;
 
-      const totalCompatCp = computeMaxCompatibleCp(availUnits, null);
+      const exclGroups = b.exclusiveUnitGroups || [];
+      const explicitMandSet = new Set(b.mandatoryUnits || []);
+      const totalCompatCp = computeMaxCompatibleCp(availUnits, null, exclGroups);
       const isFullyMandatoryBucket = totalCompatCp <= effectiveMin;
 
       for (const code of availUnits) {
@@ -3765,11 +4025,14 @@
           if (aosCode) aosMandatoryCp[aosCode] = (aosMandatoryCp[aosCode] || 0) + uCp;
           continue;
         }
-        // Mandatory 0-CP units (e.g. PRACAGR in BAGR) are picked when the bucket is mandatory
+        // Mandatory 0-CP units (e.g. PRACAGR in BAGR) are picked when the bucket is mandatory;
+        // explicit mandatoryUnits (e.g. BIS HASS301, BBIOSC 18 compulsory, HBPH1 29, DMUS 3, GDEC 2, MECRD 5)
+        // AND units made unavoidable by directional restrictions / OR-groups are always pre-filled!
         const isUnavoidable =
-          uCp === 0
+          explicitMandSet.has(code) ||
+          (uCp === 0
             ? isFullyMandatoryBucket
-            : computeMaxCompatibleCp(availUnits, code) < effectiveMin;
+            : computeMaxCompatibleCp(availUnits, code, exclGroups) < effectiveMin);
         if (!isUnavoidable) continue;
         if (accCp + uCp > targetStudyCp) continue;
         if (uCp > 0 && wouldBreachAnyMaxRule(u)) continue;
@@ -4166,7 +4429,7 @@
       let remNeed = Math.min(bucketRem, aosRem, Math.max(0, targetStudyCp - accCp));
       if (remNeed <= 0) continue;
 
-      const remainingPool = b.units.filter((code) => {
+      let remainingPool = b.units.filter((code) => {
         if (chosenSet.has(code)) return false;
         const u = getUnit(code, data, nextPlan.customUnits);
         if (!isUnitAvailableForPlan(u)) return false;
@@ -4174,6 +4437,53 @@
         return true;
       });
       const shortName = makeShortBucketName(b);
+
+      // Phase 7: Emit crisp strictHints placeholders for required exclusive choice groups
+      // (e.g. BBIOSC MTHS110/MTHS120, HBPH1 MTHS110/120 & CHEM100/110, DMUS MUSI110/111, GDEC ECON101/102 & ECON202/301!)
+      const bExclGroups = b.exclusiveUnitGroups || [];
+      if (bExclGroups.length > 0 && remNeed > 0) {
+        const bucketAvailForExcl = b.units.filter((c) => isUnitAvailableForPlan(getUnit(c, data, nextPlan.customUnits)));
+        const bucketMaxCompat = computeMaxCompatibleCp(bucketAvailForExcl, null, bExclGroups);
+        const allExclGroupsRequired = bucketMaxCompat <= b.cpMin;
+        const consumedExclCodes = new Set();
+        for (const grp of bExclGroups) {
+          if (remNeed <= 0 || accCp >= targetStudyCp) break;
+          if (grp.some((c) => chosenSet.has(c))) {
+            grp.forEach((c) => consumedExclCodes.add(c));
+            continue;
+          }
+          if (!allExclGroupsRequired) continue;
+          const availGrp = grp.filter((c) => remainingPool.includes(c));
+          if (availGrp.length < 2) continue;
+          const grpCp = Math.min(getUnit(availGrp[0], data, nextPlan.customUnits)?.cp ?? 6, remNeed, targetStudyCp - accCp);
+          if (grpCp <= 0) continue;
+          const hintTxt = availGrp.join(" / ");
+          const grpLabel = shortName.includes(hintTxt) ? `Choose ${shortName}` : `Choose ${shortName} (${hintTxt})`;
+          registerPlaceholder({
+            label: grpLabel,
+            slotKind: b.category,
+            category: b.category,
+            bucketId: b.id,
+            bucketTitle: shortName,
+            cp: grpCp,
+            choicePool: availGrp,
+            hintCodes: availGrp,
+            strictHints: true,
+            eligibleCount: availGrp.length,
+            strictPoolOnly: true,
+            completeWithinFirstCp: b.completeWithinFirstCp || null,
+            completeWithinFirstTris: b.completeWithinFirstTris || null,
+          });
+          bucketCoveredCp[b.id] = (bucketCoveredCp[b.id] || 0) + grpCp;
+          if (aosCode) aosCoveredCp[aosCode] = (aosCoveredCp[aosCode] || 0) + grpCp;
+          remNeed -= grpCp;
+          grp.forEach((c) => consumedExclCodes.add(c));
+        }
+        if (consumedExclCodes.size > 0) {
+          remainingPool = remainingPool.filter((c) => !consumedExclCodes.has(c));
+        }
+        if (remNeed <= 0) continue;
+      }
       const poolCps = remainingPool
         .map((c) => getUnit(c, data, nextPlan.customUnits)?.cp ?? 6)
         .filter((v) => v > 0);
@@ -4267,7 +4577,8 @@
         const smallHints = slotPool.length > 0 && slotPool.length <= 4 ? slotPool : [];
         let label;
         if (smallHints.length > 0 && smallHints.length <= 3 && !slotAllowedLevels) {
-          label = `Choose ${shortName} (${smallHints.join(" / ")})`;
+          const sHintTxt = smallHints.join(" / ");
+          label = shortName.includes(sHintTxt) ? `Choose ${shortName}` : `Choose ${shortName} (${sHintTxt})`;
         } else if (slotAllowedLevels && slotAllowedLevels.length === 1) {
           const prefixTxt = slotAllowedPrefixes ? `${slotAllowedPrefixes.join("/")} ` : "";
           label = `Choose ${slotAllowedLevels[0]}-level ${prefixTxt}${shortName} Unit`;
@@ -4630,7 +4941,12 @@
 
     // 4. Placeholder-Aware Chronological Trimester Scheduling ('none' | 'spread' | 'accelerate')
     function simulateSchedule(mode, {
-      relaxedTris = new Set(), prioritizeLimitedChoices = false, reserveLimit = 12, deferToT3 = false,
+      relaxedTris = new Set(),
+      prioritizeLimitedChoices = false,
+      reserveLimit = 12,
+      deferToT3 = false,
+      yearCaps = null,
+      preferCurriculumT3 = false,
     } = {}) {
       const baseMax = nextPlan.studyLoad === "Part-time" ? 12 : 24;
       const remUnits = chosenList.map((u) => u);
@@ -4733,8 +5049,25 @@
           const isSpread = mode === "spread";
           let maxThisTri = baseMax;
           if (isSpread) {
-            if (tNum === 3) maxThisTri = 12;
-            else if (!relaxedTris.has(chrono)) maxThisTri = Math.min(baseMax, 18);
+            if (yearCaps && yearCaps[y]) {
+              maxThisTri = Math.min(baseMax, yearCaps[y][tNum - 1]);
+            } else if (tNum === 3) {
+              maxThisTri = 12;
+            } else if (!relaxedTris.has(chrono)) {
+              maxThisTri = Math.min(baseMax, 18);
+            }
+          }
+          // In adaptive per-year spread, skip T3 cleanly when year y's adaptive T3 cap is 0 (4+4+0 year)
+          if (isSpread && tNum === 3 && maxThisTri === 0) {
+            const hasForcedT3Only = remUnits.some((u) => {
+              const ut = getUnitEffectiveTrimesters(u, planYear);
+              return ut.length === 1 && ut[0] === 3 && isUnitReadyWithPh(u, {
+                units: doneSet, cp: doneCp, prefixCp: donePrefixCp, levelCp: doneLevelCp,
+                prefixLevelCp: donePrefixLevelCp, unitCpMap: doneUnitCpMap, course, plan: nextPlan,
+              });
+            });
+            if (!hasForcedT3Only) continue;
+            maxThisTri = Math.min(baseMax, 12);
           }
           const yearCpBeforeTri = doneCp - yearStartCp;
           let directCp = 0;
@@ -4808,7 +5141,13 @@
             const sp = critSpans[u.code] || 1;
             const uTris = getUnitEffectiveTrimesters(u, planYear);
             const effTris = allowGeneralT3 ? uTris : uTris.filter((t) => t !== 3);
-            const delayCost = effTris.length === 1 ? activeTrisPerYear : 1;
+            const missesT2OnlyDep =
+              tNum === 1 &&
+              (depEdges.get(u.code) || []).some((dep) => {
+                const dt = getUnitEffectiveTrimesters(dep, planYear);
+                return dt.length === 1 && dt[0] === 2;
+              });
+            const delayCost = effTris.length === 1 || missesT2OnlyDep ? activeTrisPerYear : 1;
             return sp + delayCost > remainingActiveTris;
           }
 
@@ -5070,6 +5409,100 @@
             return true;
           }
 
+          // Phase 7: Curriculum-First T3 Reservation in Spread Mode!
+          // Reserve genuine T3-offered concrete curriculum units (especially 100-level T3 units like
+          // STAT100, BIOL120, CHEM120, EXSC120, NUTR110, PSYC101, COSC101!) for T3 instead of letting
+          // T1/T2 consume them and dumping generic Electives into T3 — backfilled below if T1/T2 has open space!
+          const curYearT3Budget = isSpread
+            ? yearCaps && yearCaps[y]
+              ? Math.min(baseMax, yearCaps[y][2])
+              : Math.min(baseMax, reserveLimit)
+            : 0;
+          const alreadyPlaced300Plus = Object.keys(doneLevelCp).some((lvl) => Number(lvl) >= 300 && doneLevelCp[lvl] > 0);
+          const ugY1Blocks300 =
+            course.studyLevel === "Undergraduate" && y === 1 && targetStudyCp >= 96 && doneCp < 48 && hasUnder300Rem;
+          const t1ReadyUnitsForProj = new Set(doneSet);
+          if (tNum === 1) {
+            for (const eu of eligible) {
+              if (isUnitReadyWithPh(eu, doneCtx)) t1ReadyUnitsForProj.add(eu.code);
+            }
+          }
+          const t1ProjFor300Ctx = { ...doneCtx, units: t1ReadyUnitsForProj, cp: doneCp + maxThisTri };
+          const has300PlusInYearT1T2 =
+            tNum < 3 &&
+            !ugY1Blocks300 &&
+            remUnits.some(
+              (e) =>
+                (e.level ?? 100) >= 300 &&
+                !reservedForT3.has(e) &&
+                getUnitEffectiveTrimesters(e, planYear).some((tr) => tr >= tNum && tr <= 2) &&
+                (isUnitReadyWithPh(e, doneCtx) || (tNum === 1 && isUnitReadyWithPh(e, t1ProjFor300Ctx)))
+            );
+          // Never hold a previously-reserved 100-level unit in T2 when a >=300-level unit is already done or runs in T2!
+          if (tNum === 2 && (alreadyPlaced300Plus || has300PlusInYearT1T2)) {
+            for (const item of [...reservedForT3]) {
+              if (item && !item.slot && (item.level ?? 100) < 200 && getUnitEffectiveTrimesters(item, planYear).includes(2)) {
+                reservedForT3.delete(item);
+                reservedT3Cp = Math.max(0, reservedT3Cp - (item.cp ?? 6));
+              }
+            }
+          }
+          const curriculumT3Deferred = new Set();
+          if (isSpread && preferCurriculumT3 && tNum < 3 && curYearT3Budget > 0) {
+            // Concrete T3 curriculum units ALWAYS take T3 priority over previously-reserved placeholders!
+            const reservedPlaceholders = [...reservedForT3].filter((item) => item && item.slot);
+            // Prefer reserving lower-level T3 concrete units without same-year T2 dependents
+            const t3Concs = eligible
+              .filter((u) => {
+                if (reservedForT3.has(u) || isEarlyDeadlineUnit(u) || isCritTightUnit(u)) return false;
+                if (u.t3RepeatOnly || (u.cp ?? 6) === 0) return false;
+                // Never hold back a 100-level concrete unit for T3 if a >=300-level unit is already done or runs in T1/T2 this year!
+                if ((u.level ?? 100) < 200 && (alreadyPlaced300Plus || has300PlusInYearT1T2)) return false;
+                const uTris = getUnitEffectiveTrimesters(u, planYear);
+                if (!uTris.includes(3)) return false;
+                if (!isUnitReadyWithPh(u, doneCtx)) return false;
+                if (getApplicableCoreqCodes(u).length > 0 && !isCoreqMetBySet(u, doneSet)) return false;
+                // Don't hold back a unit that unlocks a 100-level dependent (e.g. EDEE100/EDME145 -> EDIT124 in BEDK6/BSIEP)
+                // or a T1 unit that directly unlocks a T2 unit ACTUALLY runnable in THIS year's T2!
+                const uDeps = depEdges.get(u.code) || [];
+                if (uDeps.some((dep) => (dep.level ?? 100) < 200)) return false;
+                if (tNum === 1) {
+                  const unlocksThisYearT2 = uDeps.some((dep) => {
+                    if (!getUnitEffectiveTrimesters(dep, planYear).includes(2)) return false;
+                    if ((dep.level ?? 100) >= 300 && y === 1 && targetStudyCp >= 96 && !alreadyPlaced300Plus) return false;
+                    if ((dep.prereqMeta?.minCp || 0) > doneCp + maxThisTri) return false;
+                    return isUnitReadyWithPh(dep, t1ProjFor300Ctx);
+                  });
+                  if (unlocksThisYearT2) return false;
+                }
+                return true;
+              })
+              .sort((a, b) => {
+                const aDep = (depEdges.get(a.code)?.length || 0);
+                const bDep = (depEdges.get(b.code)?.length || 0);
+                if (aDep !== bDep) return aDep - bDep;
+                return (a.level ?? 100) - (b.level ?? 100);
+              });
+            let heldCp = reservedT3Cp;
+            for (const u of t3Concs) {
+              const uCp = u.cp ?? 6;
+              while (heldCp + uCp > curYearT3Budget && reservedPlaceholders.length > 0) {
+                const evictPe = reservedPlaceholders.pop();
+                if (reservedForT3.has(evictPe)) {
+                  const evCp = evictPe.slot.cp ?? 6;
+                  reservedForT3.delete(evictPe);
+                  reservedT3Cp = Math.max(0, reservedT3Cp - evCp);
+                  heldCp = Math.max(0, heldCp - evCp);
+                }
+              }
+              if (heldCp + uCp > curYearT3Budget) continue;
+              reservedForT3.add(u);
+              curriculumT3Deferred.add(u);
+              reservedT3Cp += uCp;
+              heldCp += uCp;
+            }
+          }
+
           // A flexible terminal unit may be the only task movable out of a crowded
           // trimester. Give constrained choices first access, then backfill unused room.
           // Never defer early-deadline units, and in non-accelerate mode never let flexible 100-level
@@ -5078,7 +5511,7 @@
           if (prioritizeLimitedChoices && tNum < 3) {
             for (const u of eligible) {
               if (isEarlyDeadlineUnit(u)) continue;
-              if (mode !== "accelerate" && (u.level ?? 100) < 200 && y >= 2) continue;
+              if (mode !== "accelerate" && (u.level ?? 100) < 200 && (y >= 2 || alreadyPlaced300Plus || has300PlusInYearT1T2)) continue;
               const later = getUnitEffectiveTrimesters(u, planYear).filter((t) => t > tNum && (t !== 3 || !u.t3RepeatOnly));
               if ((isSpread || deferToT3 ? later.length : later.includes(tNum + 1)) && !depEdges.has(u.code) && !getApplicableCoreqCodes(u).length &&
                   !remPh.some((pe) => pe.choicePool.length && pe.choicePool.every((c) =>
@@ -5095,6 +5528,7 @@
 
           // Shared placeholder helpers for BOTH Level-Banded Pass 1/3 Interleaving AND Pass 3!
           const placedBucketPhCount = {}; // bucketId -> count placed in this trimester
+          const placedBucketPhList = {}; // bucketId -> array of placeholder entries placed in this trimester
           const readyT3Choices = new Map();
           function t3Choices(pe) {
             if (!readyT3Choices.has(pe)) {
@@ -5117,9 +5551,9 @@
             }
             return allTris.size === 1 && allTris.has(3);
           }
-          function countReadyPoolInTri(pe, checkPrereqs) {
-            if (!pe.choicePool || pe.choicePool.length === 0) return 999; // open elective always available
-            let cnt = 0;
+          function getReadyPoolCodesInTri(pe, checkPrereqs, ignoreTriCap) {
+            if (!pe.choicePool || pe.choicePool.length === 0) return null; // open elective always available
+            const out = [];
             for (const c of pe.choicePool) {
               const cu = getUnit(c, data, nextPlan.customUnits);
               if (!cu) continue;
@@ -5128,13 +5562,46 @@
               if (cTris.length > 0 && !cTris.includes(tNum)) continue;
               if (tNum === 3 && cu.t3RepeatOnly) continue;
               if (pe.slot.allowedLevels && !pe.slot.allowedLevels.includes(cu.level ?? 100)) continue;
-              const cuSpec = getUnitLoadSpec(cu, nextPlan.studyLoad, tNum);
-              const cuAllow = triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0) > 0 ? Math.min(3, triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0)) : 0;
-              if (triEffCp + cuSpec.effCp > maxThisTri + cuAllow && !(triEffCp === 0 && cuSpec.effCp > maxThisTri)) continue;
+              if (!ignoreTriCap) {
+                const cuSpec = getUnitLoadSpec(cu, nextPlan.studyLoad, tNum);
+                const cuAllow = triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0) > 0 ? Math.min(3, triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0)) : 0;
+                if (triEffCp + cuSpec.effCp > maxThisTri + cuAllow && !(triEffCp === 0 && cuSpec.effCp > maxThisTri)) continue;
+              }
               if (checkPrereqs && !isUnitReadyWithPh(cu, doneCtx)) continue;
-              cnt++;
+              out.push(c);
             }
-            return cnt;
+            return out;
+          }
+          function countReadyPoolInTri(pe, checkPrereqs) {
+            const codes = getReadyPoolCodesInTri(pe, checkPrereqs, false);
+            return codes === null ? 999 : codes.length;
+          }
+          function canAssignDistinctBucketPool(pe, checkPrereqs) {
+            const candCodes = getReadyPoolCodesInTri(pe, checkPrereqs, false);
+            if (candCodes === null) return true;
+            if (candCodes.length === 0) return false;
+            const prevList = pe.bucketId ? (placedBucketPhList[pe.bucketId] || []) : [];
+            if (prevList.length === 0) return true;
+            // Exact bipartite matching across already-placed slots in this bucket + candidate `pe`
+            // (fixes wider unlevelled + narrower 300-level slot pairs like BBIOSC+MEDCHEM011 in Y3 T2!)
+            const pools = [...prevList.map((prev) => getReadyPoolCodesInTri(prev, checkPrereqs, true) || []), candCodes];
+            const assign = new Map();
+            function tryMatch(pool, seen) {
+              for (const code of pool) {
+                if (seen.has(code)) continue;
+                seen.add(code);
+                const prevOwner = assign.get(code);
+                if (!prevOwner || tryMatch(prevOwner, seen)) {
+                  assign.set(code, pool);
+                  return true;
+                }
+              }
+              return false;
+            }
+            for (const pool of pools) {
+              if (!tryMatch(pool, new Set())) return false;
+            }
+            return true;
           }
 
           // Helper: place early-deadline, prereq-unlocking, or 100/200-level Core placeholders BEFORE higher-level
@@ -5180,15 +5647,16 @@
                 }
                 const spreadYearCap = 48 + Math.min(4, yearSmallDirectCp + phSmall);
                 if (isSpread && yearCpBeforeTri + directCp + phCp > spreadYearCap) continue;
-                if (pe.choicePool.length > 0) {
-                  const alreadyInBucket = pe.bucketId ? (placedBucketPhCount[pe.bucketId] || 0) : 0;
-                  if (countReadyPoolInTri(pe, true) <= alreadyInBucket) continue;
-                }
+                if (pe.choicePool.length > 0 && !canAssignDistinctBucketPool(pe, true)) continue;
                 if (isSpread && tNum === 3 && !matchT3Choice(t3Choices(pe), new Set())) continue;
                 remPh.splice(i, 1);
                 yrObj.trimesters[tNum].push(pe.slot);
                 placedPhThisTri.push(pe);
-                if (pe.bucketId) placedBucketPhCount[pe.bucketId] = (placedBucketPhCount[pe.bucketId] || 0) + 1;
+                if (pe.bucketId) {
+                  placedBucketPhCount[pe.bucketId] = (placedBucketPhCount[pe.bucketId] || 0) + 1;
+                  if (!placedBucketPhList[pe.bucketId]) placedBucketPhList[pe.bucketId] = [];
+                  placedBucketPhList[pe.bucketId].push(pe);
+                }
                 directCp += phCp;
                 if (phSmall) yearSmallDirectCp += phSmall;
                 triEffCp += phCp;
@@ -5247,7 +5715,20 @@
               );
             }
             // Band 3: Remaining >=300-level concrete units (300 -> 400 -> 500 in level order!)
-            runConcreteBand(() => true);
+            // In spread T3 before the final standard year, don't leapfrog unplaced 100-level Core units
+            // with a non-tight, non-T3-only >=300-level unit while lower-level T3 options exist!
+            const deferNonTight300InT3 =
+              isSpread &&
+              tNum === 3 &&
+              y < targetPlanYearsForSlack &&
+              remUnits.some((x) => (x.level ?? 100) < 200) &&
+              remPh.some((pe) => (!pe.slot.levelMin || pe.slot.levelMin < 300) && t3Choices(pe).length > 0);
+            runConcreteBand((u) => {
+              if (!deferNonTight300InT3) return true;
+              if ((u.level ?? 100) < 300 || isCritTightUnit(u)) return true;
+              const ut = getUnitEffectiveTrimesters(u, planYear);
+              return ut.length === 1 && ut[0] === 3;
+            });
           }
 
           // Pass 2: Allow intensive clash ONLY in final standard year OR when deferring delays graduation
@@ -5270,11 +5751,12 @@
 
           if ((tNum !== 3 || allowGeneralT3 || hasT3OnlyPh) && remPh.length > 0) {
             // Preserve scarce T3 choices only while another eligible slot can fill this trimester.
+            // Phase 7: Prefer reserving T3-backed curriculum choice pools (Core/Major/Minor/Listed) BEFORE open Electives!
             const reservable = new Set();
-            if (isSpread && tNum !== 3) {
+            if (isSpread && tNum !== 3 && curYearT3Budget > 0) {
               const readyConcrete = remUnits.filter((u) => !u.t3RepeatOnly &&
                 getUnitEffectiveTrimesters(u, planYear).includes(3) && isUnitReadyWithPh(u, doneCtx));
-              let capacity = Math.max(0, reserveLimit - reservedT3Cp - readyConcrete
+              let capacity = Math.max(0, curYearT3Budget - reservedT3Cp - readyConcrete
                 .filter((u) => !reservedForT3.has(u)).reduce((sum, u) => sum + (u.cp ?? 6), 0));
               const bucketCounts = new Map();
               for (const pe of remPh) {
@@ -5283,7 +5765,15 @@
                   bucketCounts.set(pe.bucketId, (bucketCounts.get(pe.bucketId) || 0) + 1);
                 }
               }
-              for (const pe of remPh) {
+              const reserveOrder = preferCurriculumT3
+                ? [...remPh].sort((a, b) => {
+                    const aElec = a.slot.category === "elective" || a.slot.slotKind === "elective" || a.slot.slotKind === "listed_or_elective" ? 1 : 0;
+                    const bElec = b.slot.category === "elective" || b.slot.slotKind === "elective" || b.slot.slotKind === "listed_or_elective" ? 1 : 0;
+                    if (aElec !== bElec) return aElec - bElec;
+                    return (a.targetYearHint || 1) - (b.targetYearHint || 1);
+                  })
+                : remPh;
+              for (const pe of reserveOrder) {
                 const cp = pe.slot.cp ?? 6;
                 if (!capacity) break;
                 if (reservable.has(pe) || cp > capacity || doesPhUnlockRemainingUnit(pe) || isEarlyDeadlinePh(pe)) continue;
@@ -5292,7 +5782,11 @@
                 reservable.add(pe);
                 bucketCounts.set(pe.bucketId, (bucketCounts.get(pe.bucketId) || 0) + 1);
                 capacity -= cp;
-                if (prioritizeLimitedChoices) {
+                const isOpenElecPh =
+                  pe.slot.category === "elective" ||
+                  pe.slot.slotKind === "elective" ||
+                  pe.slot.slotKind === "listed_or_elective";
+                if (prioritizeLimitedChoices || (preferCurriculumT3 && !isOpenElecPh)) {
                   reservedForT3.add(pe);
                   reservedT3Cp += cp;
                 }
@@ -5566,8 +6060,14 @@
                   }
                 }
               }
-              remPh.sort((a, b) => Number(reservable.has(a)) - Number(reservable.has(b)) ||
-                scorePlaceholderForTri(a, allowRelaxed) - scorePlaceholderForTri(b, allowRelaxed));
+              remPh.sort(
+                (a, b) =>
+                  Number(reservable.has(a)) - Number(reservable.has(b)) ||
+                  scorePlaceholderForTri(a, allowRelaxed) - scorePlaceholderForTri(b, allowRelaxed) ||
+                  (a.bucketId && a.bucketId === b.bucketId
+                    ? (a.choicePool.length || 999) - (b.choicePool.length || 999)
+                    : 0)
+              );
 
               for (let i = 0; i < remPh.length; i++) {
                 const pe = remPh[i];
@@ -5598,13 +6098,12 @@
                 ) {
                   continue;
                 }
-                // Ensure at least one distinct offered & ready unit exists in this trimester for bucket-scoped placeholders!
+                // Ensure distinct offered & ready units exist across all slots placed in this bucket this trimester!
                 if (pe.choicePool.length > 0) {
                   const alreadyInBucket = pe.bucketId ? (placedBucketPhCount[pe.bucketId] || 0) : 0;
-                  const readyCnt = countReadyPoolInTri(pe, !allowRelaxed);
-                  if (readyCnt <= alreadyInBucket) {
+                  if (!canAssignDistinctBucketPool(pe, !allowRelaxed)) {
                     if (mode !== "none" && tNum === 3 ? t3Choices(pe).length <= alreadyInBucket :
-                        (!(y > stdYears && countReadyPoolInTri(pe, false) > 0) && !(y > stdYears + 1))) {
+                        (!(y > stdYears && canAssignDistinctBucketPool(pe, false)) && !(y > stdYears + 1))) {
                       continue;
                     }
                   }
@@ -5618,7 +6117,11 @@
                 }
                 yrObj.trimesters[tNum].push(pe.slot);
                 placedPhThisTri.push(pe);
-                if (pe.bucketId) placedBucketPhCount[pe.bucketId] = (placedBucketPhCount[pe.bucketId] || 0) + 1;
+                if (pe.bucketId) {
+                  placedBucketPhCount[pe.bucketId] = (placedBucketPhCount[pe.bucketId] || 0) + 1;
+                  if (!placedBucketPhList[pe.bucketId]) placedBucketPhList[pe.bucketId] = [];
+                  placedBucketPhList[pe.bucketId].push(pe);
+                }
                 if (enableT1T2Balance && getPhFlexRank(pe) === 2) {
                   const gKey = getPhBalanceGroupKey(pe);
                   placedGroupInT1[gKey] = (placedGroupInT1[gKey] || 0) + 1;
@@ -5637,11 +6140,21 @@
           for (const u of flexibleUnits) {
             if (reservedForT3.has(u)) continue;
             if (isSpread && !u.t3RepeatOnly && getUnitEffectiveTrimesters(u, planYear).includes(3) &&
-                reservedT3Cp + (u.cp ?? 6) <= reserveLimit && (directCp > 0 || flexibleUnits.size === 1)) {
+                reservedT3Cp + (u.cp ?? 6) <= curYearT3Budget && (directCp > 0 || flexibleUnits.size === 1)) {
               reservedForT3.add(u);
               reservedT3Cp += u.cp ?? 6;
             } else {
               tryPlaceInTri(u, false);
+            }
+          }
+          // Safety backfill: if T1/T2 still has open space after Pass 1 + Pass 3, never leave a hole because of curriculumT3Deferred!
+          if (curriculumT3Deferred.size > 0 && triEffCp < maxThisTri) {
+            for (const u of curriculumT3Deferred) {
+              if (triEffCp >= maxThisTri) break;
+              if (tryPlaceInTri(u, false)) {
+                reservedForT3.delete(u);
+                reservedT3Cp = Math.max(0, reservedT3Cp - (u.cp ?? 6));
+              }
             }
           }
 
@@ -5735,8 +6248,25 @@
     const t3CourseUnits = chosenList.filter(offeredInT3).length;
 
     const standardYear = Math.floor(stdSim.lastChrono / 3);
-    let candidate = simulateSchedule(strategy);
     const spreadFits = (sim) => sim.complete && sim.t3PlacedCount > 0 && Math.floor(sim.lastChrono / 3) <= standardYear;
+    function scoreSpreadCandidate(sim) {
+      if (!spreadFits(sim)) return -1e9;
+      const yearsWithT3 = sim.yearShape.filter((ys) => ys.counts[2] > 0).length;
+      return (
+        sim.t3ConcreteUnitsPlaced * 45 +
+        sim.t3CurriculumPlaceholdersPlaced * 18 +
+        sim.t3PlacedCount * 6 +
+        yearsWithT3 * 20 -
+        sim.peakTriCp * 3 -
+        (sim.onlyElectivesInT3 ? 80 : 0) -
+        Math.floor(sim.lastChrono / 3) * 100
+      );
+    }
+
+    let candidate = strategy === "spread"
+      ? simulateSchedule("spread", { preferCurriculumT3: true })
+      : simulateSchedule(strategy);
+
     if (strategy === "accelerate") {
       for (const deferToT3 of [false, true]) {
         const alternative = simulateSchedule(strategy, { prioritizeLimitedChoices: true, deferToT3 });
@@ -5744,41 +6274,87 @@
           candidate = alternative;
         }
       }
-    } else if (!spreadFits(candidate)) {
-      // A partial final year or a small intake may only have room for one T3 choice.
-      for (const reserveCp of [12, 6]) {
-        const alternative = simulateSchedule(strategy, { prioritizeLimitedChoices: true, reserveLimit: reserveCp });
-        if (spreadFits(alternative)) {
-          candidate = alternative;
-          break;
+    } else {
+      // Compare curriculum-first 3+3+2 against classic 3+3+2 and pick the stronger curriculum-backed spread!
+      const classicSpread = simulateSchedule("spread", { preferCurriculumT3: false });
+      if (scoreSpreadCandidate(classicSpread) > scoreSpreadCandidate(candidate)) {
+        candidate = classicSpread;
+      }
+      if (!spreadFits(candidate)) {
+        for (const prefCurr of [true, false]) {
+          for (const reserveCp of [12, 6]) {
+            const alternative = simulateSchedule("spread", {
+              prioritizeLimitedChoices: true,
+              reserveLimit: reserveCp,
+              preferCurriculumT3: prefCurr,
+            });
+            if (scoreSpreadCandidate(alternative) > scoreSpreadCandidate(candidate)) {
+              candidate = alternative;
+            }
+          }
+          if (spreadFits(candidate)) break;
         }
       }
-    }
-    if (strategy === "spread" && !spreadFits(candidate) && nextPlan.studyLoad !== "Part-time") {
-      const mainTris = [];
-      for (let y = 0; y <= standardYear; y++) mainTris.push(y * 3, y * 3 + 1);
-      for (const limitedFirst of [false, true]) {
-        // One constrained offering is often responsible, even if raising every cap
-        // at once makes the greedy scheduler choose a worse sequence.
-        for (const chrono of mainTris) {
-          const trial = simulateSchedule("spread", { relaxedTris: new Set([chrono]), prioritizeLimitedChoices: limitedFirst });
-          if (spreadFits(trial)) {
-            candidate = trial;
-            break;
+      // Phase 7: Per-Year Adaptive T3 Load-Spread (3+3+2 -> 4+3+1 / 3+4+1 -> 4+4+0)!
+      // Unlocks courses with T3 units in early/middle years (e.g. BEXSS, BCEP, BEDECE, BURP, DPS, GDPSY)
+      // instead of falling all the way back to 4+4+0 when full 3+3+2 across every year cannot fit!
+      if (!spreadFits(candidate) && nextPlan.studyLoad !== "Part-time") {
+        const numAdaptYears = standardYear + 1;
+        const adaptiveCaps = {};
+        for (let ay = 1; ay <= numAdaptYears + 1; ay++) adaptiveCaps[ay] = [24, 24, 0];
+        let bestAdaptive = null;
+
+        for (let ay = 1; ay <= numAdaptYears; ay++) {
+          const yearOptions = [
+            { caps: [18, 18, 12], minT3: 2 }, // 3+3+2
+            { caps: [24, 18, 6], minT3: 1 },  // 4+3+1
+            { caps: [18, 24, 6], minT3: 1 },  // 3+4+1
+          ];
+          let chosenForYear = null;
+          let chosenTrial = null;
+          let chosenScore = -1e9;
+
+          for (const opt of yearOptions) {
+            const trialCaps = { ...adaptiveCaps, [ay]: opt.caps };
+            const trial = simulateSchedule("spread", {
+              yearCaps: trialCaps,
+              preferCurriculumT3: true,
+              reserveLimit: opt.caps[2],
+            });
+            const t3InY = trial.yearShape[ay - 1]?.counts?.[2] || 0;
+            if (trial.complete && Math.floor(trial.lastChrono / 3) <= standardYear && t3InY >= opt.minT3) {
+              const sc = scoreSpreadCandidate(trial) + (opt.minT3 === 2 ? 30 : 0);
+              if (sc > chosenScore) {
+                chosenScore = sc;
+                chosenForYear = opt.caps;
+                chosenTrial = trial;
+              }
+              if (opt.minT3 === 2) break; // full 3+3+2 succeeded for year ay!
+            }
+          }
+          if (chosenForYear && chosenTrial) {
+            adaptiveCaps[ay] = chosenForYear;
+            bestAdaptive = chosenTrial;
           }
         }
-        if (spreadFits(candidate)) break;
-        const relaxed = new Set(mainTris);
-        const trial = simulateSchedule("spread", { relaxedTris: relaxed, prioritizeLimitedChoices: limitedFirst });
-        if (!spreadFits(trial)) continue;
-        candidate = trial;
-        for (const chrono of mainTris) {
-          relaxed.delete(chrono);
-          const tighter = simulateSchedule("spread", { relaxedTris: relaxed, prioritizeLimitedChoices: limitedFirst });
-          if (spreadFits(tighter)) candidate = tighter;
-          else relaxed.add(chrono);
+        if (bestAdaptive && spreadFits(bestAdaptive)) {
+          candidate = bestAdaptive;
         }
-        break;
+      }
+      // Final single-trimester relaxation fallback if adaptive still couldn't place T3
+      if (!spreadFits(candidate) && nextPlan.studyLoad !== "Part-time") {
+        const mainTris = [];
+        for (let y = 0; y <= standardYear; y++) mainTris.push(y * 3, y * 3 + 1);
+        for (const limitedFirst of [false, true]) {
+          for (const chrono of mainTris) {
+            const trial = simulateSchedule("spread", { relaxedTris: new Set([chrono]), prioritizeLimitedChoices: limitedFirst, preferCurriculumT3: true });
+            if (spreadFits(trial)) {
+              candidate = trial;
+              break;
+            }
+          }
+          if (spreadFits(candidate)) break;
+        }
       }
     }
     const faster = candidate.complete && candidate.lastChrono < stdSim.lastChrono;
@@ -5794,7 +6370,14 @@
       strategy, status, trimestersSaved: Math.max(0, -finishDeltaTris), finishDeltaTris,
       sameCalendarYear: Math.floor(active.lastChrono / 3) === standardYear,
       stdFinishLabel: stdSim.finishLabel, accFinishLabel: active.finishLabel,
-      t3PlacedCount: active.t3PlacedCount, peakTriCpStd: stdSim.peakTriCp, peakTriCpActive: active.peakTriCp,
+      t3PlacedCount: active.t3PlacedCount,
+      t3ConcreteUnitsPlaced: active.t3ConcreteUnitsPlaced,
+      t3PlaceholderSlotsPlaced: active.t3PlaceholderSlotsPlaced,
+      t3CurriculumPlaceholdersPlaced: active.t3CurriculumPlaceholdersPlaced,
+      usedElectivesInT3: active.usedElectivesInT3,
+      onlyElectivesInT3: active.onlyElectivesInT3,
+      t3Pattern: active.t3Pattern,
+      peakTriCpStd: stdSim.peakTriCp, peakTriCpActive: active.peakTriCp,
       yearShapeStd: stdSim.yearShape, yearShapeActive: active.yearShape, bottleneckUnits,
       bottleneckChain: traceBottleneck(limitingSchedule.years, bottleneckUnits, course, nextPlan, data),
       t3MajorUnits, totalMajorUnits, t3CourseUnits, totalCourseUnits,
@@ -5804,6 +6387,7 @@
 
   function summarizeSchedule(years, plan, data) {
     let lastChrono = 0, peakTriCp = 0, t3PlacedCount = 0;
+    let t3ConcreteUnitsPlaced = 0, t3PlaceholderSlotsPlaced = 0, t3CurriculumPlaceholdersPlaced = 0;
     let finalStageUnits = [];
     const yearShape = years.map((year) => {
       const counts = [], cp = [];
@@ -5815,13 +6399,49 @@
           lastChrono = (year.yearNum - 1) * 3 + tri - 1;
           finalStageUnits = slots.filter((sl) => sl.type === "unit").map((sl) => sl.code);
         }
+        if (tri === 3) {
+          for (const sl of slots) {
+            if (sl.type === "unit") {
+              t3ConcreteUnitsPlaced++;
+            } else {
+              t3PlaceholderSlotsPlaced++;
+              if (sl.category !== "elective" && sl.slotKind !== "elective" && sl.slotKind !== "listed_or_elective") {
+                t3CurriculumPlaceholdersPlaced++;
+              }
+            }
+          }
+        }
       }
       peakTriCp = Math.max(peakTriCp, ...cp);
       t3PlacedCount += counts[2];
       return { yearNum: year.yearNum, counts, cp };
     });
+    const t3ElectiveSlotsPlaced = Math.max(0, t3PlaceholderSlotsPlaced - t3CurriculumPlaceholdersPlaced);
+    const usedElectivesInT3 = t3ElectiveSlotsPlaced > 0;
+    const onlyElectivesInT3 = t3PlacedCount > 0 && t3ConcreteUnitsPlaced === 0 && t3CurriculumPlaceholdersPlaced === 0;
+    const distinctPatterns = [];
+    for (const ys of yearShape) {
+      if (ys.counts[0] + ys.counts[1] + ys.counts[2] === 0) continue;
+      const pStr = ys.counts.join("+");
+      if (!distinctPatterns.includes(pStr)) distinctPatterns.push(pStr);
+    }
+    const t3Pattern = distinctPatterns.join(" / ") || (plan.studyLoad === "Part-time" ? "2+2+0" : "4+4+0");
     const finishLabel = `Year ${Math.floor(lastChrono / 3) + 1} · T${lastChrono % 3 + 1}`;
-    return { years, lastChrono, finishLabel, yearShape, peakTriCp, t3PlacedCount, finalStageUnits };
+    return {
+      years,
+      lastChrono,
+      finishLabel,
+      yearShape,
+      peakTriCp,
+      t3PlacedCount,
+      t3ConcreteUnitsPlaced,
+      t3PlaceholderSlotsPlaced,
+      t3CurriculumPlaceholdersPlaced,
+      usedElectivesInT3,
+      onlyElectivesInT3,
+      t3Pattern,
+      finalStageUnits,
+    };
   }
 
   function traceBottleneck(years, finalCodes, course, plan, data) {
@@ -8860,6 +9480,234 @@
     return false;
   }
 
+  /**
+   * Phase 7: Builds a Slot Picker target specification for swapping a swappable concrete unit in-place
+   * (1-click ⇄ Swap on .flex-swappable unit cards without deleting the unit first!).
+   * Scopes cleanly to the unit's exact attributed bucket, exclusive OR-pair, Major Core choice group, or Elective pool.
+   */
+  function getSwapSlotSpecForUnit(course, plan, yearIdx, triNum, slot, report, data) {
+    const code = String(slot?.code || "").trim().toUpperCase();
+    const u = getUnit(code, data, plan.customUnits);
+    const cp = u?.cp ?? slot?.cp ?? 6;
+    const resolved = report?.resolved || resolveCurriculumBuckets(course, plan, data);
+    const bInfo = report?.unitBucketMap?.[code] || resolved.unitBucketMap?.[code] || null;
+    if (bInfo && bInfo.flexibility === "locked") return null;
+    const bucket = bInfo ? (resolved.buckets || []).find((b) => b.id === bInfo.bucketId) || null : null;
+
+    // 1. Check if this unit belongs to a bucket exclusive choice group (e.g. MTHS110 / MTHS120 on BBIOSC)
+    if (bucket && Array.isArray(bucket.exclusiveUnitGroups) && bucket.exclusiveUnitGroups.length > 0) {
+      const matchedGrp = bucket.exclusiveUnitGroups.find((g) => Array.isArray(g) && g.includes(code));
+      if (matchedGrp && matchedGrp.length >= 2) {
+        const shortTitle = bucket.shortTitle || bucket.title || "Choice";
+        return {
+          yearIdx,
+          triNum,
+          replaceSlotId: slot.id,
+          isSwapUnit: true,
+          swapFromCode: code,
+          label: `Swap ${code} (${matchedGrp.join(" / ")})`,
+          slotKind: bucket.category || "core",
+          category: bucket.category || "core",
+          bucketId: bucket.id,
+          bucketTitle: shortTitle,
+          cp,
+          hintCodes: [...matchedGrp],
+          strictHints: true,
+          allowedLevels: null,
+          strictPoolOnly: true,
+        };
+      }
+    }
+
+    // 2. Check if this unit is satisfying a Major Core choice group (e.g. BIOL110 / PSIO110 in BSC)
+    for (const grp of resolved.majorCoreHints?.choiceGroups || []) {
+      if (Array.isArray(grp.codes) && grp.codes.includes(code)) {
+        return {
+          yearIdx,
+          triNum,
+          replaceSlotId: slot.id,
+          isSwapUnit: true,
+          swapFromCode: code,
+          label: `Swap ${code} (${grp.codes.join(" / ")})`,
+          slotKind: bucket?.category || "core",
+          category: bucket?.category || "core",
+          bucketId: bucket?.id || null,
+          bucketTitle: bucket?.shortTitle || "Science Core",
+          cp,
+          hintCodes: [...grp.codes],
+          strictHints: true,
+          allowedLevels: null,
+          strictPoolOnly: true,
+        };
+      }
+    }
+
+    // 3. Non-elective bucket choice (Core Choice, Major Choice, Minor Choice, Capstone, Listed)
+    if (bucket && bucket.category !== "elective" && Array.isArray(bucket.units) && bucket.units.length > 0) {
+      const shortTitle = bucket.shortTitle || bucket.title || bInfo?.badgeRole || "Listed";
+      // Preserve upper-level requirement if removing this unit would drop a level-min rule below threshold
+      let allowedLevels = null;
+      if (u && (u.level ?? 100) >= 300 && report && Array.isArray(report.levelChecks)) {
+        const minCheck = report.levelChecks.find(
+          (lc) => lc.kind === "min" && lc.targetCp && lc.currentCp - cp < lc.targetCp && lc.label.includes(String(u.level))
+        );
+        if (minCheck) {
+          const hasOtherSameLevel = bucket.units.some((uc) => {
+            if (uc === code) return false;
+            const ou = getUnit(uc, data, plan.customUnits);
+            return ou && (ou.level ?? 100) === u.level;
+          });
+          if (hasOtherSameLevel) allowedLevels = [u.level];
+        }
+      }
+      return {
+        yearIdx,
+        triNum,
+        replaceSlotId: slot.id,
+        isSwapUnit: true,
+        swapFromCode: code,
+        label: `Swap ${code} (${shortTitle})`,
+        slotKind: bucket.category,
+        category: bucket.category,
+        bucketId: bucket.id,
+        bucketTitle: shortTitle,
+        cp,
+        hintCodes: [],
+        strictHints: false,
+        allowedLevels,
+        strictPoolOnly: true,
+      };
+    }
+
+    // 4. Open Elective / Unlisted choice
+    return {
+      yearIdx,
+      triNum,
+      replaceSlotId: slot.id,
+      isSwapUnit: true,
+      swapFromCode: code,
+      label: `Swap ${code} (Elective Unit)`,
+      slotKind: "elective",
+      category: "elective",
+      bucketId: null,
+      bucketTitle: "Elective",
+      cp,
+      hintCodes: [],
+      strictHints: false,
+      allowedLevels: null,
+      strictPoolOnly: false,
+    };
+  }
+
+  /**
+   * Phase 7: Matches a curated Course Coordinator pathway from `window.UNE_COORDINATOR_PATHWAYS`
+   * (schema: une-coordinator-pathway/v1) against the active course and plan configuration.
+   * Returns `null` when no pathways exist or none are compatible, or `{ pathway, index, exactConfigMatch, matchNotes }`.
+   */
+  function findMatchingCoordinatorPathway(course, plan, pathways) {
+    if (!course || !plan || !Array.isArray(pathways) || pathways.length === 0) return null;
+
+    const normMajors = (arr) =>
+      Array.from(new Set((arr || []).filter(Boolean))).sort().join(",");
+    const normDyn = (obj) =>
+      Object.entries(obj || {})
+        .filter(([, v]) => Boolean(v))
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `${k}=${v}`)
+        .join("|");
+
+    const planMajorsKey = normMajors(plan.selectedMajors);
+    const planMinor = plan.selectedMinor || "";
+    const planDynKey = normDyn(plan.dynamicAosSelections);
+    const hasAdmRules = Boolean(course.structureConfig?.hasAdmissionRules);
+
+    let best = null;
+    pathways.forEach((entry, origIdx) => {
+      const pp = entry && entry.plan;
+      if (!pp || pp.courseCode !== course.code) return;
+      if (entry.handbookYear && entry.handbookYear !== 2027) return;
+      if (!Array.isArray(pp.years) || pp.years.length === 0) return;
+
+      // Reject incompatible admission rule when both specify one
+      if (hasAdmRules && plan.admissionRule && pp.admissionRule && pp.admissionRule !== plan.admissionRule) return;
+
+      // Reject conflicting AOS selections when the user has explicitly selected a different Major/Minor/Dynamic AOS
+      const ppMajorsKey = normMajors(pp.selectedMajors);
+      const ppMinor = pp.selectedMinor || "";
+      const ppDynKey = normDyn(pp.dynamicAosSelections);
+      if (planMajorsKey && ppMajorsKey && ppMajorsKey !== planMajorsKey) return;
+      if (planMinor && ppMinor && ppMinor !== planMinor) return;
+      if (planDynKey && ppDynKey && ppDynKey !== planDynKey) return;
+
+      let score = 100;
+      const matchNotes = [];
+      let exactConfigMatch = true;
+
+      if (hasAdmRules && pp.admissionRule === plan.admissionRule) {
+        score += 20;
+        matchNotes.push(pp.admissionRule);
+      }
+      if (pp.aosStructure && plan.aosStructure) {
+        if (pp.aosStructure === plan.aosStructure) score += 20;
+        else exactConfigMatch = false;
+      }
+      if (planMajorsKey === ppMajorsKey && ppMajorsKey) {
+        score += 30;
+        matchNotes.push("Matching Major");
+      } else if (planMajorsKey !== ppMajorsKey) {
+        exactConfigMatch = false;
+      }
+      if (planMinor === ppMinor && ppMinor) {
+        score += 15;
+        matchNotes.push("Matching Minor/Stream");
+      } else if (planMinor !== ppMinor) {
+        exactConfigMatch = false;
+      }
+      if (planDynKey === ppDynKey && ppDynKey) {
+        score += 30;
+        matchNotes.push("Matching Specialisation");
+      } else if (planDynKey !== ppDynKey) {
+        exactConfigMatch = false;
+      }
+      if (pp.studyLoad && pp.studyLoad === plan.studyLoad) {
+        score += 15;
+        matchNotes.push(pp.studyLoad);
+      } else if (pp.studyLoad && plan.studyLoad && pp.studyLoad !== plan.studyLoad) {
+        score -= 30;
+        exactConfigMatch = false;
+      } else if (pp.studyLoad) {
+        exactConfigMatch = false;
+      }
+      if (pp.commencingTrimester && pp.commencingTrimester === plan.commencingTrimester) {
+        score += 15;
+        matchNotes.push(`Start T${pp.commencingTrimester}`);
+      } else if (pp.commencingTrimester && plan.commencingTrimester && pp.commencingTrimester !== plan.commencingTrimester) {
+        score -= 20;
+        exactConfigMatch = false;
+      } else if (pp.commencingTrimester) {
+        exactConfigMatch = false;
+      }
+      if (pp.preferredMode && pp.preferredMode === plan.preferredMode) {
+        score += 5;
+      }
+      if (pp.t3Strategy && pp.t3Strategy === plan.t3Strategy) {
+        score += 5;
+      }
+
+      if (!best || score > best.score) {
+        best = { pathway: entry, index: origIdx, exactConfigMatch, matchNotes, score };
+      }
+    });
+
+    if (!best) return null;
+    return {
+      pathway: best.pathway,
+      index: best.index,
+      exactConfigMatch: best.exactConfigMatch,
+      matchNotes: best.matchNotes,
+    };
+  }
+
   global.UNEPlannerEngine = {
     uid,
     getUnit,
@@ -8892,6 +9740,8 @@
     suggestPrereqPlacements,
     applySiblingSwapUnit,
     findBestSmartPlacement,
+    getSwapSlotSpecForUnit,
+    findMatchingCoordinatorPathway,
     searchCourses,
     preselectAOS,
   };

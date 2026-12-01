@@ -550,9 +550,10 @@ window.initUNEPlannerApp = function () {
     }
     if (ta.status === "spread") {
       const n = ta.t3PlacedCount || 0;
+      const pat = ta.t3Pattern || "3+3+2";
       return {
         tone: "success",
-        msg: `${head}⇄ 3+3+2: ${n} unit${n === 1 ? "" : "s"} moved into T3, finishing ${ta.accFinishLabel}.${slotsTxt}`,
+        msg: `${head}⇄ ${pat}: ${n} unit${n === 1 ? "" : "s"} moved into T3, finishing ${ta.accFinishLabel}.${slotsTxt}`,
       };
     }
     return {
@@ -607,13 +608,14 @@ window.initUNEPlannerApp = function () {
     }
     if (nextVal === "spread") {
       const s = preview?.spread;
+      const pat = s?.t3Pattern || "3+3+2";
       let body = "";
       if (s && s.feasible) {
-        body = `<p>3+3+2 should finish <strong>${esc(s.finishLabel)}</strong> with a peak of ${esc(s.peakTriCp)} CP per trimester.</p>`;
+        body = `<p>Load-Spread (<strong>${esc(pat)}</strong>) should finish <strong>${esc(s.finishLabel)}</strong> with a peak of ${esc(s.peakTriCp)} CP per trimester.</p>`;
       } else if (s) {
-        body = `<p>No 3+3+2 spread fits before <strong>${esc(preview.stdFinishLabel)}</strong>, so the plan will stay on standard T1/T2 pacing.</p>`;
+        body = `<p>No T3 load-spread fits before <strong>${esc(preview.stdFinishLabel)}</strong>, so the plan will stay on standard T1/T2 pacing.</p>`;
       }
-      return { tone: "spread", icon: "⇄", title: "Re-plan with 3+3+2 Load-Spread?", bodyHtml: body, confirmLabel: "Re-plan with 3+3+2" };
+      return { tone: "spread", icon: "⇄", title: `Re-plan with T3 Load-Spread (${pat})?`, bodyHtml: body, confirmLabel: `Re-plan with ${pat}` };
     }
     return { tone: "warning", icon: "↻", title: "Turn T3 off and re-plan?", bodyHtml: "<p>Units will be re-scheduled into Trimesters 1 and 2 only.</p>", confirmLabel: "Turn T3 off" };
   }
@@ -674,6 +676,8 @@ window.initUNEPlannerApp = function () {
         shortTitle: info.shortTitle || info.bucketTitle || CAT_LABELS[cat] || "Elective",
         category: cat,
         badgeRole: info.badgeRole || CAT_LABELS[cat] || "Unit",
+        flexibility: info.flexibility || null,
+        flexibilityReason: info.flexibilityReason || "",
       };
     }
     const bId = report?.resolved?.attributedBucketByCode?.[code];
@@ -685,6 +689,8 @@ window.initUNEPlannerApp = function () {
       shortTitle: bucket?.title || "Elective",
       category: cat,
       badgeRole: CAT_LABELS[cat] || "Unit",
+      flexibility: null,
+      flexibilityReason: "",
     };
   }
 
@@ -1029,6 +1035,8 @@ window.initUNEPlannerApp = function () {
     const course = getCurrentCourse();
     const plan = getCurrentPlan();
     const { yearIdx, triNum: fromTri, replaceSlotId } = state.targetSlot;
+    const wasUnitSwap = Boolean(state.targetSlot.isSwapUnit);
+    const prevCode = state.targetSlot.swapFromCode || "";
     if (typeof Engine.applySiblingSwapUnit !== "function") {
       showToast("Sibling-trimester swap unavailable.");
       return;
@@ -1051,7 +1059,7 @@ window.initUNEPlannerApp = function () {
     res.plan.hasUserEdits = true;
     state.savedPlansByCourse[course.code] = res.plan;
     const remaining = findOpenPlaceholders(res.plan);
-    if (state.sidebarTab === "slot" && remaining.length > 0) {
+    if (!wasUnitSwap && state.sidebarTab === "slot" && remaining.length > 0) {
       activateSlotPicker(remaining[0], false);
     } else {
       exitSlotPicker();
@@ -1061,10 +1069,12 @@ window.initUNEPlannerApp = function () {
     saveState();
     renderAll({ resetSidebarScroll: true });
     showToast(
-      res.message ||
-        `Added ${unitCode} to Year ${res.plan.years[yearIdx]?.yearNum || yearIdx + 1}, Trimester ${toTri} (moved ${
-          res.swappedLabel || "Elective"
-        } slot to Trimester ${fromTri}).`
+      wasUnitSwap && prevCode
+        ? `Swapped ${prevCode} (T${fromTri}) → ${unitCode} (Y${res.plan.years[yearIdx]?.yearNum || yearIdx + 1} T${toTri}).`
+        : res.message ||
+            `Added ${unitCode} to Year ${res.plan.years[yearIdx]?.yearNum || yearIdx + 1}, Trimester ${toTri} (moved ${
+              res.swappedLabel || "Elective"
+            } slot to Trimester ${fromTri}).`
     );
   }
 
@@ -1209,8 +1219,26 @@ window.initUNEPlannerApp = function () {
           plan.hasUserEdits = true;
           if (replaceSlotId) {
             const idx = yr.trimesters[triNum].findIndex((s) => s.id === replaceSlotId);
+            const prevSlot = idx !== -1 ? yr.trimesters[triNum][idx] : null;
+            const wasUnitSwap = Boolean(state.targetSlot.isSwapUnit || (prevSlot && prevSlot.type === "unit"));
+            const prevCode = state.targetSlot.swapFromCode || prevSlot?.code || "";
             if (idx !== -1) yr.trimesters[triNum][idx] = newSlot;
             else yr.trimesters[triNum].push(newSlot);
+
+            if (wasUnitSwap) {
+              exitSlotPicker();
+              if (isMobileViewport()) state.mobilePane = "plan";
+              if (isTabletViewport()) state.tabletDrawerOpen = false;
+              saveState();
+              renderAll({ resetSidebarScroll: false });
+              showToast(
+                prevCode
+                  ? `Swapped ${prevCode} → ${code} in Y${yr.yearNum} T${triNum}!`
+                  : `Replaced unit with ${code} in Y${yr.yearNum} T${triNum}!`,
+                { tone: "success" }
+              );
+              return;
+            }
 
             const remaining = findOpenPlaceholders(plan);
             if (state.sidebarTab === "slot" && remaining.length > 0) {
@@ -1665,7 +1693,11 @@ window.initUNEPlannerApp = function () {
     }
     plan.years[newY].trimesters[newT].push(slot);
     if (state.targetSlot && state.targetSlot.replaceSlotId === slotId) {
-      state.targetSlot = buildPlaceholderTarget(slot, plan.years[newY], newY, newT);
+      if (slot.type === "placeholder") {
+        state.targetSlot = buildPlaceholderTarget(slot, plan.years[newY], newY, newT);
+      } else {
+        exitSlotPicker();
+      }
     }
     plan.hasUserEdits = true;
     saveState();
@@ -1740,7 +1772,7 @@ window.initUNEPlannerApp = function () {
     hdr.innerHTML = `
       <div class="brand-group">
         <button class="une-brand-btn" id="btn-brand-home" title="Browse all ${DATA.meta.counts.courses} UNE 2027 Courses">
-          <img class="une-logo-img" src="assets/une-logo.png?v=2027.14" alt="University of New England" width="46" height="46" />
+          <img class="une-logo-img" src="assets/une-logo.png?v=2027.15" alt="University of New England" width="46" height="46" />
           <div class="une-brand-text">
             <span class="une-brand-name">University of New England</span>
             <span class="une-brand-sub">2027 Course &amp; Unit Planner</span>
@@ -3147,7 +3179,11 @@ window.initUNEPlannerApp = function () {
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
             <div>
               <div style="font-weight:800;font-size:13px;color:var(--info);">
-                🎯 Filling Year ${yr?.yearNum || state.targetSlot.yearIdx + 1} (${getPlanYear(yr, state.targetSlot.yearIdx)}) · Trimester ${state.targetSlot.triNum}
+                ${
+                  state.targetSlot.isSwapUnit && state.targetSlot.swapFromCode
+                    ? `⇄ Swapping ${esc(state.targetSlot.swapFromCode)} in Year ${yr?.yearNum || state.targetSlot.yearIdx + 1} (${getPlanYear(yr, state.targetSlot.yearIdx)}) · Trimester ${state.targetSlot.triNum}`
+                    : `🎯 Filling Year ${yr?.yearNum || state.targetSlot.yearIdx + 1} (${getPlanYear(yr, state.targetSlot.yearIdx)}) · Trimester ${state.targetSlot.triNum}`
+                }
               </div>
               <div style="font-weight:700;font-size:12px;color:var(--text);margin-top:1px;">${esc(slotEval.spec.title)}</div>
               <div style="font-size:11px;color:var(--text-subtle);">${esc(slotEval.spec.subtitle)}</div>
@@ -4159,17 +4195,32 @@ window.initUNEPlannerApp = function () {
       showSpreadCta = spreadOk;
     } else if (ta.status === "spread") {
       icon = "⇄";
-      kicker = "T3 Load-Spread (3+3+2) active";
-      title = `${n} unit${n === 1 ? "" : "s"} moved into T3, finishing ${ta.accFinishLabel}`;
-      text = "Your main trimesters are lighter, with the same finish year.";
+      const pat = ta.t3Pattern || "3+3+2";
+      const concN = ta.t3ConcreteUnitsPlaced ?? 0;
+      const curPhN = ta.t3CurriculumPlaceholdersPlaced ?? 0;
+      const phN = ta.t3PlaceholderSlotsPlaced ?? 0;
+      kicker = `T3 Load-Spread (${pat}) active`;
+      title = `${n} slot${n === 1 ? "" : "s"} moved into T3, finishing ${ta.accFinishLabel}`;
+      if (concN > 0 && phN > 0) {
+        text = `Your main trimesters are lighter (${pat} pacing) using ${concN} curriculum unit${concN === 1 ? "" : "s"} and ${phN} ${
+          ta.usedElectivesInT3 && curPhN === 0 ? "open elective" : "choice"
+        } slot${phN === 1 ? "" : "s"} in T3, with the same finish year.`;
+      } else if (concN > 0) {
+        text = `Your main trimesters are lighter (${pat} pacing) using ${concN} T3-offered curriculum unit${concN === 1 ? "" : "s"}, with the same finish year.`;
+      } else if (ta.onlyElectivesInT3) {
+        text = `Your main trimesters are lighter (${pat} pacing) using open elective / listed choice slots in T3, with the same finish year.`;
+      } else {
+        text = `Your main trimesters are lighter (${pat} pacing), with the same finish year.`;
+      }
       metrics = [
+        metric("Pattern", pat, true),
         metric("Peak before", `${ta.peakTriCpStd} CP`),
         metric("Peak now", `${ta.peakTriCpActive} CP`, ta.peakTriCpActive < ta.peakTriCpStd),
         metric("Finish", ta.accFinishLabel),
       ];
     } else {
       icon = "ℹ";
-      kicker = "3+3+2 not possible";
+      kicker = "T3 Load-Spread not possible";
       title = `Kept standard pacing, finishing ${ta.stdFinishLabel}`;
       text = "No T3 spread fits within your standard finish year (too few of your units run in T3).";
       metrics = [metric("Finish", ta.stdFinishLabel)];
@@ -4597,6 +4648,36 @@ window.initUNEPlannerApp = function () {
          </div>`
       : "";
 
+    const coordPathways = Array.isArray(window.UNE_COORDINATOR_PATHWAYS) ? window.UNE_COORDINATOR_PATHWAYS : [];
+    const coordMatchRaw =
+      coordPathways.length > 0 && typeof Engine.findMatchingCoordinatorPathway === "function"
+        ? Engine.findMatchingCoordinatorPathway(course, plan, coordPathways)
+        : null;
+    const coordPathway = coordMatchRaw ? (coordMatchRaw.pathway || coordMatchRaw) : null;
+    const coordBannerHtml = coordPathway
+      ? `<div class="coord-pathway-banner no-print" role="region" aria-label="Coordinator pathway available">
+           <div style="min-width:0;flex:1;">
+             <div style="font-weight:800;font-size:13px;color:var(--primary);">🎓 Coordinator Pathway: ${esc(coordPathway.title || `${course.code} Curated Pathway`)}</div>
+             <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+               ${coordPathway.author ? `Curated by ${esc(coordPathway.author)}` : "Course coordinator suggestion"}${
+                 coordPathway.audience ? ` · ${esc(coordPathway.audience)}` : ""
+               }
+             </div>
+           </div>
+           <div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;">
+             <button type="button" class="btn btn-sm btn-primary" id="btn-load-coord-pathway">Load Pathway</button>
+             <button type="button" class="btn btn-sm btn-soft" id="btn-browse-coord-pathways">All Pathways</button>
+           </div>
+         </div>`
+      : "";
+
+    const boardLegendHtml = !isBoardCompletelyEmpty
+      ? `<div class="board-flex-legend no-print" aria-label="Card border legend">
+           <span class="flex-legend-item"><span class="flex-swatch is-locked" aria-hidden="true"></span><strong>Compulsory Pathway</strong></span>
+           <span class="flex-legend-item"><span class="flex-swatch is-swappable" aria-hidden="true"></span><strong>Swappable Choice</strong> (click ⇄ Swap or Choose Unit)</span>
+         </div>`
+      : "";
+
     const footerControls = `
       <div class="no-print" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <button class="btn" id="btn-add-year">+ Add Year ${(plan.years?.length || 0) + 1}</button>
@@ -4604,7 +4685,49 @@ window.initUNEPlannerApp = function () {
       </div>
     `;
 
-    board.innerHTML = renderT3BannerHtml(course, plan, t3Preview) + progressHtml + emptyWelcome + mobileTriBar + yearsHtml + blinkingNoteHtml + footerControls;
+    board.innerHTML =
+      renderT3BannerHtml(course, plan, t3Preview) +
+      progressHtml +
+      coordBannerHtml +
+      emptyWelcome +
+      mobileTriBar +
+      boardLegendHtml +
+      yearsHtml +
+      blinkingNoteHtml +
+      footerControls;
+
+    const loadCoordBtn = document.getElementById("btn-load-coord-pathway");
+    if (loadCoordBtn && coordPathway && coordPathway.plan) {
+      loadCoordBtn.onclick = async () => {
+        const curPlan = getCurrentPlan();
+        const ok = await confirmAutoPlanOverwrite(curPlan, {
+          title: `Load coordinator pathway “${coordPathway.title || course.code}”?`,
+          confirmLabel: "Load pathway",
+        });
+        if (!ok) return;
+        const sanitized = validateAndSanitizePlan(coordPathway.plan, course.code);
+        if (!sanitized) {
+          showToast("Could not load coordinator pathway — invalid plan structure.", { tone: "warning" });
+          return;
+        }
+        const snap = takeUndoSnapshot(course, curPlan, true);
+        sanitized.hasUserEdits = true;
+        state.savedPlansByCourse[course.code] = sanitized;
+        exitSlotPicker();
+        state.t3BannerDismissedFor = null;
+        saveState();
+        renderAll({ resetSidebarScroll: true });
+        state.undoSnapshot = snap;
+        showToast(`Loaded coordinator pathway: ${coordPathway.title || course.code}.`, {
+          tone: "success",
+          onUndo: snap ? restoreUndoSnapshot : null,
+        });
+      };
+    }
+    const browseCoordBtn = document.getElementById("btn-browse-coord-pathways");
+    if (browseCoordBtn && typeof openCoordinatorPathways === "function") {
+      browseCoordBtn.onclick = openCoordinatorPathways;
+    }
 
     const jumpNextPh = document.getElementById("btn-jump-next-placeholder");
     if (jumpNextPh && openPlaceholders.length > 0) {
@@ -4758,6 +4881,53 @@ window.initUNEPlannerApp = function () {
         e.stopPropagation();
         const [uCode, yIdxStr, tNumStr] = (btn.dataset.suggestPrereq || "").split("|");
         if (uCode) openPrereqSuggestModal(uCode, Number(yIdxStr), Number(tNumStr));
+      };
+    });
+
+    board.querySelectorAll("[data-swap-unit-slot]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const [yIdxStr, tNumStr, slotId] = (btn.dataset.swapUnitSlot || "").split("|");
+        const yIdx = Number(yIdxStr);
+        const tNum = Number(tNumStr);
+        const yr = plan.years[yIdx];
+        const slotObj = (yr?.trimesters?.[tNum] || []).find((s) => s.id === slotId);
+        if (!slotObj) return;
+        const curReport = Engine.validatePlan(course, plan, DATA);
+        let spec = null;
+        if (typeof Engine.getSwapSlotSpecForUnit === "function") {
+          spec = Engine.getSwapSlotSpecForUnit(course, plan, yIdx, tNum, slotObj, curReport, DATA);
+        }
+        if (!spec) {
+          const bi = getUnitBucketInfo(slotObj.code, curReport);
+          spec = {
+            yearIdx: yIdx,
+            yearNum: yr?.yearNum || yIdx + 1,
+            planYear: getPlanYear(yr, yIdx),
+            triNum: tNum,
+            replaceSlotId: slotId,
+            isSwapUnit: true,
+            swapFromCode: slotObj.code,
+            label: `Swap ${slotObj.code} (${bi.bucketTitle || "Choice"})`,
+            category: bi.category,
+            bucketId: bi.bucketId,
+            bucketTitle: bi.bucketTitle,
+          };
+        }
+        activateSlotPicker(
+          {
+            ...spec,
+            yearIdx: yIdx,
+            yearNum: spec.yearNum || yr?.yearNum || yIdx + 1,
+            planYear: spec.planYear || getPlanYear(yr, yIdx),
+            triNum: tNum,
+            replaceSlotId: spec.replaceSlotId || slotId,
+            isSwapUnit: true,
+            swapFromCode: spec.swapFromCode || slotObj.code,
+          },
+          true
+        );
+        renderAll({ resetSidebarScroll: true });
       };
     });
 
@@ -5207,12 +5377,25 @@ window.initUNEPlannerApp = function () {
     const curFlatIdx = yIdx * 3 + (tNum - 1);
     const minFlatIdx = Math.max(0, (plan.commencingTrimester || 1) - 1);
     const disableMoveBack = curFlatIdx === 0 || curFlatIdx === minFlatIdx;
-    // Required = unit sits in a mandatory course/AOS bucket; anything else was a choice
+    // Compulsory ("locked") vs Swappable Choice ("swappable") visual classification
     const isMandatory = (bucketMap?.[bInfo.bucketId] || {}).poolKind === "mandatory";
-    const kindCls = isMandatory ? "is-mandatory" : "is-user-pick";
-    const kindTag = `<span class="slot-kind-tag ${kindCls}" title="${isMandatory ? "Required unit for your course / area of study" : "Chosen from a list or open elective pool"}">${
-      isMandatory ? "Required" : "Choice"
+    const isLocked = bInfo.flexibility ? bInfo.flexibility === "locked" : isMandatory;
+    const flexCls = isLocked ? "flex-locked" : "flex-swappable";
+    const isSwapTarget = Boolean(state.targetSlot && state.targetSlot.replaceSlotId === slot.id);
+    const kindCls = isLocked ? "is-mandatory" : "is-user-pick";
+    const flexTip =
+      bInfo.flexibilityReason ||
+      (isLocked ? "Compulsory unit for your course / area of study" : "Swappable choice — click ⇄ Swap to pick another eligible unit");
+    const kindTag = `<span class="slot-kind-tag ${kindCls}" title="${esc(flexTip)}">${
+      isLocked ? "Required" : "Choice"
     }</span>`;
+    const swapUnitBtnHtml = !isLocked
+      ? `<button type="button" class="btn-swap-unit no-print" data-swap-unit-slot="${yIdx}|${tNum}|${esc(slot.id)}" title="${esc(
+          bInfo.flexibilityReason
+            ? `Swap for another eligible unit (${bInfo.flexibilityReason})`
+            : "Swap for another eligible unit in this requirement"
+        )}">⇄ Swap</button>`
+      : "";
     const t3Cls = tNum === 3 && t3AutoStatus ? ` t3-moved${t3AutoStatus === "accelerated" ? " is-fasttrack" : ""}` : "";
     const canSuggestPrereq = typeof Engine.suggestPrereqPlacements === "function";
 
@@ -5240,14 +5423,15 @@ window.initUNEPlannerApp = function () {
       .join("");
 
     return `
-      <div class="slot-card cat-${cat} ${statusCls} ${kindCls}${t3Cls}" draggable="true" data-unit-code="${esc(slot.code)}" data-drag-board="${yIdx}|${tNum}|${esc(slot.id)}|${esc(slot.code)}"${
-        t3Cls ? ` title="Placed in T3 by ${t3AutoStatus === "accelerated" ? "Fast-Track" : "3+3+2 Load-Spread"}"` : ""
+      <div class="slot-card cat-${cat} ${flexCls} ${statusCls} ${kindCls}${isSwapTarget ? " is-swap-target selected" : ""}${t3Cls}" draggable="true" data-unit-code="${esc(slot.code)}" data-drag-board="${yIdx}|${tNum}|${esc(slot.id)}|${esc(slot.code)}"${
+        t3Cls ? ` title="Placed in T3 by ${t3AutoStatus === "accelerated" ? "Fast-Track" : "Load-Spread"}"` : ""
       }>
         <div class="slot-top">
           <button class="unit-code-link" data-inspect-unit="${esc(slot.code)}">
             ${esc(slot.code)} <span style="font-weight:500;color:var(--text-subtle);">· ${esc(u ? (u.cp ?? 6) : (slot.cp ?? 6))} CP</span>
           </button>
           <div class="slot-actions no-print">
+            ${swapUnitBtnHtml}
             <button class="icon-action" data-move-slot="${yIdx}|${tNum}|${esc(slot.id)}|-1" title="${disableMoveBack ? "At earliest trimester" : "Move earlier"}" ${disableMoveBack ? "disabled" : ""}>◀</button>
             <button class="icon-action" data-move-slot="${yIdx}|${tNum}|${esc(slot.id)}|1" title="Move later">▶</button>
             <button class="icon-action remove" data-remove-slot="${yIdx}|${tNum}|${esc(slot.id)}" title="Remove unit">✕</button>
@@ -5553,6 +5737,9 @@ window.initUNEPlannerApp = function () {
           if (idx === -1) return;
           const [moved] = fromList.splice(idx, 1);
           plan.years[toY].trimesters[toT].push(moved);
+          if (state.targetSlot?.replaceSlotId === moved.id) {
+            exitSlotPicker();
+          }
         } else if (drag.source === "placeholder") {
           if (drag.fromYearIdx === toY && drag.fromTriNum === toT) {
             state.dragging = null;
@@ -6826,7 +7013,7 @@ window.initUNEPlannerApp = function () {
             id: d.id || feedbackId(),
             email: d.email,
             sent: false,
-            appVersion: "v2027.14",
+            appVersion: "v2027.15",
             reviewer: reviewer || "Staff Tester",
             category,
             units,
