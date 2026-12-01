@@ -4490,6 +4490,22 @@ html.dark .config-highlight-pulse {
   padding: 7px 10px;
 }
 
+/* ---------- v2027.14: Early-Completion ("First N CP") Rule Pill ---------- */
+.badge-first-cp {
+  background: var(--info-bg);
+  color: var(--info);
+  border: 1px solid var(--info-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-first-cp.is-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+
 /* ---------- (7) Keyboard Focus ---------- */
 :where(.t3-cta, .t3-cta-ghost, .t3-banner-dismiss, button.t3-chain-step, .t3-chain-step > button,
   .seg-btn, .btn-cancel, .btn-confirm, .confirm-modal-check input, .toast-undo-btn,

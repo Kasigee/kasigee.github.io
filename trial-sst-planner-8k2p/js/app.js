@@ -783,6 +783,15 @@ window.initUNEPlannerApp = function () {
               cleanPh.levelMax = Number(s.levelMax);
             }
             if (typeof s.strictPoolOnly === "boolean") cleanPh.strictPoolOnly = s.strictPoolOnly;
+            if (s.completeWithinFirstCp !== undefined && s.completeWithinFirstCp !== null && Number.isFinite(Number(s.completeWithinFirstCp)) && Number(s.completeWithinFirstCp) > 0) {
+              cleanPh.completeWithinFirstCp = Math.floor(Number(s.completeWithinFirstCp));
+            }
+            if (s.completeWithinFirstTris !== undefined && s.completeWithinFirstTris !== null && Number.isFinite(Number(s.completeWithinFirstTris)) && Number(s.completeWithinFirstTris) > 0) {
+              cleanPh.completeWithinFirstTris = Math.floor(Number(s.completeWithinFirstTris));
+            }
+            if (typeof s.completeWithinFirstNote === "string" && s.completeWithinFirstNote.trim()) {
+              cleanPh.completeWithinFirstNote = s.completeWithinFirstNote.trim().slice(0, 200);
+            }
             tris[t].push(cleanPh);
           }
         }
@@ -1731,7 +1740,7 @@ window.initUNEPlannerApp = function () {
     hdr.innerHTML = `
       <div class="brand-group">
         <button class="une-brand-btn" id="btn-brand-home" title="Browse all ${DATA.meta.counts.courses} UNE 2027 Courses">
-          <img class="une-logo-img" src="assets/une-logo.png?v=2027.13" alt="University of New England" width="46" height="46" />
+          <img class="une-logo-img" src="assets/une-logo.png?v=2027.14" alt="University of New England" width="46" height="46" />
           <div class="une-brand-text">
             <span class="une-brand-name">University of New England</span>
             <span class="une-brand-sub">2027 Course &amp; Unit Planner</span>
@@ -3285,12 +3294,24 @@ window.initUNEPlannerApp = function () {
             bucketCardsHtml = baseUnits.map((uCode) => renderPoolUnitCard(uCode, plan, majorCoreHints)).join("");
           }
 
+          const isEarlyWarn = Boolean(b.earlyDeadlineViolated || b.earlyCompletionViolated);
+          const firstCpBadgeHtml = b.completeWithinFirstCp
+            ? `<span class="badge-mini badge-first-cp${isEarlyWarn ? " is-warn" : ""}" title="${esc(
+                b.completeWithinFirstNote || `Must be completed within the first ${b.completeWithinFirstCp} credit points of study`
+              )}">⏱ First ${esc(b.completeWithinFirstCp)} CP</span>`
+            : b.completeWithinFirstTris
+            ? `<span class="badge-mini badge-first-cp${isEarlyWarn ? " is-warn" : ""}" title="${esc(
+                b.completeWithinFirstNote || `Must be completed within the first ${b.completeWithinFirstTris} trimesters of study`
+              )}">⏱ First ${esc(b.completeWithinFirstTris)} Tri${Number(b.completeWithinFirstTris) === 1 ? "" : "s"}</span>`
+            : "";
+
           return `
             <div class="bucket-card">
               <button class="bucket-header" data-toggle-bucket="${esc(b.id)}">
                 <div class="bucket-title-row">
                   <span class="cat-dot" style="background:${CAT_COLORS[b.category] || "var(--primary)"};"></span>
                   <span style="overflow:hidden;text-overflow:ellipsis;">${esc(b.title)}</span>
+                  ${firstCpBadgeHtml}
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <span class="bucket-cp-pill ${esc(b.status)}" title="${
@@ -5110,6 +5131,23 @@ window.initUNEPlannerApp = function () {
       const minFlatIdxPh = Math.max(0, (plan.commencingTrimester || 1) - 1);
       const disableMoveBackPh = curFlatIdxPh === 0 || curFlatIdxPh === minFlatIdxPh;
 
+      const phBucketObj = slot.bucketId ? bucketMap?.[slot.bucketId] : null;
+      const phFirstCp = slot.completeWithinFirstCp || phBucketObj?.completeWithinFirstCp || null;
+      const phFirstTris = slot.completeWithinFirstTris || phBucketObj?.completeWithinFirstTris || null;
+      const phFirstCpNote =
+        slot.completeWithinFirstNote ||
+        phBucketObj?.completeWithinFirstNote ||
+        (phFirstCp
+          ? `Must be completed within the first ${phFirstCp} credit points of study`
+          : phFirstTris
+          ? `Must be completed within the first ${phFirstTris} trimesters of study`
+          : "");
+      const phFirstCpBadge = phFirstCp
+        ? `<span class="badge-mini badge-first-cp" title="${esc(phFirstCpNote)}">⏱ First ${esc(phFirstCp)} CP</span>`
+        : phFirstTris
+        ? `<span class="badge-mini badge-first-cp" title="${esc(phFirstCpNote)}">⏱ First ${esc(phFirstTris)} Tri${Number(phFirstTris) === 1 ? "" : "s"}</span>`
+        : "";
+
       return `
         <div class="slot-placeholder cat-${phCat} ${isSelected ? "selected is-selected" : ""}"
              draggable="true"
@@ -5119,6 +5157,7 @@ window.initUNEPlannerApp = function () {
             <div class="slot-placeholder-badges">
               <span class="cat-tag cat-${phCat}">${esc(roleLabel)}</span>
               <span class="slot-kind-tag is-open">Open</span>
+              ${phFirstCpBadge}
               ${lvlChip}
               <span style="font-size:10.5px;font-weight:700;color:var(--text-subtle);">${esc(slot.cp ?? 6)} CP</span>
             </div>
@@ -6787,7 +6826,7 @@ window.initUNEPlannerApp = function () {
             id: d.id || feedbackId(),
             email: d.email,
             sent: false,
-            appVersion: "v2027.13",
+            appVersion: "v2027.14",
             reviewer: reviewer || "Staff Tester",
             category,
             units,

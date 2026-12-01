@@ -1546,6 +1546,57 @@
   /**
    * Flattens an AOS container tree into structured display/validation buckets with exclusive-group tags.
    */
+  /**
+   * Resolves container-level early-completion rules ("within the first 24 CP" or "within the first 2 trimesters"),
+   * reading structured dataset fields (`completeWithinFirstCp`, `completeWithinFirstTris`, `completeWithinFirstNote`,
+   * `completeWithinExclAdvStanding`) with parent inheritance and a strict defensive prose fallback.
+   */
+  function resolveContainerEarlyRule(cont, inheritedRule) {
+    if (cont && (cont.completeWithinFirstCp || cont.completeWithinFirstTris)) {
+      return {
+        completeWithinFirstCp: cont.completeWithinFirstCp || null,
+        completeWithinFirstTris: cont.completeWithinFirstTris || null,
+        completeWithinFirstNote: cont.completeWithinFirstNote || null,
+        completeWithinExclAdvStanding: cont.completeWithinExclAdvStanding !== false,
+      };
+    }
+    const desc = (cont && cont.description) || "";
+    if (desc && /must\s+(?:successfully\s+)?complete\b/i.test(desc)) {
+      const mCp = desc.match(/must\s+(?:successfully\s+)?complete\b[^.]*?\bwithin\s+the\s+first\s+(\d+)\s*(?:cp|cps|credit\s+points?)\b/i);
+      if (mCp) {
+        const n = parseInt(mCp[1], 10);
+        if (n > 0) {
+          const exclAdv = /exclud(?:ing|es?)\s+(?:any\s+)?advanced\s+standing/i.test(desc);
+          return {
+            completeWithinFirstCp: n,
+            completeWithinFirstTris: null,
+            completeWithinFirstNote: `Must complete within the first ${n} CP of attempted units${exclAdv ? " (excluding advanced standing)" : ""}.`,
+            completeWithinExclAdvStanding: exclAdv,
+          };
+        }
+      }
+      const mTri = desc.match(/must\s+(?:successfully\s+)?complete\b[^.]*?\bwithin\s+the\s+first\s+(\d+)\s*trimesters?\b/i);
+      if (mTri) {
+        const n = parseInt(mTri[1], 10);
+        if (n > 0) {
+          const exclAdv = /exclud(?:ing|es?)\s+(?:any\s+)?advanced\s+standing/i.test(desc);
+          return {
+            completeWithinFirstCp: null,
+            completeWithinFirstTris: n,
+            completeWithinFirstNote: `Must complete within the first ${n} trimesters of attempted study${exclAdv ? " (excluding advanced standing)" : ""}.`,
+            completeWithinExclAdvStanding: exclAdv,
+          };
+        }
+      }
+    }
+    return inheritedRule || {
+      completeWithinFirstCp: null,
+      completeWithinFirstTris: null,
+      completeWithinFirstNote: null,
+      completeWithinExclAdvStanding: true,
+    };
+  }
+
   function buildAOSBuckets(aosCode, category, labelPrefix, data, majorCoreHints, activeAdmissionRule) {
     const aos = data.aos[aosCode];
     if (!aos) return [];
@@ -1565,7 +1616,7 @@
     const out = [];
     let exclSeq = 0;
 
-    function walkList(contList, parentTitle, inheritedExcl) {
+    function walkList(contList, parentTitle, inheritedExcl, inheritedEarly) {
       const siblingExclMap = new Map();
       if (!inheritedExcl) {
         assignSiblingExclusiveGroups(contList, `aos_${aosCode}_${++exclSeq}`, siblingExclMap);
@@ -1589,6 +1640,7 @@
         if (isZeroCoreNote) continue;
 
         const ownExcl = inheritedExcl || siblingExclMap.get(cont) || null;
+        const ownEarly = resolveContainerEarlyRule(cont, inheritedEarly);
 
         if (unitItems.length) {
           const { cpMin, cpMax } = computeEffectiveContainerBounds(cont, unitItems, data);
@@ -1608,6 +1660,11 @@
             exclusiveGroupId: ownExcl ? ownExcl.groupId : null,
             exclusiveOptionId: ownExcl ? ownExcl.optionId : null,
             exclusiveGroupTitle: ownExcl ? ownExcl.groupTitle : null,
+            completeWithinFirstCp: ownEarly.completeWithinFirstCp,
+            completeWithinFirstTris: ownEarly.completeWithinFirstTris,
+            completeWithinFirstNote: ownEarly.completeWithinFirstNote,
+            completeWithinExclAdvStanding: ownEarly.completeWithinExclAdvStanding,
+            earlyDeadlineViolated: false,
           });
         }
 
@@ -1620,16 +1677,16 @@
                 groupId: gid,
                 optionId: `${gid}__opt_${idx}`,
                 groupTitle: `${labelPrefix}: ${cont.title}`,
-              });
+              }, ownEarly);
             });
           } else {
-            walkList(children, cont.title, ownExcl);
+            walkList(children, cont.title, ownExcl, ownEarly);
           }
         }
       }
     }
 
-    walkList(aos.containers || [], "", null);
+    walkList(aos.containers || [], "", null, null);
     return out;
   }
 
@@ -1860,6 +1917,10 @@
             description: ruleCont.description || "Complete the following Core Units:",
             items: directUnits,
             children: [],
+            completeWithinFirstCp: ruleCont.completeWithinFirstCp || null,
+            completeWithinFirstTris: ruleCont.completeWithinFirstTris || null,
+            completeWithinFirstNote: ruleCont.completeWithinFirstNote || null,
+            completeWithinExclAdvStanding: ruleCont.completeWithinExclAdvStanding,
           });
         }
         sourceContainers.push(...(ruleCont.children || []));
@@ -1870,7 +1931,7 @@
     let parsedElectiveCap = null;
     let courseExclSeq = 0;
 
-    function walkCourseList(contList, parentTitle, inheritedExcl, parentHasSelectedMinor) {
+    function walkCourseList(contList, parentTitle, inheritedExcl, parentHasSelectedMinor, inheritedEarly) {
       const siblingExclMap = new Map();
       if (!inheritedExcl) {
         assignSiblingExclusiveGroups(contList, `course_${course.code}_${++courseExclSeq}`, siblingExclMap);
@@ -1915,6 +1976,7 @@
           (cfg.aosMode === "dscnce" && titleLow.includes("general studies in science or minor"));
 
         const ownExcl = inheritedExcl || siblingExclMap.get(cont) || null;
+        const ownEarly = resolveContainerEarlyRule(cont, inheritedEarly);
 
         if (!isPureAosContainer && hasUnitItems) {
           const unitItems = (cont.items || []).filter((i) => i.kind === "unit");
@@ -1945,6 +2007,11 @@
             exclusiveGroupId: ownExcl ? ownExcl.groupId : null,
             exclusiveOptionId: ownExcl ? ownExcl.optionId : null,
             exclusiveGroupTitle: ownExcl ? ownExcl.groupTitle : null,
+            completeWithinFirstCp: ownEarly.completeWithinFirstCp,
+            completeWithinFirstTris: ownEarly.completeWithinFirstTris,
+            completeWithinFirstNote: ownEarly.completeWithinFirstNote,
+            completeWithinExclAdvStanding: ownEarly.completeWithinExclAdvStanding,
+            earlyDeadlineViolated: false,
           });
         }
 
@@ -1960,17 +2027,18 @@
                   optionId: `${gid}__opt_${idx}`,
                   groupTitle: cont.title,
                 },
-                thisHasSelectedMinor
+                thisHasSelectedMinor,
+                ownEarly
               );
             });
           } else {
-            walkCourseList(children, cont.title, ownExcl, thisHasSelectedMinor);
+            walkCourseList(children, cont.title, ownExcl, thisHasSelectedMinor, ownEarly);
           }
         }
       }
     }
 
-    walkCourseList(sourceContainers, "", null, false);
+    walkCourseList(sourceContainers, "", null, false, null);
 
     // Insert Major / Minor buckets right after Core buckets
     const coreBuckets = buckets.filter((b) => b.category === "core");
@@ -2466,10 +2534,62 @@
       unitChronosByCode.get(x.code).push(x.chrono);
     }
 
+    // Phase 6: Precompute early-completion bucket rules ("first 24 CP" / "first 2 trimesters", excluding advanced standing)
+    const earlyRuleByUnitCode = new Map();
+    const earlyRuleByBucketId = new Map();
+    if (Array.isArray(resolvedBucketsOpt)) {
+      for (const b of resolvedBucketsOpt) {
+        b.earlyDeadlineViolated = false;
+        if (b.completeWithinFirstCp || b.completeWithinFirstTris) {
+          earlyRuleByBucketId.set(b.id, b);
+          for (const uc of b.units || []) {
+            if (!earlyRuleByUnitCode.has(uc)) earlyRuleByUnitCode.set(uc, b);
+          }
+        }
+      }
+    }
+    const activeChronoMeta = []; // ordered distinct active trimesters on board (excluding advanced standing!)
+    const activeChronoCpMap = new Map(); // chrono -> cp in that tri
+    const activeChronoInfoMap = new Map(); // chrono -> { yearIdx, triNum, planYear }
+    for (const x of placements) {
+      activeChronoCpMap.set(x.chrono, (activeChronoCpMap.get(x.chrono) || 0) + (x.cp ?? 6));
+      if (!activeChronoInfoMap.has(x.chrono)) {
+        activeChronoInfoMap.set(x.chrono, { yearIdx: x.yearIdx, triNum: x.triNum, planYear: x.planYear });
+      }
+    }
+    const sortedActiveChronos = Array.from(activeChronoCpMap.keys()).sort((a, b) => a - b);
+    const attemptedCpBeforeChrono = new Map();
+    const activeTriIndexByChrono = new Map();
+    let cumAttemptedCp = 0;
+    sortedActiveChronos.forEach((ch, idx) => {
+      attemptedCpBeforeChrono.set(ch, cumAttemptedCp);
+      activeTriIndexByChrono.set(ch, idx + 1);
+      activeChronoMeta.push({
+        chrono: ch,
+        priorAttemptedCp: cumAttemptedCp,
+        activeTriIdx: idx + 1,
+        ...activeChronoInfoMap.get(ch),
+      });
+      cumAttemptedCp += activeChronoCpMap.get(ch) || 0;
+    });
+
     const resultsBySlotId = {};
 
     for (const p of placements) {
       if (p.type !== "unit") {
+        // Also mark earlyDeadlineViolated if an early-deadline placeholder itself is placed past its deadline
+        if (p.slot.bucketId && earlyRuleByBucketId.has(p.slot.bucketId)) {
+          const eb = earlyRuleByBucketId.get(p.slot.bucketId);
+          const pAttempted = attemptedCpBeforeChrono.get(p.chrono) || 0;
+          const pActiveTri = activeTriIndexByChrono.get(p.chrono) || 1;
+          const pCpVal = p.cp ?? 6;
+          if (
+            (eb.completeWithinFirstCp && pAttempted + pCpVal > eb.completeWithinFirstCp) ||
+            (eb.completeWithinFirstTris && pActiveTri > eb.completeWithinFirstTris)
+          ) {
+            eb.earlyDeadlineViolated = true;
+          }
+        }
         resultsBySlotId[p.slot.id] = {
           errors: [],
           warnings: [],
@@ -2481,6 +2601,7 @@
           rollingStartInfos: [],
           softModeWarnings: [],
           unmetPrereqWarnings: [],
+          earlyCompletionWarnings: [],
           hasUnmetPrereqs: false,
           offeringCycleInfo: null,
         };
@@ -2490,6 +2611,7 @@
       const warnings = [];
       const softModeWarnings = [];
       const unmetPrereqWarnings = [];
+      const earlyCompletionWarnings = [];
       const infos = [];
       const intensiveAlerts = [];
       const intensiveClashes = [];
@@ -2521,6 +2643,7 @@
           rollingStartInfos,
           softModeWarnings,
           unmetPrereqWarnings,
+          earlyCompletionWarnings,
           hasUnmetPrereqs: false,
           offeringCycleInfo: null,
         };
@@ -2825,6 +2948,61 @@
         }
       }
 
+      // Phase 6: Early-completion course rule enforcement ("within the first N CP" / "within the first N trimesters",
+      // excluding advanced standing!). Guards against impossible offerings (e.g. WRIT101 in official FT T2 starters).
+      const earlyBucket = earlyRuleByUnitCode.get(p.code);
+      if (earlyBucket) {
+        const uCpVal = p.cp ?? 6;
+        const priorAttCp = attemptedCpBeforeChrono.get(p.chrono) || 0;
+        const activeTriIdx = activeTriIndexByChrono.get(p.chrono) || 1;
+        const exclAdv = earlyBucket.completeWithinExclAdvStanding !== false;
+        const effectivePriorCp = exclAdv ? priorAttCp : priorAttCp + (advCp || 0);
+        const bName = earlyBucket.shortTitle || earlyBucket.title;
+
+        if (earlyBucket.completeWithinFirstCp && effectivePriorCp + uCpVal > earlyBucket.completeWithinFirstCp) {
+          const hadEarlierValidOffering = activeChronoMeta.some((m) => {
+            if (m.chrono >= p.chrono) return false;
+            const mPrior = exclAdv ? m.priorAttemptedCp : m.priorAttemptedCp + (advCp || 0);
+            if (mPrior + uCpVal > earlyBucket.completeWithinFirstCp) return false;
+            if (!isUnitAvailableInYear(u, m.planYear)) return false;
+            const uTris = getUnitEffectiveTrimesters(u, m.planYear);
+            if (uTris.length > 0 && !uTris.includes(m.triNum)) return false;
+            if (m.triNum === 3 && u.t3RepeatOnly) return false;
+            return true;
+          });
+          if (hadEarlierValidOffering) {
+            const msg = `Course rule: ${bName} (${p.code}) must be completed within the first ${earlyBucket.completeWithinFirstCp} CP of attempted study${exclAdv ? " (excluding advanced standing)" : ""} — currently placed after ${effectivePriorCp} CP.`;
+            warnings.push(msg);
+            earlyCompletionWarnings.push(msg);
+            earlyBucket.earlyDeadlineViolated = true;
+          } else {
+            infos.push(
+              `${p.code} is placed at its earliest available offering (not offered in earlier trimesters within the first ${earlyBucket.completeWithinFirstCp} CP).`
+            );
+          }
+        } else if (earlyBucket.completeWithinFirstTris && activeTriIdx > earlyBucket.completeWithinFirstTris) {
+          const hadEarlierValidOffering = activeChronoMeta.some((m) => {
+            if (m.chrono >= p.chrono) return false;
+            if (m.activeTriIdx > earlyBucket.completeWithinFirstTris) return false;
+            if (!isUnitAvailableInYear(u, m.planYear)) return false;
+            const uTris = getUnitEffectiveTrimesters(u, m.planYear);
+            if (uTris.length > 0 && !uTris.includes(m.triNum)) return false;
+            if (m.triNum === 3 && u.t3RepeatOnly) return false;
+            return true;
+          });
+          if (hadEarlierValidOffering) {
+            const msg = `Course rule: ${bName} (${p.code}) must be completed within the first ${earlyBucket.completeWithinFirstTris} trimesters of attempted study${exclAdv ? " (excluding advanced standing)" : ""} — currently in active trimester ${activeTriIdx}.`;
+            warnings.push(msg);
+            earlyCompletionWarnings.push(msg);
+            earlyBucket.earlyDeadlineViolated = true;
+          } else {
+            infos.push(
+              `${p.code} is placed at its earliest available offering (not offered in earlier trimesters within the first ${earlyBucket.completeWithinFirstTris} trimesters).`
+            );
+          }
+        }
+      }
+
       resultsBySlotId[p.slot.id] = {
         errors,
         warnings,
@@ -2836,6 +3014,7 @@
         rollingStartInfos,
         softModeWarnings,
         unmetPrereqWarnings,
+        earlyCompletionWarnings,
         hasUnmetPrereqs: unmetPrereqWarnings.length > 0,
         offeringCycleInfo,
       };
@@ -3864,8 +4043,10 @@
         slot,
         choicePool: pool,
         minimumLevel: levelMin || minPoolLvl,
-        targetYearHint,
+        targetYearHint: opts.completeWithinFirstCp || opts.completeWithinFirstTris ? 1 : targetYearHint,
         bucketId: slot.bucketId,
+        completeWithinFirstCp: opts.completeWithinFirstCp || null,
+        completeWithinFirstTris: opts.completeWithinFirstTris || null,
       });
       accCp += cpVal;
     }
@@ -4125,6 +4306,8 @@
           allowedPrefixes: slotAllowedPrefixes,
           strictPoolOnly: true,
           targetYearHint: explicitYearHint || undefined,
+          completeWithinFirstCp: b.completeWithinFirstCp || null,
+          completeWithinFirstTris: b.completeWithinFirstTris || null,
         });
         emittedInBucketIdx++;
         bucketCoveredCp[b.id] = (bucketCoveredCp[b.id] || 0) + step;
@@ -4430,6 +4613,21 @@
       return units;
     }
 
+    // Phase 6: Map concrete units belonging to early-completion buckets ("first 24 CP" / "first 2 trimesters")
+    const unitEarlyDeadlineMap = new Map();
+    for (const b of activeBuckets) {
+      if (b.completeWithinFirstCp || b.completeWithinFirstTris) {
+        for (const uc of b.units || []) {
+          if (!unitEarlyDeadlineMap.has(uc)) {
+            unitEarlyDeadlineMap.set(uc, {
+              withinCp: b.completeWithinFirstCp || null,
+              withinTris: b.completeWithinFirstTris || null,
+            });
+          }
+        }
+      }
+    }
+
     // 4. Placeholder-Aware Chronological Trimester Scheduling ('none' | 'spread' | 'accelerate')
     function simulateSchedule(mode, {
       relaxedTris = new Set(), prioritizeLimitedChoices = false, reserveLimit = 12, deferToT3 = false,
@@ -4440,8 +4638,11 @@
         source: pe,
         slot: { ...pe.slot, id: uid("ph") },
         choicePool: [...pe.choicePool],
+        minimumLevel: pe.minimumLevel || 100,
         targetYearHint: pe.targetYearHint,
         bucketId: pe.bucketId,
+        completeWithinFirstCp: pe.completeWithinFirstCp || null,
+        completeWithinFirstTris: pe.completeWithinFirstTris || null,
       }));
       // Keep enough distinct unit choices for every T3 placeholder. An augmenting
       // path lets an earlier flexible slot give its unit to a later constrained one.
@@ -4586,14 +4787,71 @@
           };
 
           const otherMainTri = tNum === 1 ? 2 : 1;
+          const activeTrisPerYear = allowGeneralT3 ? 3 : 2;
+          const targetPlanYearsForSlack =
+            nextPlan.studyLoad === "Part-time"
+              ? allowGeneralT3
+                ? Math.max(1, Math.ceil(targetStudyCp / 36))
+                : horizonYears
+              : stdYears;
+          const remainingActiveTris = allowGeneralT3
+            ? Math.max(1, (targetPlanYearsForSlack - y) * 3 + (4 - tNum))
+            : Math.max(1, (targetPlanYearsForSlack - y) * 2 + (tNum === 1 ? 2 : 1));
+
+          function isEarlyDeadlineUnit(u) {
+            return Boolean(u && unitEarlyDeadlineMap.has(u.code));
+          }
+          function isEarlyDeadlinePh(pe) {
+            return Boolean(pe && (pe.completeWithinFirstCp || pe.completeWithinFirstTris));
+          }
+          function isCritTightUnit(u) {
+            const sp = critSpans[u.code] || 1;
+            const uTris = getUnitEffectiveTrimesters(u, planYear);
+            const effTris = allowGeneralT3 ? uTris : uTris.filter((t) => t !== 3);
+            const delayCost = effTris.length === 1 ? activeTrisPerYear : 1;
+            return sp + delayCost > remainingActiveTris;
+          }
+
           eligible.sort((a, b) => {
             const aReady = isUnitReadyWithPh(a, doneCtx);
             const bReady = isUnitReadyWithPh(b, doneCtx);
             if (aReady !== bReady) return aReady ? -1 : 1;
 
+            // 1. Course early-completion deadline units ("within the first 24 CP" / "first 2 trimesters") ALWAYS go first!
+            const aEarly = isEarlyDeadlineUnit(a) ? 0 : 1;
+            const bEarly = isEarlyDeadlineUnit(b) ? 0 : 1;
+            if (aEarly !== bEarly) return aEarly - bEarly;
+
             const aSpan = critSpans[a.code] || 1;
             const bSpan = critSpans[b.code] || 1;
-            if (aSpan !== bSpan) return bSpan - aSpan;
+
+            if (mode === "accelerate") {
+              // Fast-Track prioritizes absolute critical-path span to minimize calendar completion
+              if (aSpan !== bSpan) return bSpan - aSpan;
+            } else {
+              // 2. Textbook CPM zero-slack check: truly critical-path-tight units never delay graduation!
+              const aTight = isCritTightUnit(a) ? 0 : 1;
+              const bTight = isCritTightUnit(b) ? 0 : 1;
+              if (aTight !== bTight) return aTight - bTight;
+              if (aTight === 0 && aSpan !== bSpan) return bSpan - aSpan;
+
+              // 3. Pedagogical Level Tier Progression (100 < 200 < 300 < 400 < 500):
+              //    non-tight 300/400-level units never leapfrog ready 100/200-level units!
+              const aTier = Math.floor((a.level ?? 100) / 100);
+              const bTier = Math.floor((b.level ?? 100) / 100);
+              if (aTier !== bTier) return aTier - bTier;
+
+              // 4. Within the same non-tight level tier: prefer trimester-locked units (T1-only / T2-only)
+              //    ahead of T1/T2 flexible units so tight T2 capacity isn't stolen (keeps BCOUNS in 3 years!)
+              const aTrisTier = getUnitEffectiveTrimesters(a, planYear);
+              const bTrisTier = getUnitEffectiveTrimesters(b, planYear);
+              const aLockedTier = aTrisTier.length > 0 && !aTrisTier.includes(otherMainTri) ? 0 : 1;
+              const bLockedTier = bTrisTier.length > 0 && !bTrisTier.includes(otherMainTri) ? 0 : 1;
+              if (tNum !== 3 && aLockedTier !== bLockedTier) return aLockedTier - bLockedTier;
+
+              // 5. Within the same level & offering-lock tier: longer critical-path span first
+              if (aSpan !== bSpan) return bSpan - aSpan;
+            }
 
             const aTris = getUnitEffectiveTrimesters(a, planYear);
             const bTris = getUnitEffectiveTrimesters(b, planYear);
@@ -4814,9 +5072,13 @@
 
           // A flexible terminal unit may be the only task movable out of a crowded
           // trimester. Give constrained choices first access, then backfill unused room.
+          // Never defer early-deadline units, and in non-accelerate mode never let flexible 100-level
+          // units get starved past Year 1 by >=200-level units or placeholders (fixes BAGBUS Y4 MM105/MM110/QM161!).
           const flexibleUnits = new Set();
           if (prioritizeLimitedChoices && tNum < 3) {
             for (const u of eligible) {
+              if (isEarlyDeadlineUnit(u)) continue;
+              if (mode !== "accelerate" && (u.level ?? 100) < 200 && y >= 2) continue;
               const later = getUnitEffectiveTrimesters(u, planYear).filter((t) => t > tNum && (t !== 3 || !u.t3RepeatOnly));
               if ((isSpread || deferToT3 ? later.length : later.includes(tNum + 1)) && !depEdges.has(u.code) && !getApplicableCoreqCodes(u).length &&
                   !remPh.some((pe) => pe.choicePool.length && pe.choicePool.every((c) =>
@@ -4831,13 +5093,161 @@
             }
           }
 
-          // Pass 1: Place ready concrete units while avoiding campus & intensive date clashes
-          let placedAnyInPass = true;
-          while (placedAnyInPass) {
-            placedAnyInPass = false;
-            for (const u of eligible) {
-              if (!(tNum < 3 && reservedForT3.has(u)) && !flexibleUnits.has(u) && tryPlaceInTri(u, false)) placedAnyInPass = true;
+          // Shared placeholder helpers for BOTH Level-Banded Pass 1/3 Interleaving AND Pass 3!
+          const placedBucketPhCount = {}; // bucketId -> count placed in this trimester
+          const readyT3Choices = new Map();
+          function t3Choices(pe) {
+            if (!readyT3Choices.has(pe)) {
+              const choices = [];
+              for (const u of getT3Pool(pe)) {
+                if (getUnitEffectiveTrimesters(u, planYear).includes(3) && isUnitReadyWithPh(u, doneCtx)) choices.push(u);
+                if (choices.length >= placeholderEntries.length) break;
+              }
+              readyT3Choices.set(pe, choices);
             }
+            return readyT3Choices.get(pe);
+          }
+          function isPhT3Only(pe) {
+            if (!pe.choicePool || !pe.choicePool.length) return false;
+            const allTris = new Set();
+            for (const c of pe.choicePool) {
+              const cu = getUnit(c, data, nextPlan.customUnits);
+              if (!cu) continue;
+              for (const tr of getUnitEffectiveTrimesters(cu, planYear)) allTris.add(tr);
+            }
+            return allTris.size === 1 && allTris.has(3);
+          }
+          function countReadyPoolInTri(pe, checkPrereqs) {
+            if (!pe.choicePool || pe.choicePool.length === 0) return 999; // open elective always available
+            let cnt = 0;
+            for (const c of pe.choicePool) {
+              const cu = getUnit(c, data, nextPlan.customUnits);
+              if (!cu) continue;
+              if (cu.offered2027 === false && cu.rollingStartYear && planYear < cu.rollingStartYear) continue;
+              const cTris = getUnitEffectiveTrimesters(cu, planYear);
+              if (cTris.length > 0 && !cTris.includes(tNum)) continue;
+              if (tNum === 3 && cu.t3RepeatOnly) continue;
+              if (pe.slot.allowedLevels && !pe.slot.allowedLevels.includes(cu.level ?? 100)) continue;
+              const cuSpec = getUnitLoadSpec(cu, nextPlan.studyLoad, tNum);
+              const cuAllow = triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0) > 0 ? Math.min(3, triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0)) : 0;
+              if (triEffCp + cuSpec.effCp > maxThisTri + cuAllow && !(triEffCp === 0 && cuSpec.effCp > maxThisTri)) continue;
+              if (checkPrereqs && !isUnitReadyWithPh(cu, doneCtx)) continue;
+              cnt++;
+            }
+            return cnt;
+          }
+
+          // Helper: place early-deadline, prereq-unlocking, or 100/200-level Core placeholders BEFORE higher-level
+          // concrete units can starve them (fixes Robert's BASC Core Maths in Y4 T1 & BACLAW PT Core starvation!).
+          function tryPlaceInterleavedCorePhs(predicateFn) {
+            if (remPh.length === 0) return;
+            if (tNum === 3 && !allowGeneralT3) return;
+            // In FT/PT T1 (mode === 'none'), avoid dumping every slot of a multi-slot T1+T2 Core bucket into T1!
+            const bucketTotalInYearStart = {};
+            if (mode === "none" && tNum === 1 && y <= stdYears) {
+              for (const rpe of remPh) {
+                if (rpe.bucketId) bucketTotalInYearStart[rpe.bucketId] = (bucketTotalInYearStart[rpe.bucketId] || 0) + 1;
+              }
+            }
+            let placedAny = true;
+            while (placedAny && remPh.length > 0) {
+              placedAny = false;
+              for (let i = 0; i < remPh.length; i++) {
+                const pe = remPh[i];
+                if (!predicateFn(pe)) continue;
+                if (tNum === 3 && !allowGeneralT3 && !isPhT3Only(pe)) continue;
+                if (
+                  mode === "none" &&
+                  tNum === 1 &&
+                  y <= stdYears &&
+                  pe.bucketId &&
+                  !isEarlyDeadlinePh(pe) &&
+                  !doesPhUnlockRemainingUnit(pe) &&
+                  (bucketTotalInYearStart[pe.bucketId] || 0) >= 2 &&
+                  (placedBucketPhCount[pe.bucketId] || 0) >= Math.ceil(bucketTotalInYearStart[pe.bucketId] / 2) &&
+                  pe.choicePool.some((c) => {
+                    const cu = getUnit(c, data, nextPlan.customUnits);
+                    return cu && getUnitEffectiveTrimesters(cu, planYear).includes(2);
+                  })
+                ) {
+                  continue;
+                }
+                const phCp = pe.slot.cp ?? 6;
+                const phSmall = phCp > 0 && phCp <= 3 ? phCp : 0;
+                const allowance = triSmallEff + phSmall > 0 ? Math.min(3, triSmallEff + phSmall) : 0;
+                if (triEffCp + phCp > maxThisTri + allowance) {
+                  if (!(triEffCp === 0 && phCp > maxThisTri)) continue;
+                }
+                const spreadYearCap = 48 + Math.min(4, yearSmallDirectCp + phSmall);
+                if (isSpread && yearCpBeforeTri + directCp + phCp > spreadYearCap) continue;
+                if (pe.choicePool.length > 0) {
+                  const alreadyInBucket = pe.bucketId ? (placedBucketPhCount[pe.bucketId] || 0) : 0;
+                  if (countReadyPoolInTri(pe, true) <= alreadyInBucket) continue;
+                }
+                if (isSpread && tNum === 3 && !matchT3Choice(t3Choices(pe), new Set())) continue;
+                remPh.splice(i, 1);
+                yrObj.trimesters[tNum].push(pe.slot);
+                placedPhThisTri.push(pe);
+                if (pe.bucketId) placedBucketPhCount[pe.bucketId] = (placedBucketPhCount[pe.bucketId] || 0) + 1;
+                directCp += phCp;
+                if (phSmall) yearSmallDirectCp += phSmall;
+                triEffCp += phCp;
+                if (phSmall) triSmallEff += phSmall;
+                placedAny = true;
+                break;
+              }
+            }
+          }
+
+          function runConcreteBand(filterFn) {
+            let placedAny = true;
+            while (placedAny) {
+              placedAny = false;
+              for (const u of eligible) {
+                if (!filterFn(u)) continue;
+                if (!(tNum < 3 && reservedForT3.has(u)) && !flexibleUnits.has(u) && tryPlaceInTri(u, false)) {
+                  placedAny = true;
+                }
+              }
+            }
+          }
+
+          // Pass 1: Place ready concrete units in pedagogical level bands (with early-deadline & 100/200-level Core
+          // placeholder interleaving when higher-level concrete units would otherwise starve them!)
+          if (mode === "accelerate") {
+            runConcreteBand(() => true);
+          } else {
+            // Band 0: Course early-completion deadlines + CPM zero-slack critical-path units
+            runConcreteBand((u) => isEarlyDeadlineUnit(u) || isCritTightUnit(u));
+            if (remPh.some((pe) => isEarlyDeadlinePh(pe))) {
+              tryPlaceInterleavedCorePhs((pe) => isEarlyDeadlinePh(pe));
+            }
+            // Band 1: Ready 100-level concrete units
+            runConcreteBand((u) => (u.level ?? 100) < 200);
+            // Band 1.5: Before >=200-level concrete units can claim slots, let ready 100-level Core & unlocking placeholders claim spots!
+            const has200PlusWaiting = eligible.some(
+              (u) => (u.level ?? 100) >= 200 && remUnits.some((r) => r.code === u.code) && isUnitReadyWithPh(u, doneCtx)
+            );
+            if (has200PlusWaiting) {
+              tryPlaceInterleavedCorePhs(
+                (pe) =>
+                  doesPhUnlockRemainingUnit(pe) ||
+                  (pe.slot.category === "core" && (pe.minimumLevel || 100) <= 100 && pe.targetYearHint <= 1)
+              );
+            }
+            // Band 2: Ready 200-level concrete units
+            runConcreteBand((u) => (u.level ?? 100) < 300);
+            // Band 2.5: Before >=300-level concrete units can claim slots, let ready 200-level Core placeholders claim spots!
+            const has300PlusWaiting = eligible.some(
+              (u) => (u.level ?? 100) >= 300 && remUnits.some((r) => r.code === u.code) && isUnitReadyWithPh(u, doneCtx)
+            );
+            if (has300PlusWaiting) {
+              tryPlaceInterleavedCorePhs(
+                (pe) => pe.slot.category === "core" && (pe.minimumLevel || 100) <= 200 && pe.targetYearHint <= 2
+              );
+            }
+            // Band 3: Remaining >=300-level concrete units (300 -> 400 -> 500 in level order!)
+            runConcreteBand(() => true);
           }
 
           // Pass 2: Allow intensive clash ONLY in final standard year OR when deferring delays graduation
@@ -4856,31 +5266,9 @@
           const hasT3OnlyPh =
             tNum === 3 &&
             !allowGeneralT3 &&
-            remPh.some((pe) => {
-              if (!pe.choicePool || !pe.choicePool.length) return false;
-              const allTris = new Set();
-              for (const c of pe.choicePool) {
-                const cu = getUnit(c, data, nextPlan.customUnits);
-                if (!cu) continue;
-                for (const tr of getUnitEffectiveTrimesters(cu, planYear)) allTris.add(tr);
-              }
-              return allTris.size === 1 && allTris.has(3);
-            });
+            remPh.some((pe) => isPhT3Only(pe));
 
           if ((tNum !== 3 || allowGeneralT3 || hasT3OnlyPh) && remPh.length > 0) {
-            const readyT3Choices = new Map();
-            function t3Choices(pe) {
-              if (!readyT3Choices.has(pe)) {
-                const choices = [];
-                for (const u of getT3Pool(pe)) {
-                  if (getUnitEffectiveTrimesters(u, planYear).includes(3) && isUnitReadyWithPh(u, doneCtx)) choices.push(u);
-                  // At most one distinct non-repeatable choice is needed per placeholder in the entire plan.
-                  if (choices.length >= placeholderEntries.length) break;
-                }
-                readyT3Choices.set(pe, choices);
-              }
-              return readyT3Choices.get(pe);
-            }
             // Preserve scarce T3 choices only while another eligible slot can fill this trimester.
             const reservable = new Set();
             if (isSpread && tNum !== 3) {
@@ -4898,7 +5286,7 @@
               for (const pe of remPh) {
                 const cp = pe.slot.cp ?? 6;
                 if (!capacity) break;
-                if (reservable.has(pe) || cp > capacity || doesPhUnlockRemainingUnit(pe)) continue;
+                if (reservable.has(pe) || cp > capacity || doesPhUnlockRemainingUnit(pe) || isEarlyDeadlinePh(pe)) continue;
                 const poolCount = t3Choices(pe).length;
                 if (poolCount <= (bucketCounts.get(pe.bucketId) || 0)) continue;
                 reservable.add(pe);
@@ -4909,18 +5297,6 @@
                   reservedT3Cp += cp;
                 }
               }
-            }
-            const placedBucketPhCount = {}; // bucketId -> count placed in this trimester
-
-            function isPhT3Only(pe) {
-              if (!pe.choicePool || !pe.choicePool.length) return false;
-              const allTris = new Set();
-              for (const c of pe.choicePool) {
-                const cu = getUnit(c, data, nextPlan.customUnits);
-                if (!cu) continue;
-                for (const tr of getUnitEffectiveTrimesters(cu, planYear)) allTris.add(tr);
-              }
-              return allTris.size === 1 && allTris.has(3);
             }
 
             // Phase 4: Intra-Year T1 vs T2 Proportional & Offering-Aware Balancing!
@@ -5094,26 +5470,6 @@
               });
             }
 
-            function countReadyPoolInTri(pe, checkPrereqs) {
-              if (!pe.choicePool || pe.choicePool.length === 0) return 999; // open elective always available
-              let cnt = 0;
-              for (const c of pe.choicePool) {
-                const cu = getUnit(c, data, nextPlan.customUnits);
-                if (!cu) continue;
-                if (cu.offered2027 === false && cu.rollingStartYear && planYear < cu.rollingStartYear) continue;
-                const cTris = getUnitEffectiveTrimesters(cu, planYear);
-                if (cTris.length > 0 && !cTris.includes(tNum)) continue;
-                if (tNum === 3 && cu.t3RepeatOnly) continue;
-                if (pe.slot.allowedLevels && !pe.slot.allowedLevels.includes(cu.level ?? 100)) continue;
-                const cuSpec = getUnitLoadSpec(cu, nextPlan.studyLoad);
-                const cuAllow = triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0) > 0 ? Math.min(3, triSmallEff + (cuSpec.isSmallUnit ? cuSpec.effCp : 0)) : 0;
-                if (triEffCp + cuSpec.effCp > maxThisTri + cuAllow && !(triEffCp === 0 && cuSpec.effCp > maxThisTri)) continue;
-                if (checkPrereqs && !isUnitReadyWithPh(cu, doneCtx)) continue;
-                cnt++;
-              }
-              return cnt;
-            }
-
             function hasReadyFlexFillerForT1(constrainedRank, allowRelaxedFlag) {
               return remPh.some((other) => {
                 if (getPhFlexRank(other) >= constrainedRank) return false;
@@ -5134,6 +5490,7 @@
 
             function shouldDeferConstrainedToT2(pe, allowRelaxedFlag) {
               if (!enableT1T2Balance || estT2PhCap < 6) return false;
+              if (isEarlyDeadlinePh(pe)) return false;
               const rank = getPhFlexRank(pe);
               if (rank < 2) return false;
               const phCp = pe.slot.cp ?? 6;
@@ -5161,6 +5518,7 @@
             function scorePlaceholderForTri(pe, allowRelaxedFlag) {
               const sl = pe.slot;
               let sc = 0;
+              if (isEarlyDeadlinePh(pe)) sc -= 1200;
               const unlocks = doesPhUnlockRemainingUnit(pe);
               if (unlocks) sc -= 600;
 
