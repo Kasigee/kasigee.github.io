@@ -9600,13 +9600,23 @@
   }
 
   /**
-   * Phase 7: Matches a curated Course Coordinator pathway from `window.UNE_COORDINATOR_PATHWAYS`
+   * Phase 7/8: Matches a curated Course Coordinator pathway from `window.UNE_COORDINATOR_PATHWAYS`
    * (schema: une-coordinator-pathway/v1) against the active course and plan configuration.
+   * Options:
+   *  - `exactForAutoPlan` (boolean, default false): when true, returns a pathway ONLY if it is an
+   *    exact configuration match on `courseCode`, `admissionRule`, `aosStructure`, `selectedMajors`,
+   *    `selectedMinor`, `dynamicAosSelections`, `commencingTrimester`, `studyLoad`, and `t3Strategy`
+   *    (intentionally ignoring `preferredMode` mismatch so Online & On Campus students share curated
+   *    progressions while preserving their chosen mode; matching `preferredMode` still breaks ties).
    * Returns `null` when no pathways exist or none are compatible, or `{ pathway, index, exactConfigMatch, matchNotes }`.
    */
-  function findMatchingCoordinatorPathway(course, plan, pathways) {
+  function findMatchingCoordinatorPathway(course, plan, pathways, options) {
     if (!course || !plan || !Array.isArray(pathways) || pathways.length === 0) return null;
 
+    const exactForAutoPlan = Boolean(options && options.exactForAutoPlan);
+    const normRule = (r) => (r == null ? "" : String(r).trim());
+    const normAosStruct = (s) => (s == null || String(s).trim() === "" ? "none" : String(s).trim());
+    const normT3 = (t) => (t == null || String(t).trim() === "" ? "none" : String(t).trim());
     const normMajors = (arr) =>
       Array.from(new Set((arr || []).filter(Boolean))).sort().join(",");
     const normDyn = (obj) =>
@@ -9616,9 +9626,14 @@
         .map(([k, v]) => `${k}=${v}`)
         .join("|");
 
+    const planRule = normRule(plan.admissionRule);
+    const planAosStruct = normAosStruct(plan.aosStructure);
     const planMajorsKey = normMajors(plan.selectedMajors);
     const planMinor = plan.selectedMinor || "";
     const planDynKey = normDyn(plan.dynamicAosSelections);
+    const planLoad = plan.studyLoad || "Full-time";
+    const planStartTri = Number(plan.commencingTrimester || 1);
+    const planT3 = normT3(plan.t3Strategy);
     const hasAdmRules = Boolean(course.structureConfig?.hasAdmissionRules);
 
     let best = null;
@@ -9628,27 +9643,46 @@
       if (entry.handbookYear && entry.handbookYear !== 2027) return;
       if (!Array.isArray(pp.years) || pp.years.length === 0) return;
 
-      // Reject incompatible admission rule when both specify one
-      if (hasAdmRules && plan.admissionRule && pp.admissionRule && pp.admissionRule !== plan.admissionRule) return;
-
-      // Reject conflicting AOS selections when the user has explicitly selected a different Major/Minor/Dynamic AOS
+      const ppRule = normRule(pp.admissionRule);
+      const ppAosStruct = normAosStruct(pp.aosStructure);
       const ppMajorsKey = normMajors(pp.selectedMajors);
       const ppMinor = pp.selectedMinor || "";
       const ppDynKey = normDyn(pp.dynamicAosSelections);
-      if (planMajorsKey && ppMajorsKey && ppMajorsKey !== planMajorsKey) return;
-      if (planMinor && ppMinor && ppMinor !== planMinor) return;
-      if (planDynKey && ppDynKey && ppDynKey !== planDynKey) return;
+      const ppLoad = pp.studyLoad || "";
+      const ppStartTri = pp.commencingTrimester != null ? Number(pp.commencingTrimester) : null;
+      const ppT3 = pp.t3Strategy != null && String(pp.t3Strategy).trim() !== "" ? normT3(pp.t3Strategy) : "";
+
+      if (exactForAutoPlan) {
+        if (ppRule !== planRule) return;
+        if (ppAosStruct !== planAosStruct) return;
+        if (ppMajorsKey !== planMajorsKey) return;
+        if (ppMinor !== planMinor) return;
+        if (ppDynKey !== planDynKey) return;
+        if (!ppLoad || ppLoad !== planLoad) return;
+        if (ppStartTri == null || ppStartTri !== planStartTri) return;
+        if (!ppT3 || ppT3 !== planT3) return;
+      } else {
+        // Reject incompatible admission rule when both specify one
+        if (hasAdmRules && planRule && ppRule && ppRule !== planRule) return;
+
+        // Reject conflicting AOS selections when the user has explicitly selected a different Major/Minor/Dynamic AOS
+        if (planMajorsKey && ppMajorsKey && ppMajorsKey !== planMajorsKey) return;
+        if (planMinor && ppMinor && ppMinor !== planMinor) return;
+        if (planDynKey && ppDynKey && ppDynKey !== planDynKey) return;
+      }
 
       let score = 100;
       const matchNotes = [];
       let exactConfigMatch = true;
 
-      if (hasAdmRules && pp.admissionRule === plan.admissionRule) {
+      if (hasAdmRules && ppRule === planRule && ppRule) {
         score += 20;
-        matchNotes.push(pp.admissionRule);
+        matchNotes.push(ppRule);
+      } else if (hasAdmRules && ppRule !== planRule) {
+        exactConfigMatch = false;
       }
       if (pp.aosStructure && plan.aosStructure) {
-        if (pp.aosStructure === plan.aosStructure) score += 20;
+        if (ppAosStruct === planAosStruct) score += 20;
         else exactConfigMatch = false;
       }
       if (planMajorsKey === ppMajorsKey && ppMajorsKey) {
@@ -9669,28 +9703,32 @@
       } else if (planDynKey !== ppDynKey) {
         exactConfigMatch = false;
       }
-      if (pp.studyLoad && pp.studyLoad === plan.studyLoad) {
+      if (ppLoad && ppLoad === planLoad) {
         score += 15;
-        matchNotes.push(pp.studyLoad);
-      } else if (pp.studyLoad && plan.studyLoad && pp.studyLoad !== plan.studyLoad) {
+        matchNotes.push(ppLoad);
+      } else if (ppLoad && planLoad && ppLoad !== planLoad) {
         score -= 30;
         exactConfigMatch = false;
-      } else if (pp.studyLoad) {
+      } else if (ppLoad) {
         exactConfigMatch = false;
       }
-      if (pp.commencingTrimester && pp.commencingTrimester === plan.commencingTrimester) {
+      if (ppStartTri != null && ppStartTri === planStartTri) {
         score += 15;
-        matchNotes.push(`Start T${pp.commencingTrimester}`);
-      } else if (pp.commencingTrimester && plan.commencingTrimester && pp.commencingTrimester !== plan.commencingTrimester) {
+        matchNotes.push(`Start T${ppStartTri}`);
+      } else if (ppStartTri != null && planStartTri && ppStartTri !== planStartTri) {
         score -= 20;
         exactConfigMatch = false;
-      } else if (pp.commencingTrimester) {
+      } else if (ppStartTri != null) {
         exactConfigMatch = false;
       }
-      if (pp.preferredMode && pp.preferredMode === plan.preferredMode) {
-        score += 5;
+      if (ppT3 && ppT3 === planT3) {
+        score += 10;
+      } else if (ppT3 && planT3 && ppT3 !== planT3) {
+        score -= 10;
+        exactConfigMatch = false;
       }
-      if (pp.t3Strategy && pp.t3Strategy === plan.t3Strategy) {
+      // Preferred mode is a soft tie-breaker only (never sets exactConfigMatch=false or rejects exactForAutoPlan)
+      if (pp.preferredMode && pp.preferredMode === plan.preferredMode) {
         score += 5;
       }
 

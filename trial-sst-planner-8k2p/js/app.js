@@ -444,7 +444,7 @@ window.initUNEPlannerApp = function () {
   // Engine.previewT3Options only depends on course config, not slot positions, so cache on config.
   function getT3Preview(course, plan) {
     if (!course || !plan || typeof Engine.previewT3Options !== "function") return null;
-    const { years, t3Analysis, hasUserEdits, t3Strategy, includeT3InAuto, ...cfg } = plan;
+    const { years, t3Analysis, hasUserEdits, t3Strategy, includeT3InAuto, activeCoordinatorPathway, ...cfg } = plan;
     const key = `${course.code}|${JSON.stringify(cfg)}`;
     if (t3PreviewCache.key === key) return t3PreviewCache.result;
     let result = null;
@@ -562,6 +562,57 @@ window.initUNEPlannerApp = function () {
     };
   }
 
+  function sanitizeActiveCoordinatorPathway(rawMeta) {
+    if (!rawMeta || typeof rawMeta !== "object" || Array.isArray(rawMeta)) return null;
+    const title = typeof rawMeta.title === "string" ? rawMeta.title.trim().slice(0, 120) : "";
+    if (!title) return null;
+    return {
+      title,
+      author: typeof rawMeta.author === "string" ? rawMeta.author.trim().slice(0, 120) : "",
+      audience: typeof rawMeta.audience === "string" ? rawMeta.audience.trim().slice(0, 400) : "",
+    };
+  }
+
+  function buildCuratedPathwayPlan(course, basePlan, pathwayEntry) {
+    if (!course || !pathwayEntry || !pathwayEntry.plan) return null;
+    const sanitized = validateAndSanitizePlan(pathwayEntry.plan, course.code);
+    if (!sanitized) return null;
+    const allowedModes = ["Online", "On Campus", ...(course.modes || [])];
+    if (basePlan && basePlan.preferredMode && allowedModes.includes(basePlan.preferredMode)) {
+      sanitized.preferredMode = basePlan.preferredMode;
+    }
+    sanitized.hasUserEdits = false;
+    sanitized.activeCoordinatorPathway = sanitizeActiveCoordinatorPathway({
+      title: pathwayEntry.title || `${course.code} Curated Pathway`,
+      author: pathwayEntry.author || "",
+      audience: pathwayEntry.audience || "",
+    });
+    return sanitized;
+  }
+
+  function findCoordinatorPathwayEntryForPlan(course, nextPlan, titleHint) {
+    const list = Array.isArray(window.UNE_COORDINATOR_PATHWAYS) ? window.UNE_COORDINATOR_PATHWAYS : [];
+    const forCourse = list.filter((p) => p?.plan?.courseCode === course.code);
+    if (!forCourse.length) return null;
+    const normHint = String(titleHint || "").trim().toLowerCase();
+    if (normHint) {
+      const byTitle = forCourse.find((p) => String(p.title || "").trim().toLowerCase() === normHint);
+      if (byTitle) return byTitle;
+    }
+    const planSig = (pl) =>
+      (pl?.years || [])
+        .map((yr) => [1, 2, 3].map((t) => (yr.trimesters?.[t] || []).map((s) => s.code || s.label || "").join(",")).join("|"))
+        .join("/");
+    const targetSig = planSig(nextPlan);
+    const byUnits = forCourse.find((p) => planSig(p.plan) === targetSig);
+    if (byUnits) return byUnits;
+    if (typeof Engine.findMatchingCoordinatorPathway === "function") {
+      const exact = Engine.findMatchingCoordinatorPathway(course, nextPlan, forCourse, { exactForAutoPlan: true });
+      if (exact) return exact.pathway || exact;
+    }
+    return null;
+  }
+
   // Re-run Auto-Plan on a draft copy, commit it, render, and offer 1-click Undo.
   // pickerMode: 'auto' (open first slot like Auto-Plan) | 'keep' (only if the slot picker is already open)
   function rescheduleWithUndo(course, plan, mutate, opts) {
@@ -569,8 +620,29 @@ window.initUNEPlannerApp = function () {
     const snap = takeUndoSnapshot(course, plan);
     const draft = deepClone(plan);
     if (mutate) mutate(draft);
-    const generated = Engine.autoSchedulePlan(course, draft, DATA);
-    generated.hasUserEdits = false;
+
+    let generated = null;
+    let curatedEntry = null;
+    if (!o.forceGeneric) {
+      const coordPathways = Array.isArray(window.UNE_COORDINATOR_PATHWAYS) ? window.UNE_COORDINATOR_PATHWAYS : [];
+      if (coordPathways.length > 0 && typeof Engine.findMatchingCoordinatorPathway === "function") {
+        const exactMatch = Engine.findMatchingCoordinatorPathway(course, draft, coordPathways, { exactForAutoPlan: true });
+        if (exactMatch) {
+          const entry = exactMatch.pathway || exactMatch;
+          const curated = buildCuratedPathwayPlan(course, draft, entry);
+          if (curated) {
+            generated = curated;
+            curatedEntry = entry;
+          }
+        }
+      }
+    }
+    if (!generated) {
+      generated = Engine.autoSchedulePlan(course, draft, DATA);
+      generated.hasUserEdits = false;
+      generated.activeCoordinatorPathway = null;
+    }
+
     state.savedPlansByCourse[course.code] = generated;
     state.t3BannerDismissedFor = null;
     const openPh = findOpenPlaceholders(generated);
@@ -584,7 +656,14 @@ window.initUNEPlannerApp = function () {
     }
     saveState();
     renderAll({ resetSidebarScroll: o.pickerMode !== "keep" });
-    const res = describeScheduleResult(course, generated, o.lead);
+    const res = curatedEntry
+      ? {
+          tone: "success",
+          msg: `${o.lead ? `${o.lead} ` : ""}Loaded coordinator pathway: ${curatedEntry.title || course.code}${
+            curatedEntry.author ? ` (${curatedEntry.author})` : ""
+          }.`,
+        }
+      : describeScheduleResult(course, generated, o.lead);
     state.undoSnapshot = snap;
     showToast(res.msg, { tone: res.tone, onUndo: snap ? restoreUndoSnapshot : null });
     return generated;
@@ -886,6 +965,7 @@ window.initUNEPlannerApp = function () {
       t3Strategy: t3Strat,
       includeT3InAuto: t3Strat !== "none",
       t3Analysis: rawPlan.t3Analysis && typeof rawPlan.t3Analysis === "object" && !Array.isArray(rawPlan.t3Analysis) ? rawPlan.t3Analysis : null,
+      activeCoordinatorPathway: sanitizeActiveCoordinatorPathway(rawPlan.activeCoordinatorPathway),
       hasUserEdits,
       customUnits: sanitizedCustomUnits,
       years: sanitizedYears,
@@ -1656,6 +1736,7 @@ window.initUNEPlannerApp = function () {
     if (!yr) return;
     yr.trimesters[triNum] = (yr.trimesters[triNum] || []).filter((s) => s.id !== slotId);
     if (state.targetSlot && state.targetSlot.replaceSlotId === slotId) exitSlotPicker();
+    if (!hasBoardAnySlots(plan)) plan.activeCoordinatorPathway = null;
     plan.hasUserEdits = hasBoardAnySlots(plan) || Object.keys(plan.customUnits || {}).length > 0;
     saveState();
     renderAll({ resetSidebarScroll: false });
@@ -1772,7 +1853,7 @@ window.initUNEPlannerApp = function () {
     hdr.innerHTML = `
       <div class="brand-group">
         <button class="une-brand-btn" id="btn-brand-home" title="Browse all ${DATA.meta.counts.courses} UNE 2027 Courses">
-          <img class="une-logo-img" src="assets/une-logo.png?v=2027.15" alt="University of New England" width="46" height="46" />
+          <img class="une-logo-img" src="assets/une-logo.png?v=2027.16" alt="University of New England" width="46" height="46" />
           <div class="une-brand-text">
             <span class="une-brand-name">University of New England</span>
             <span class="une-brand-sub">2027 Course &amp; Unit Planner</span>
@@ -1875,7 +1956,7 @@ window.initUNEPlannerApp = function () {
 
     const autoBtn = document.getElementById("btn-auto-plan");
     if (autoBtn) {
-      autoBtn.onclick = runSmartAutoPlan;
+      autoBtn.onclick = () => runSmartAutoPlan();
     }
 
     const infoBtn = document.getElementById("btn-course-info");
@@ -1894,10 +1975,15 @@ window.initUNEPlannerApp = function () {
     };
   }
 
-  async function runSmartAutoPlan() {
-    const ok = await confirmAutoPlanOverwrite(getCurrentPlan());
+  async function runSmartAutoPlan(opts) {
+    const o = opts && typeof opts === "object" && !opts.preventDefault ? opts : {};
+    const ok = await confirmAutoPlanOverwrite(getCurrentPlan(), o.confirmOpts);
     if (!ok) return false;
-    rescheduleWithUndo(getCurrentCourse(), getCurrentPlan(), null, { pickerMode: "auto" });
+    rescheduleWithUndo(getCurrentCourse(), getCurrentPlan(), null, {
+      pickerMode: "auto",
+      forceGeneric: Boolean(o.forceGeneric),
+      lead: o.lead || "",
+    });
     return true;
   }
 
@@ -2923,6 +3009,7 @@ window.initUNEPlannerApp = function () {
         plan.t3Strategy = nextVal;
         plan.includeT3InAuto = nextVal !== "none";
         plan.t3Analysis = null;
+        plan.activeCoordinatorPathway = null;
         exitSlotPicker();
         saveState();
         renderAll({ resetSidebarScroll: false });
@@ -4649,12 +4736,28 @@ window.initUNEPlannerApp = function () {
       : "";
 
     const coordPathways = Array.isArray(window.UNE_COORDINATOR_PATHWAYS) ? window.UNE_COORDINATOR_PATHWAYS : [];
+    const activeCp = !isBoardCompletelyEmpty ? sanitizeActiveCoordinatorPathway(plan.activeCoordinatorPathway) : null;
     const coordMatchRaw =
-      coordPathways.length > 0 && typeof Engine.findMatchingCoordinatorPathway === "function"
+      !activeCp && coordPathways.length > 0 && typeof Engine.findMatchingCoordinatorPathway === "function"
         ? Engine.findMatchingCoordinatorPathway(course, plan, coordPathways)
         : null;
     const coordPathway = coordMatchRaw ? (coordMatchRaw.pathway || coordMatchRaw) : null;
-    const coordBannerHtml = coordPathway
+    const coordBannerHtml = activeCp
+      ? `<div class="coord-pathway-banner is-active no-print" role="region" aria-label="Active coordinator pathway">
+           <div style="min-width:0;flex:1;">
+             <div style="font-weight:800;font-size:13px;color:var(--primary);">🎓 Active Coordinator Pathway: ${esc(activeCp.title || `${course.code} Curated Pathway`)}${
+               activeCp.author ? ` — curated by ${esc(activeCp.author)}` : ""
+             }</div>
+             <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+               Dotted-amber units can be swapped anytime via ⇄ Swap${activeCp.audience ? ` · ${esc(activeCp.audience)}` : ""}
+             </div>
+           </div>
+           <div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;">
+             <button type="button" class="btn btn-sm btn-soft" id="btn-use-generic-autoplan">Use Generic Auto-Plan</button>
+             <button type="button" class="btn btn-sm btn-soft" id="btn-browse-coord-pathways">All Pathways</button>
+           </div>
+         </div>`
+      : coordPathway
       ? `<div class="coord-pathway-banner no-print" role="region" aria-label="Coordinator pathway available">
            <div style="min-width:0;flex:1;">
              <div style="font-weight:800;font-size:13px;color:var(--primary);">🎓 Coordinator Pathway: ${esc(coordPathway.title || `${course.code} Curated Pathway`)}</div>
@@ -4696,6 +4799,17 @@ window.initUNEPlannerApp = function () {
       blinkingNoteHtml +
       footerControls;
 
+    const useGenericBtn = document.getElementById("btn-use-generic-autoplan");
+    if (useGenericBtn) {
+      useGenericBtn.onclick = () =>
+        runSmartAutoPlan({
+          forceGeneric: true,
+          confirmOpts: {
+            title: "Switch to Generic Auto-Plan?",
+            confirmLabel: "Use Generic Auto-Plan",
+          },
+        });
+    }
     const loadCoordBtn = document.getElementById("btn-load-coord-pathway");
     if (loadCoordBtn && coordPathway && coordPathway.plan) {
       loadCoordBtn.onclick = async () => {
@@ -4705,13 +4819,12 @@ window.initUNEPlannerApp = function () {
           confirmLabel: "Load pathway",
         });
         if (!ok) return;
-        const sanitized = validateAndSanitizePlan(coordPathway.plan, course.code);
+        const sanitized = buildCuratedPathwayPlan(course, curPlan, coordPathway);
         if (!sanitized) {
           showToast("Could not load coordinator pathway — invalid plan structure.", { tone: "warning" });
           return;
         }
         const snap = takeUndoSnapshot(course, curPlan, true);
-        sanitized.hasUserEdits = true;
         state.savedPlansByCourse[course.code] = sanitized;
         exitSlotPicker();
         state.t3BannerDismissedFor = null;
@@ -4755,7 +4868,7 @@ window.initUNEPlannerApp = function () {
     });
 
     const emptyAuto = document.getElementById("btn-empty-auto");
-    if (emptyAuto) emptyAuto.onclick = runSmartAutoPlan;
+    if (emptyAuto) emptyAuto.onclick = () => runSmartAutoPlan();
     const emptyTpl = document.getElementById("btn-empty-templates");
     if (emptyTpl) emptyTpl.onclick = openStudyPlansModal;
 
@@ -4785,6 +4898,7 @@ window.initUNEPlannerApp = function () {
         yr.trimesters = { 1: [], 2: [], 3: [] };
       });
       plan.hasUserEdits = false;
+      plan.activeCoordinatorPathway = null;
       exitSlotPicker();
       saveState();
       renderAll({ resetSidebarScroll: false });
@@ -6208,14 +6322,29 @@ window.initUNEPlannerApp = function () {
 
   function openCoordinatorPathways() {
     const course = getCurrentCourse();
+    let lastConfirmedTitle = "";
     window.UNECoordinatorPathways.open({
       data: DATA, course, plan: getCurrentPlan(),
       sanitize: validateAndSanitizePlan, openModal, closeModal,
-      confirm: openConfirmModal, download: downloadBlob,
+      confirm: (opts) => {
+        const m = typeof opts?.sub === "string" ? opts.sub.match(/^“([^”]+)”/) : null;
+        if (m) lastConfirmedTitle = m[1];
+        return openConfirmModal(opts);
+      },
+      download: downloadBlob,
       apply(nextPlan) {
         if (nextPlan.courseCode !== state.currentCourseCode) return;
-        const snapshot = takeUndoSnapshot(course, getCurrentPlan(), true);
-        nextPlan.hasUserEdits = true;
+        const curPlan = getCurrentPlan();
+        const snapshot = takeUndoSnapshot(course, curPlan, true);
+        const matchedEntry = findCoordinatorPathwayEntryForPlan(course, nextPlan, lastConfirmedTitle);
+        nextPlan.hasUserEdits = false;
+        nextPlan.activeCoordinatorPathway = matchedEntry
+          ? sanitizeActiveCoordinatorPathway(matchedEntry)
+          : sanitizeActiveCoordinatorPathway({
+              title: lastConfirmedTitle || `${course.code} Coordinator Pathway`,
+              author: "",
+              audience: "",
+            });
         state.savedPlansByCourse[course.code] = nextPlan;
         exitSlotPicker();
         state.t3BannerDismissedFor = null;
@@ -6281,6 +6410,7 @@ window.initUNEPlannerApp = function () {
             const snapshot = takeUndoSnapshot(course, plan, true);
             const loaded = Engine.applyOfficialStudyPlan(btn.dataset.loadSp, course, plan, DATA);
             loaded.hasUserEdits = true;
+            loaded.activeCoordinatorPathway = null;
             state.savedPlansByCourse[course.code] = loaded;
             const openPh = findOpenPlaceholders(loaded);
             if (openPh.length > 0 && !isMobileViewport()) activateSlotPicker(openPh[0], !isTabletViewport());
@@ -7013,7 +7143,7 @@ window.initUNEPlannerApp = function () {
             id: d.id || feedbackId(),
             email: d.email,
             sent: false,
-            appVersion: "v2027.15",
+            appVersion: "v2027.16",
             reviewer: reviewer || "Staff Tester",
             category,
             units,
