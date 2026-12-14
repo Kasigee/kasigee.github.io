@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-11-24 21:58 AEDT",
-  "today": "2026-11-24",
-  "current_week": 7,
+  "updated_at": "2026-12-14 22:34 AEDT",
+  "today": "2026-12-14",
+  "current_week": 10,
   "total_weeks": 22,
-  "days_to_golden_ticket": 109,
+  "days_to_golden_ticket": 89,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
-    "a": "Peak cumulative time / podium & $1,000 Golden Ticket prize (42.1 km across 7 weekend races)",
-    "b": "Controlled Saturday stack + strong negative-split Sunday Half Marathon on intact legs"
+    "a": "2:35:00 cumulative Golden Ticket (Sat 21 km in 1:15:00 + Sun 21.1 km Half Marathon in 1:20:00)",
+    "b": "Controlled Saturday stack (≤1:17–1:18) + strong negative-split Sunday Half Marathon (≤1:22) on intact legs"
   },
   "phases": [
     {
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 226.4,
-    "block_runs": 31,
+    "block_km": 296.3,
+    "block_runs": 44,
     "current_week_actual_km": 0,
-    "current_week_planned_km": 33,
-    "rolling_7d_km": 29.7,
-    "rolling_28d_avg_km": 36.2
+    "current_week_planned_km": 54,
+    "rolling_7d_km": 28.8,
+    "rolling_28d_avg_km": 28.2
   },
   "checkpoints": [
     {
@@ -144,7 +144,7 @@
       "result": "19:32.6 raw / 18:47.2 EAP acclim (VDOT 53.6)"
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-16",
       "label": "TT2 (5K)",
       "a": "17:30",
       "b": "18:15"
@@ -170,40 +170,71 @@
     {
       "date": "2027-03-14",
       "label": "Golden Ticket",
-      "a": "Peak cumulative time (42.1 km weekend)",
-      "b": "Fast Sunday HM on intact legs"
+      "a": "2:35:00 total (Sat 1:15:00 + Sun 1:20:00)",
+      "b": "Sub-2:40 total · strong negative-split Sun HM"
     }
   ],
   "current_call": {
-    "date": "2026-11-24",
+    "date": "2026-12-14",
     "verdict": "Adjusted",
-    "headline": "Week 7–8 adjusted due to sickness — smart aerobic re-entry starting Wednesday",
-    "summary": "Following three days of sickness (Sunday 22 Nov – Tuesday 24 Nov), Week 6 closed cleanly at 48.95 km (after banking the 15.29 km aerobic long run on Saturday 21 Nov) and Monday–Tuesday of Week 7 were taken as full rest. Rather than cramming missed threshold work back into a shortened week, Week 7 and Week 8 have swapped roles due to sickness: Week 7 becomes a 33 km recovery down week (dropping Tuesday's 10 × 1 km @ T and Saturday's T/CV split), and Week 8 becomes a 50 km controlled threshold rebuild (8 × 1 km @ T + 15 km Sunday long run) so Week 9's 12 Dec TT2 stays right on schedule.",
+    "headline": "2:35:00 Golden Ticket goal locked — Week 10 rearranged around Wed 5:30 am TT2",
+    "summary": "Golden Ticket race targets are now locked at 2:35:00 cumulative across the 42.1 km weekend: 1:15:00 across Saturday's stacked 21.0 km (3 × 1 km, 3 km, 5 km, 10 km) plus 1:20:00 for Sunday morning's Half Marathon. Following a steady post-illness rebuild across Week 8 (31.0 km) and Week 9 (28.8 km, capped by Saturday's 19:47 parkrun), Week 10 has been tuned from 62 km to 54 km so TT2 (5 km) runs fresh at 5:30 am Wednesday 16 Dec.",
     "next_three_days": [
       {
-        "date": "2026-11-25",
-        "day": "Wed 25 Nov",
+        "date": "2026-12-15",
+        "day": "Tue 15 Dec",
         "status": "Adjusted",
-        "title": "Re-entry Test Jog (4–5 km) or Rest",
-        "target": "5:20–5:45/km watch · HR ≤140 · skip sauna & +5 km (13 °C, 48–58% rain, 17–20 km/h wind)"
+        "title": "Pre-TT2 Shakeout + Strides (5 km)",
+        "target": "5:04–5:35/km watch · HR ≤140 · 4 × 20 s strides (heavy Gym A shifted to Thu)"
       },
       {
-        "date": "2026-11-26",
-        "day": "Thu 26 Nov",
-        "status": "Adjusted",
-        "title": "Thursday Social — Easy Aerobic (6–7 km)",
-        "target": "5:08–5:39/km watch · HR ≤145 · skip Gym B (21.9 °C, 30% rain)"
+        "date": "2026-12-16",
+        "day": "Wed 16 Dec",
+        "status": "Key",
+        "title": "TT2: 5 km Time Trial (5:30 am, 10 km total)",
+        "target": "2.5 km WU + all-out 5 km (open ~3:48–3:52/km watch, EAP 5K 3:53) + 2.5 km easy CD"
       },
       {
-        "date": "2026-11-27",
-        "day": "Fri 27 Nov",
-        "status": "As planned",
-        "title": "Consolidation Rest Day",
-        "target": "0 km · recovery buffer ahead of Sat easy parkrun + strides"
+        "date": "2026-12-17",
+        "day": "Thu 17 Dec",
+        "status": "Adjusted",
+        "title": "Thursday Recovery Social + Gym A (7 km)",
+        "target": "5:09–5:41/km watch · HR ≤140–145 · Gym A scaled 3 × 5 PM"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-14-golden-ticket-235-goal-and-tt2",
+      "date": "2026-12-14",
+      "week": 10,
+      "tag": "Plan Update",
+      "title": "Golden Ticket target set to 2:35:00 (1:15 Sat + 1:20 Sun) — Week 10 tuned for Wed TT2",
+      "summary": "Locked in the benchmark target for the Armidale Running Festival Golden Ticket (13–14 March 2027): 2:35:00 cumulative across all seven races — 1:15:00 for Saturday afternoon's stacked 21.0 km (3:34/km average) and 1:20:00 for Sunday morning's 21.1 km Half Marathon (3:47.5/km average). After steady post-illness rebuilding through Week 8 (31.0 km) and Week 9 (28.8 km, highlighted by Tuesday's 4 × 2 km treadmill session at 14.5 km/h with max HR 161 and Saturday's controlled 19:47 parkrun), Week 10 (54 km) is rearranged to place the 5 km TT2 checkpoint cleanly at 5:30 am Wednesday 16 Dec.",
+      "metrics": [
+        {
+          "label": "Golden Ticket Goal",
+          "value": "2:35:00 total"
+        },
+        {
+          "label": "Sat 21 km Target",
+          "value": "1:15:00 (3:34/km)"
+        },
+        {
+          "label": "Sun HM Target",
+          "value": "1:20:00 (3:47.5/km)"
+        },
+        {
+          "label": "Week 9 Logged",
+          "value": "28.81 km"
+        },
+        {
+          "label": "Week 10 Target",
+          "value": "54 km (Wed TT2)"
+        }
+      ],
+      "adaptation": "Week 10 trimmed from 62 km to 54 km and rearranged for Wed 16 Dec 5:30 am TT2: Tue threshold swapped to 5 km shakeout + strides, Gym A moved to Thu PM, Sat parkrun kept to controlled 5 km @ T, and Sun long run set to 16 km easy."
+    },
     {
       "id": "2026-11-24-sickness-reentry-adjustment",
       "date": "2026-11-24",
@@ -515,22 +546,25 @@
     "dates": "13–14 March 2027",
     "location": "Civic Park, Armidale NSW (~990 m)",
     "total_km": 42.1,
-    "format": "Cumulative combined finishing time across all 7 weekend races",
+    "target_total": "2:35:00",
+    "target_saturday": "1:15:00",
+    "target_sunday": "1:20:00",
+    "format": "Cumulative combined finishing time across all 7 weekend races — Target: 2:35:00 (Sat 1:15:00 + Sun 1:20:00)",
     "races": [
       {
         "day": "Sat ~12:00–1:30 pm",
         "event": "1 km × 3",
         "km": 3.0,
         "clock_pct": 6.5,
-        "effort": "Controlled 5K (~93–95%)",
+        "effort": "~3:20/km · 10:00 (Controlled 5K ~93–95%)",
         "note": "Zero redline. Stay aerobic; save legs and glycogen for the afternoon."
       },
       {
         "day": "Sat ~2:15 pm",
         "event": "3 km",
         "km": 3.0,
-        "clock_pct": 6.5,
-        "effort": "5K to CV rhythm",
+        "clock_pct": 6.6,
+        "effort": "~3:25/km · 10:15 (5K to CV rhythm)",
         "note": "Smooth cruise; 3–5 min flush jog, shade, ice towel, 30–40 g carbs right after."
       },
       {
@@ -538,24 +572,24 @@
         "event": "5 km",
         "km": 5.0,
         "clock_pct": 11.5,
-        "effort": "CV / 10K effort",
+        "effort": "~3:33/km · 17:45 (CV / 10K effort)",
         "note": "~35 min turnaround from 3 km. Even pacing, zero sprint finish."
       },
       {
         "day": "Sat ~4:00 pm",
         "event": "10 km",
         "km": 10.0,
-        "clock_pct": 24.0,
-        "effort": "Disciplined T / HM+",
-        "note": "Late-afternoon warmth + 11 km already in legs. Protect quads; immediate 4 h carb reload at finish."
+        "clock_pct": 23.9,
+        "effort": "~3:42/km · 37:00 (Disciplined T / HM+, Z3 cap)",
+        "note": "Late-afternoon warmth + 11 km already in legs (Sat target subtotal: 1:15:00). Protect quads; immediate 4 h carb reload at finish."
       },
       {
         "day": "Sun ~7:00 am",
         "event": "Half Marathon",
         "km": 21.1,
         "clock_pct": 51.5,
-        "effort": "Goal HM (negative split)",
-        "note": "Half the entire scoreboard on 14 h turnaround. Conservative km 1–5, fuel 60–80 g/h carbs, hunt late."
+        "effort": "~3:47.5/km · 1:20:00 (Negative split)",
+        "note": "Half the entire scoreboard on 14 h turnaround (total target: 2:35:00). Conservative km 1–5 (~3:50), lock km 6–15 (~3:47), hunt late (~3:44)."
       }
     ]
   },
@@ -1556,7 +1590,7 @@
       "phase": "base",
       "planned_km": 33,
       "optional_km": 0,
-      "actual_km": 0,
+      "actual_km": 10.04,
       "down": true,
       "mark": null,
       "days": [
@@ -1629,8 +1663,17 @@
           "optional_km": 0,
           "detail": "Adjusted due to sickness (replaces 3 km @ {T} + 2 km @ {CV} split): 2 km jog there, 5 km parkrun strictly easy @ {E} (HR ≤150, zero racing), 4 × 20 s relaxed strides only if feeling 100%, 2 km jog home.",
           "extras": [],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 5.02,
+          "actual_runs": [
+            {
+              "km": 5.02,
+              "duration_min": 28.2,
+              "pace": "5:37/km",
+              "avg_hr": 132,
+              "elev_m": 44,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-11-29",
@@ -1646,8 +1689,17 @@
               "text": "Optional 15–20 min sauna only if 100% symptom-free and fully recovered; rehydrate with sodium."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 5.02,
+          "actual_runs": [
+            {
+              "km": 5.02,
+              "duration_min": 29.0,
+              "pace": "5:47/km",
+              "avg_hr": 131,
+              "elev_m": 77,
+              "surface": "Road"
+            }
+          ]
         }
       ]
     },
@@ -1657,7 +1709,7 @@
       "phase": "base",
       "planned_km": 50,
       "optional_km": 5,
-      "actual_km": 0,
+      "actual_km": 31.02,
       "down": false,
       "mark": null,
       "days": [
@@ -1687,8 +1739,17 @@
               "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 3.36,
+          "actual_runs": [
+            {
+              "km": 3.36,
+              "duration_min": 19.9,
+              "pace": "5:56/km",
+              "avg_hr": 117,
+              "elev_m": 0,
+              "surface": "Treadmill"
+            }
+          ]
         },
         {
           "date": "2026-12-02",
@@ -1704,8 +1765,25 @@
               "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 8.13,
+          "actual_runs": [
+            {
+              "km": 0.67,
+              "duration_min": 3.1,
+              "pace": "4:35/km",
+              "avg_hr": 126,
+              "elev_m": 0,
+              "surface": "Road"
+            },
+            {
+              "km": 7.46,
+              "duration_min": 39.0,
+              "pace": "5:14/km",
+              "avg_hr": 130,
+              "elev_m": 36,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-03",
@@ -1745,8 +1823,17 @@
           "optional_km": 0,
           "detail": "Adjusted post-sickness (rebuilt from 8 km): 2.5 km jog there; open km 1–2 easy @ {E}, then cruise the final 3 km smoothly @ {T} (controlled effort — save all-out racing for TT2 next Saturday). 2.5 km jog home.",
           "extras": [],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 15.01,
+          "actual_runs": [
+            {
+              "km": 15.01,
+              "duration_min": 76.4,
+              "pace": "5:06/km",
+              "avg_hr": 144,
+              "elev_m": 98,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-06",
@@ -1762,8 +1849,17 @@
               "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 4.52,
+          "actual_runs": [
+            {
+              "km": 4.52,
+              "duration_min": 28.0,
+              "pace": "6:12/km",
+              "avg_hr": 134,
+              "elev_m": 99,
+              "surface": "Road"
+            }
+          ]
         }
       ]
     },
@@ -1773,9 +1869,9 @@
       "phase": "base",
       "planned_km": 54,
       "optional_km": 5,
-      "actual_km": 0,
+      "actual_km": 28.82,
       "down": false,
-      "mark": "TT",
+      "mark": null,
       "days": [
         {
           "date": "2026-12-07",
@@ -1803,8 +1899,17 @@
               "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 12.75,
+          "actual_runs": [
+            {
+              "km": 12.75,
+              "duration_min": 58.5,
+              "pace": "4:35/km",
+              "avg_hr": 145,
+              "elev_m": 0,
+              "surface": "Treadmill"
+            }
+          ]
         },
         {
           "date": "2026-12-09",
@@ -1820,8 +1925,25 @@
               "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 8.23,
+          "actual_runs": [
+            {
+              "km": 0.7,
+              "duration_min": 3.1,
+              "pace": "4:25/km",
+              "avg_hr": 146,
+              "elev_m": 0,
+              "surface": "Road"
+            },
+            {
+              "km": 7.53,
+              "duration_min": 41.0,
+              "pace": "5:27/km",
+              "avg_hr": 127,
+              "elev_m": 133,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-10",
@@ -1837,8 +1959,17 @@
               "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 2.01,
+          "actual_runs": [
+            {
+              "km": 2.01,
+              "duration_min": 10.1,
+              "pace": "5:00/km",
+              "avg_hr": 127,
+              "elev_m": 0,
+              "surface": "Treadmill"
+            }
+          ]
         },
         {
           "date": "2026-12-11",
@@ -1866,8 +1997,25 @@
           "optional_km": 0,
           "detail": "All-out 5 km. 2.5 km warm-up incl. strides; 2.5 km cool-down. Caffeine optional; try beetroot juice (~6–8 mmol nitrate, 2–3 h before) here if you want to test it.",
           "extras": [],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 5.83,
+          "actual_runs": [
+            {
+              "km": 5.0,
+              "duration_min": 19.8,
+              "pace": "3:57/km",
+              "avg_hr": 171,
+              "elev_m": 44,
+              "surface": "Road"
+            },
+            {
+              "km": 0.83,
+              "duration_min": 3.6,
+              "pace": "4:18/km",
+              "avg_hr": 122,
+              "elev_m": 2,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-13",
@@ -1892,20 +2040,20 @@
       "week": 10,
       "start": "2026-12-14",
       "phase": "dev",
-      "planned_km": 62,
-      "optional_km": 10,
+      "planned_km": 54,
+      "optional_km": 0,
       "actual_km": 0,
       "down": false,
-      "mark": null,
+      "mark": "TT",
       "days": [
         {
           "date": "2026-12-14",
           "dow": 0,
           "type": "easy",
           "title": "Easy run",
-          "planned_km": 7,
+          "planned_km": 6,
           "optional_km": 0,
-          "detail": "7 km easy @ {E} + 4 × 20 s strides.",
+          "detail": "6 km easy @ {E} (HR ≤145). Strides shifted to Tuesday morning as pre-TT2 primer.",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -1913,32 +2061,27 @@
         {
           "date": "2026-12-15",
           "dow": 1,
-          "type": "key",
-          "title": "Threshold 2.5 km reps",
-          "planned_km": 12,
+          "type": "easy",
+          "title": "Pre-TT2 shakeout + strides",
+          "planned_km": 5,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 3 × 2.5 km @ {T} (90 s jog), 2 km cool-down. Smooth, controlled Z3 effort.",
-          "extras": [
-            {
-              "kind": "gym",
-              "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
-            }
-          ],
+          "detail": "Adjusted for Wed 5:30 am TT2 (replaces 3 × 2.5 km @ T and heavy Gym A): 5 km very easy @ {E} (HR ≤140) + 4 × 20 s relaxed strides. Early carb dinner.",
+          "extras": [],
           "actual_km": 0,
           "actual_runs": []
         },
         {
           "date": "2026-12-16",
           "dow": 2,
-          "type": "social",
-          "title": "Wednesday social",
-          "planned_km": 7,
-          "optional_km": 5,
-          "detail": "6:00 am social, ~7 km easy. Optional +5 km from 5:30 if feeling fresh.",
+          "type": "tt",
+          "title": "TT2: 5 km time trial (5:30 am)",
+          "planned_km": 10,
+          "optional_km": 0,
+          "detail": "5:30 am all-out 5 km time trial (replaces Wed social easy). 2.5 km progressive warm-up incl. 4 × 15 s strides; all-out 5 km TT2; 2.5 km very easy cool-down (can roll straight into 6:00 am social for easy CD). Caffeine optional; beetroot juice (~6–8 mmol nitrate, 2–3 h before) optional.",
           "extras": [
             {
               "kind": "sauna",
-              "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
+              "text": "Optional sauna 20–30 min after the run only if feeling good (can split 2 × 12–15 min with a cool break). Rehydrate ~750 ml+ with sodium."
             }
           ],
           "actual_km": 0,
@@ -1948,14 +2091,14 @@
           "date": "2026-12-17",
           "dow": 3,
           "type": "social",
-          "title": "Thursday social",
+          "title": "Thursday recovery social + Gym A",
           "planned_km": 7,
           "optional_km": 0,
-          "detail": "12:30 pm social, ~7 km easy.",
+          "detail": "12:30 pm social, 6–7 km very easy recovery @ {E} (HR ≤140–145) post-TT2.",
           "extras": [
             {
               "kind": "gym",
-              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+              "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
             }
           ],
           "actual_km": 0,
@@ -1982,10 +2125,10 @@
           "date": "2026-12-19",
           "dow": 5,
           "type": "key",
-          "title": "parkrun + 2 × 1 km stack",
-          "planned_km": 11,
-          "optional_km": 5,
-          "detail": "2 km jog there. 5 km parkrun @ {T}, 5 min easy jog + sip carb drink, then 2 × 1 km @ {CV}/{5K} (2 min jog). Jog home. First mini-taste of Saturday Golden Ticket turnaround.",
+          "title": "parkrun controlled threshold",
+          "planned_km": 10,
+          "optional_km": 0,
+          "detail": "Adjusted post-Wed TT2 (drops 2 × 1 km CV/5K stack): 2.5 km jog there, 5 km parkrun smoothly @ {T} (strict Z3 cap HR ≤168 — no racing), 2.5 km jog home.",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -1994,10 +2137,10 @@
           "date": "2026-12-20",
           "dow": 6,
           "type": "long",
-          "title": "Long run (MP finish)",
-          "planned_km": 18,
+          "title": "Long run (rebuilt)",
+          "planned_km": 16,
           "optional_km": 0,
-          "detail": "18 km: 15 km easy @ {E}, last 3 km smooth @ {M}. Practice 1–2 gels (45–60 g/h carbs).",
+          "detail": "Adjusted from 18 km (3 km @ M) after light Weeks 7–9 & Wed TT2: 16 km easy aerobic @ {E} (HR ≤148); optional last 2 km smooth @ {M} only if legs feel fresh. Practice 1–2 gels (45–60 g/h carbs).",
           "extras": [
             {
               "kind": "sauna",
@@ -3350,7 +3493,7 @@
           "title": "Rest + Bib Pickup + Carb Load",
           "planned_km": 0,
           "optional_km": 0,
-          "detail": "Full rest (skip or walk the 5 pm shakeout). Carb-load ~8–10 g/kg (~620–750 g low-fibre carbs), hydrate with electrolytes.",
+          "detail": "Full rest (skip or walk the 5 pm shakeout). Carb-load ~8–10 g/kg (~620–750 g low-fibre carbs), hydrate with electrolytes,.",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -3362,7 +3505,7 @@
           "title": "GOLDEN TICKET DAY 1 (21 km)",
           "planned_km": 21,
           "optional_km": 0,
-          "detail": "Armidale Running Festival Sat 13 Mar: 1k + 1k + 1k (~12:00–1:30 pm), 3k (~2:15 pm), 5k (~3:00 pm), 10k (~4:00 pm). STRATEGY: Run the three 1ks & 3k controlled (~93–95%, ZERO redline), 5k @ strong {CV}/10K, 10k @ disciplined {T}/HM+. Between races: 3–5 min easy flush jog, legs up in shade, ice/cold towel on neck, 30–40 g carbs + sodium per gap. AT 4:40 PM FINISH: immediate 80–90 g/h carb + 35 g protein + heavy fluid/sodium reload for 4 h!",
+          "detail": "Armidale Running Festival Sat 13 Mar: 1k + 1k + 1k (~12:00–1:30 pm), 3k (~2:15 pm), 5k (~3:00 pm), 10k (~4:00 pm). STRATEGY: Run the three 1ks & 3k controlled (~93–95%, ZERO redline), 5k @ strong {CV}/10K, 10k @ disciplined {T}/HM+. Between races: 3–5 min easy flush jog, legs up in shade, ice/cold towel on neck, 30–40 g carbs + sodium per gap. AT 4:40 PM FINISH: immediate 80–90 g/h carb + 35 g protein + heavy fluid/sodium reload for 4 h,!",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
