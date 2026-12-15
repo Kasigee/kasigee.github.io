@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-14 22:34 AEDT",
-  "today": "2026-12-14",
+  "updated_at": "2026-12-15 20:11 AEDT",
+  "today": "2026-12-15",
   "current_week": 10,
   "total_weeks": 22,
-  "days_to_golden_ticket": 89,
+  "days_to_golden_ticket": 88,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 296.3,
-    "block_runs": 44,
-    "current_week_actual_km": 0,
+    "block_km": 302.6,
+    "block_runs": 45,
+    "current_week_actual_km": 6.34,
     "current_week_planned_km": 54,
-    "rolling_7d_km": 28.8,
-    "rolling_28d_avg_km": 28.2
+    "rolling_7d_km": 22.4,
+    "rolling_28d_avg_km": 26.5
   },
   "checkpoints": [
     {
@@ -175,35 +175,66 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-14",
-    "verdict": "Adjusted",
-    "headline": "2:35:00 Golden Ticket goal locked — Week 10 rearranged around Wed 5:30 am TT2",
-    "summary": "Golden Ticket race targets are now locked at 2:35:00 cumulative across the 42.1 km weekend: 1:15:00 across Saturday's stacked 21.0 km (3 × 1 km, 3 km, 5 km, 10 km) plus 1:20:00 for Sunday morning's Half Marathon. Following a steady post-illness rebuild across Week 8 (31.0 km) and Week 9 (28.8 km, capped by Saturday's 19:47 parkrun), Week 10 has been tuned from 62 km to 54 km so TT2 (5 km) runs fresh at 5:30 am Wednesday 16 Dec.",
+    "date": "2026-12-15",
+    "verdict": "As planned",
+    "headline": "Pre-TT2 shakeout + strides done (6.69 km, avg HR 122) — ready for Wed 5:30 am",
+    "summary": "Completed Tuesday's pre-TT2 shakeout cleanly: 0.69 km outdoor warm-up (HR 105) straight onto 6.00 km calibrated treadmill running with 4 × 20–24 s relaxed strides (124 bpm avg HR, 153 max, 74.5% Z1). With 13.02 km banked across Monday–Tuesday (29.08 km rolling 7-day), legs are primed for tomorrow's 5:30 am 5 km TT2 checkpoint (cool 17.3 °C, 6–7 km/h breeze).",
     "next_three_days": [
-      {
-        "date": "2026-12-15",
-        "day": "Tue 15 Dec",
-        "status": "Adjusted",
-        "title": "Pre-TT2 Shakeout + Strides (5 km)",
-        "target": "5:04–5:35/km watch · HR ≤140 · 4 × 20 s strides (heavy Gym A shifted to Thu)"
-      },
       {
         "date": "2026-12-16",
         "day": "Wed 16 Dec",
         "status": "Key",
         "title": "TT2: 5 km Time Trial (5:30 am, 10 km total)",
-        "target": "2.5 km WU + all-out 5 km (open ~3:48–3:52/km watch, EAP 5K 3:53) + 2.5 km easy CD"
+        "target": "2.5 km WU + all-out 5 km (open ~3:48–3:52/km watch, EAP 5K 3:53) + 2.5 km easy CD · 17.3 °C, 6% rain"
       },
       {
         "date": "2026-12-17",
         "day": "Thu 17 Dec",
-        "status": "Adjusted",
+        "status": "As planned",
         "title": "Thursday Recovery Social + Gym A (7 km)",
-        "target": "5:09–5:41/km watch · HR ≤140–145 · Gym A scaled 3 × 5 PM"
+        "target": "5:09–5:41/km watch · HR ≤140–145 · Gym A PM (3 × 5)"
+      },
+      {
+        "date": "2026-12-18",
+        "day": "Fri 18 Dec",
+        "status": "As planned",
+        "title": "Rest Day (Optional Easy Swim)",
+        "target": "0 km · recovery buffer ahead of Saturday controlled parkrun @ T"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-15-pre-tt2-shakeout",
+      "date": "2026-12-15",
+      "week": 10,
+      "tag": "Shakeout",
+      "title": "6.69 km pre-TT2 shakeout + strides kept 74.5% in Z1 (avg HR 122)",
+      "summary": "Final tune-up ahead of Wednesday's 5:30 am 5 km TT2: 0.69 km easy road jog (5:16/km, 105 bpm avg HR) followed by 6.00 km calibrated treadmill running (27:00) featuring 4 × 21–24 s relaxed strides at 170–172 spm with 45–60 s easy recoveries (124 bpm avg HR, 153 max, 74.5% Z1 / 25.5% Z2, zero Z3+). Paired with Monday's 6.34 km hilly trail flush (+230 m climb, 6:09/km watch → 5:05.7/km EAP v2.0 at 131 bpm avg HR), Week 10 sits at 13.02 km with fresh legs.",
+      "metrics": [
+        {
+          "label": "Distance",
+          "value": "6.69 km (0.69 + 6.00)"
+        },
+        {
+          "label": "Duration",
+          "value": "30:38 moving"
+        },
+        {
+          "label": "Avg / Max HR",
+          "value": "122 / 153 bpm"
+        },
+        {
+          "label": "Zone Split",
+          "value": "74.5% Z1 · 25.5% Z2"
+        },
+        {
+          "label": "Week 10 So Far",
+          "value": "13.02 / 54 km"
+        }
+      ],
+      "adaptation": "No changes needed — tomorrow's 5:30 am 5 km TT2 is green across the board (17.3 °C, DP 15.5 °C, light 6–7 km/h wind, 5–6% rain)."
+    },
     {
       "id": "2026-12-14-golden-ticket-235-goal-and-tt2",
       "date": "2026-12-14",
@@ -2042,7 +2073,7 @@
       "phase": "dev",
       "planned_km": 54,
       "optional_km": 0,
-      "actual_km": 0,
+      "actual_km": 6.34,
       "down": false,
       "mark": "TT",
       "days": [
@@ -2055,8 +2086,17 @@
           "optional_km": 0,
           "detail": "6 km easy @ {E} (HR ≤145). Strides shifted to Tuesday morning as pre-TT2 primer.",
           "extras": [],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 6.34,
+          "actual_runs": [
+            {
+              "km": 6.34,
+              "duration_min": 38.5,
+              "pace": "6:05/km",
+              "avg_hr": 131,
+              "elev_m": 230,
+              "surface": "Trail"
+            }
+          ]
         },
         {
           "date": "2026-12-15",
