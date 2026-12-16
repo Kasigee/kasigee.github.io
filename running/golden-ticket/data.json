@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-15 20:11 AEDT",
-  "today": "2026-12-15",
+  "updated_at": "2026-12-16 20:04 AEDT",
+  "today": "2026-12-16",
   "current_week": 10,
   "total_weeks": 22,
-  "days_to_golden_ticket": 88,
+  "days_to_golden_ticket": 87,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -46,7 +46,7 @@
         15,
         16
       ],
-      "aim": "Build peak aerobic volume (65–73 km/wk), 20–22 km long runs with MP/HM finishes, repeatable 1k–5k threshold/CV reps, and first back-to-back weekend durability blocks. 10K / stacked checkpoint 30 Jan."
+      "aim": "Build peak aerobic volume (71–84 km/wk with easy aerobic doubles), cushioned-shoe track work, 20–22 km long runs with MP/HM finishes, New Year 5K TT2 (9 Jan), and TT3 10K checkpoint (30 Jan). Optional 5-week Hb_mass heat-sauna induction starts Week 14."
     },
     {
       "id": "specific",
@@ -57,7 +57,7 @@
         19,
         20
       ],
-      "aim": "Multi-race Saturday turnaround simulations (1k/3k/5k stacks with carb fueling & rapid lactate clearance) + tired-leg Sunday HM-pace runs. Tarawera T21 (Sat 13 Feb) as controlled durability race, followed by heat-acclimation sauna block and final Golden Ticket dress rehearsal (27–28 Feb)."
+      "aim": "Multi-race Saturday turnaround simulations (1k/3k/5k stacks with carb fueling & rapid lactate clearance), track threshold miles, and tired-leg Sunday HM-pace runs. Tarawera T21 (Sat 13 Feb) as controlled durability race, followed by heat-acclimation sauna maintenance (3×/wk) and final Golden Ticket dress rehearsal (27–28 Feb)."
     },
     {
       "id": "taper",
@@ -70,70 +70,70 @@
     }
   ],
   "fitness": {
-    "vdot": 53.6,
-    "vdot_trend": "55.0–56.0 (from 17 Nov 5x1.6km @ 3:51.6 EAP, 160 bpm)",
-    "est_5k_eap": "18:47",
-    "est_5k_raw": "19:33",
-    "est_5k_sea_level": "18:30",
-    "tested_date": "2026-11-07",
+    "vdot": 56.0,
+    "vdot_trend": "Inferred 56.0 (Sat 12 Dec Parkrun 18:04.7 EAP acclim / 17:39.5 SL + Wed 16 Dec 5.02 km @ 3:47.9 EAP @ 162 bpm); next all-out TT2 set for Sat 9 Jan 2027",
+    "est_5k_eap": "18:05",
+    "est_5k_raw": "19:46",
+    "est_5k_sea_level": "17:40",
+    "tested_date": "2026-12-16",
     "paces": {
       "E": {
         "label": "Easy",
-        "base": "4:52–5:22",
-        "armidale": "5:02–5:33",
+        "base": "4:42–5:11",
+        "armidale": "4:52–5:22",
         "hr": "≤150 bpm (Z1–Z2)"
       },
       "M": {
         "label": "Marathon",
-        "base": "4:15",
-        "armidale": "4:24",
+        "base": "4:07",
+        "armidale": "4:15",
         "hr": "152–158 bpm"
       },
       "T": {
         "label": "Threshold",
-        "base": "4:01",
-        "armidale": "4:09",
+        "base": "3:53",
+        "armidale": "4:01",
         "hr": "158–168 bpm (Z3)"
       },
       "CV": {
         "label": "Critical Vel. / 10K",
-        "base": "3:54",
-        "armidale": "4:02",
+        "base": "3:45",
+        "armidale": "3:53",
         "hr": "165–173 bpm"
       },
       "5K": {
         "label": "5K Race",
-        "base": "3:45",
-        "armidale": "3:53",
+        "base": "3:37",
+        "armidale": "3:44",
         "hr": "170–182 bpm (Z4)"
       },
       "I": {
         "label": "VO2max",
-        "base": "3:40",
-        "armidale": "3:48",
+        "base": "3:33",
+        "armidale": "3:41",
         "hr": "174–185 bpm"
       },
       "3K": {
         "label": "3K",
-        "base": "3:35",
-        "armidale": "3:43",
+        "base": "3:29",
+        "armidale": "3:36",
         "hr": "176–186 bpm"
       },
       "R": {
         "label": "Repetition",
-        "base": "3:23",
-        "armidale": "3:30",
+        "base": "3:22",
+        "armidale": "3:29",
         "hr": "Neuromuscular"
       }
     }
   },
   "summary": {
-    "block_km": 302.6,
-    "block_runs": 45,
-    "current_week_actual_km": 6.34,
-    "current_week_planned_km": 54,
-    "rolling_7d_km": 22.4,
-    "rolling_28d_avg_km": 26.5
+    "block_km": 320.7,
+    "block_runs": 48,
+    "current_week_actual_km": 24.48,
+    "current_week_planned_km": 60,
+    "rolling_7d_km": 32.3,
+    "rolling_28d_avg_km": 29.1
   },
   "checkpoints": [
     {
@@ -144,10 +144,10 @@
       "result": "19:32.6 raw / 18:47.2 EAP acclim (VDOT 53.6)"
     },
     {
-      "date": "2026-12-16",
-      "label": "TT2 (5K)",
-      "a": "17:30",
-      "b": "18:15"
+      "date": "2027-01-09",
+      "label": "TT2 (New Year 5K)",
+      "a": "Sub-17:15 EAP / ~17:45 raw",
+      "b": "Sub-17:45 EAP / ~18:15 raw"
     },
     {
       "date": "2027-01-30",
@@ -175,35 +175,70 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-15",
-    "verdict": "As planned",
-    "headline": "Pre-TT2 shakeout + strides done (6.69 km, avg HR 122) — ready for Wed 5:30 am",
-    "summary": "Completed Tuesday's pre-TT2 shakeout cleanly: 0.69 km outdoor warm-up (HR 105) straight onto 6.00 km calibrated treadmill running with 4 × 20–24 s relaxed strides (124 bpm avg HR, 153 max, 74.5% Z1). With 13.02 km banked across Monday–Tuesday (29.08 km rolling 7-day), legs are primed for tomorrow's 5:30 am 5 km TT2 checkpoint (cool 17.3 °C, 6–7 km/h breeze).",
+    "date": "2026-12-16",
+    "verdict": "Rebuilt (VDOT 56.0)",
+    "headline": "15.72 km w/ 5 km @ 3:47.9 EAP (162 bpm) — working fitness raised to VDOT 56.0, Weeks 11–20 rebuilt",
+    "summary": "Instead of racing an all-out pre-Christmas TT2, Kas paced 5.02 km at threshold inside a 15.72 km morning run (19:56, 3:47.9/km EAP v2.0 at just 162 bpm — 9 bpm lower than TT1), followed by 9.06 km easy cool-down (136 → 132 bpm negative drift) and 2.42 km of light midday conditioning (90% Z1–Z2). Paired with Saturday 12 Dec's EAP breakdown (19:46 moving → 18:05 EAP acclim = VDOT 56.0 / 17:40 sea-level = VDOT 57.6 after a 101.3 s altitude/hill/heat penalty), working paces move to VDOT 56.0 and Weeks 11–20 are rebuilt around easy aerobic doubles, cushioned-shoe oval track work, and a New Year all-out 5 km TT2 on Sat 9 Jan.",
     "next_three_days": [
-      {
-        "date": "2026-12-16",
-        "day": "Wed 16 Dec",
-        "status": "Key",
-        "title": "TT2: 5 km Time Trial (5:30 am, 10 km total)",
-        "target": "2.5 km WU + all-out 5 km (open ~3:48–3:52/km watch, EAP 5K 3:53) + 2.5 km easy CD · 17.3 °C, 6% rain"
-      },
       {
         "date": "2026-12-17",
         "day": "Thu 17 Dec",
         "status": "As planned",
-        "title": "Thursday Recovery Social + Gym A (7 km)",
-        "target": "5:09–5:41/km watch · HR ≤140–145 · Gym A PM (3 × 5)"
+        "title": "Thursday Midday Social + Controlled HIIT (7 km)",
+        "target": "5:00–5:31/km watch (VDOT 56.0 EAP @ 26 °C) · HR ≤145 · PM HIIT capped HR ≤155"
       },
       {
         "date": "2026-12-18",
         "day": "Fri 18 Dec",
         "status": "As planned",
         "title": "Rest Day (Optional Easy Swim)",
-        "target": "0 km · recovery buffer ahead of Saturday controlled parkrun @ T"
+        "target": "0 km · recovery buffer ahead of Saturday stack + Gym B"
+      },
+      {
+        "date": "2026-12-19",
+        "day": "Sat 19 Dec",
+        "status": "Key",
+        "title": "parkrun + 2 × 1 km Stack + Gym B (11 km)",
+        "target": "2 km WU + 5 km parkrun @ T (~4:01/km, Z3 ≤168) + 2 × 1 km @ CV/5K (3:53–3:44) + 2 km CD · Gym B post-parkrun"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-16-efficiency-breakthrough-vdot56-rebuild",
+      "date": "2026-12-16",
+      "week": 10,
+      "tag": "Breakthrough",
+      "title": "15.72 km w/ 5 km @ 3:47.9 EAP (162 bpm) — inferred VDOT 56.0 & Weeks 11–20 rebuilt",
+      "summary": "Big aerobic efficiency jump on Wednesday morning: 15.72 km total (+79/−88 m, 17.7 °C, 4:50.3/km watch → 4:32.3/km EAP v2.0 acclim, avg HR 142 / max 179, load 193.3, 76.7% Z1–Z2, 0% Z5). The paced 5.02 km tempo split cleanly at 4:01.6, 4:00.3, 4:01.0, 4:01.3, 3:48.3/km (3:47.9/km EAP at just 162 bpm avg), followed by 9.06 km easy cool-down showing −3.7 bpm negative drift, plus 2.42 km of easy midday conditioning. Re-evaluating Sat 12 Dec's parkrun through EAP v2.0 also confirmed a 101.3 s tax (altitude 34.1 s + hills 33.9 s + heat 27.2 s + wind 7.1 s), putting 19:46 moving at 18:05 EAP acclim (VDOT 56.0, +2.4 VDOT since TT1) and 17:40 sea-level (VDOT 57.6).",
+      "metrics": [
+        {
+          "label": "AM Session",
+          "value": "15.72 km (3:47.9 EAP 5k)"
+        },
+        {
+          "label": "5k Paced HR",
+          "value": "162 avg / 179 max"
+        },
+        {
+          "label": "Sat 12 Dec EAP",
+          "value": "18:05 acclim (VDOT 56.0)"
+        },
+        {
+          "label": "Zone Split (AM)",
+          "value": "76.7% Z1–Z2 · 17.0% Z3"
+        },
+        {
+          "label": "Week 10 Logged",
+          "value": "31.17 / 60 km"
+        },
+        {
+          "label": "Next All-Out TT",
+          "value": "Sat 9 Jan (New Year 5K)"
+        }
+      ],
+      "adaptation": "Working fitness raised from VDOT 53.6 to inferred VDOT 56.0 (Armidale T 4:01/km, E 4:52–5:22/km). All-out 5 km TT2 moved to Sat 9 Jan (Week 13); Sat 19 Dec locked as 5 km @ T + 2 × 1 km @ CV/5K + post-parkrun Gym B, followed by rebuilt Weeks 11–20 adding easy aerobic doubles and cushioned-shoe oval track work (84 km peak in Week 15)."
+    },
     {
       "id": "2026-12-15-pre-tt2-shakeout",
       "date": "2026-12-15",
@@ -2071,11 +2106,11 @@
       "week": 10,
       "start": "2026-12-14",
       "phase": "dev",
-      "planned_km": 54,
+      "planned_km": 60,
       "optional_km": 0,
-      "actual_km": 6.34,
+      "actual_km": 24.48,
       "down": false,
-      "mark": "TT",
+      "mark": null,
       "days": [
         {
           "date": "2026-12-14",
@@ -2113,32 +2148,57 @@
         {
           "date": "2026-12-16",
           "dow": 2,
-          "type": "tt",
-          "title": "TT2: 5 km time trial (5:30 am)",
-          "planned_km": 10,
+          "type": "key",
+          "title": "Paced 5 km tempo + 6 am social (15.7 km)",
+          "planned_km": 16,
           "optional_km": 0,
-          "detail": "5:30 am all-out 5 km time trial (replaces Wed social easy). 2.5 km progressive warm-up incl. 4 × 15 s strides; all-out 5 km TT2; 2.5 km very easy cool-down (can roll straight into 6:00 am social for easy CD). Caffeine optional; beetroot juice (~6–8 mmol nitrate, 2–3 h before) optional.",
+          "detail": "Completed 15.72 km (4:50.3/km watch → 4:32.8/km EAP, HR 142/179, load 193.3): 1.63 km WU w/ 3 strides, 5.02 km paced in 19:56 (3:58.5/km watch → 3:47.9/km EAP at 162 bpm avg), and 9.06 km easy social CD (134–137 bpm).",
           "extras": [
             {
               "kind": "sauna",
               "text": "Optional sauna 20–30 min after the run only if feeling good (can split 2 × 12–15 min with a cool break). Rehydrate ~750 ml+ with sodium."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 18.14,
+          "actual_runs": [
+            {
+              "km": 1.74,
+              "duration_min": 21.1,
+              "pace": "12:08/km",
+              "avg_hr": 125,
+              "elev_m": 62,
+              "surface": "Road"
+            },
+            {
+              "km": 0.68,
+              "duration_min": 2.9,
+              "pace": "4:13/km",
+              "avg_hr": 131,
+              "elev_m": 0,
+              "surface": "Road"
+            },
+            {
+              "km": 15.72,
+              "duration_min": 75.9,
+              "pace": "4:50/km",
+              "avg_hr": 142,
+              "elev_m": 79,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-17",
           "dow": 3,
           "type": "social",
-          "title": "Thursday recovery social + Gym A",
+          "title": "Thursday social + HIIT",
           "planned_km": 7,
           "optional_km": 0,
-          "detail": "12:30 pm social, 6–7 km very easy recovery @ {E} (HR ≤140–145) post-TT2.",
+          "detail": "12:30 pm social, ~7 km easy @ {E} (HR ≤145).",
           "extras": [
             {
-              "kind": "gym",
-              "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
+              "kind": "hiit",
+              "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
             }
           ],
           "actual_km": 0,
@@ -2165,11 +2225,16 @@
           "date": "2026-12-19",
           "dow": 5,
           "type": "key",
-          "title": "parkrun controlled threshold",
-          "planned_km": 10,
+          "title": "parkrun + 2 × 1 km stack",
+          "planned_km": 11,
           "optional_km": 0,
-          "detail": "Adjusted post-Wed TT2 (drops 2 × 1 km CV/5K stack): 2.5 km jog there, 5 km parkrun smoothly @ {T} (strict Z3 cap HR ≤168 — no racing), 2.5 km jog home.",
-          "extras": [],
+          "detail": "2 km WU, 5 km parkrun smoothly @ {T} (Z3 cap HR ≤168), 5 min easy jog + carbs, then 2 × 1 km @ {CV}/{5K} (2 min jog), 2 km CD.",
+          "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2178,9 +2243,9 @@
           "dow": 6,
           "type": "long",
           "title": "Long run (rebuilt)",
-          "planned_km": 16,
+          "planned_km": 15,
           "optional_km": 0,
-          "detail": "Adjusted from 18 km (3 km @ M) after light Weeks 7–9 & Wed TT2: 16 km easy aerobic @ {E} (HR ≤148); optional last 2 km smooth @ {M} only if legs feel fresh. Practice 1–2 gels (45–60 g/h carbs).",
+          "detail": "14–16 km easy aerobic @ {E} (HR ≤148) on slight tired-leg durability after Sat parkrun + Gym B; optional last 2 km smooth @ {M} only if fresh. Practice 1–2 gels (45–60 g/h carbs).",
           "extras": [
             {
               "kind": "sauna",
@@ -2196,7 +2261,7 @@
       "week": 11,
       "start": "2026-12-21",
       "phase": "dev",
-      "planned_km": 60,
+      "planned_km": 64,
       "optional_km": 10,
       "actual_km": 0,
       "down": false,
@@ -2207,9 +2272,9 @@
           "dow": 0,
           "type": "easy",
           "title": "Easy run",
-          "planned_km": 7,
+          "planned_km": 8,
           "optional_km": 0,
-          "detail": "7 km easy @ {E} + 4 × 20 s strides.",
+          "detail": "8 km easy @ {E} + 4 × 20 s strides.",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2218,10 +2283,10 @@
           "date": "2026-12-22",
           "dow": 1,
           "type": "key",
-          "title": "Repeatable 1 km sets",
-          "planned_km": 11,
+          "title": "Track: Repeatable 1 km sets",
+          "planned_km": 12,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 2 sets of 3 × 1 km @ {CV}/{5K} (90 s jog), 4 min easy walk/jog between sets, 2 km cool-down. Trains Saturday's 3 × 1 km lactate clearance without redlining.",
+          "detail": "Cushioned trainers/supershoes on flat oval (no spikes): 2.5 km warm-up, 2 sets of 3 × 1 km @ {CV}/{5K} (90 s jog), 4 min easy walk/jog between sets, 2 km cool-down. Trains Saturday's 3 × 1 km lactate clearance and economy.",
           "extras": [
             {
               "kind": "gym",
@@ -2258,8 +2323,8 @@
           "detail": "Christmas Eve. 12:30 social if on, otherwise 7 km easy anytime.",
           "extras": [
             {
-              "kind": "gym",
-              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+              "kind": "hiit",
+              "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
             }
           ],
           "actual_km": 0,
@@ -2287,10 +2352,15 @@
           "dow": 5,
           "type": "key",
           "title": "Boxing Day parkrun 2-1-2",
-          "planned_km": 10,
+          "planned_km": 12,
           "optional_km": 5,
-          "detail": "Jog there. 2 km @ {T}, 1 km easy, 2 km @ {CV}. Jog home.",
-          "extras": [],
+          "detail": "3 km WU, 2 km @ {T} / 1 km easy / 2 km @ {CV}, 4 km CD (or jog there & home).",
+          "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2317,7 +2387,7 @@
       "week": 12,
       "start": "2026-12-28",
       "phase": "dev",
-      "planned_km": 48,
+      "planned_km": 50,
       "optional_km": 5,
       "actual_km": 0,
       "down": true,
@@ -2339,10 +2409,10 @@
           "date": "2026-12-29",
           "dow": 1,
           "type": "key",
-          "title": "VO2 ceiling touch",
-          "planned_km": 9,
+          "title": "Track: VO2 800s",
+          "planned_km": 10,
           "optional_km": 0,
-          "detail": "2 km warm-up, 5 × 3 min @ {I} (2 min jog), 2 km cool-down. Keeps VO2max sharp during down week.",
+          "detail": "Cushioned trainers/supershoes on flat oval: 2.5 km warm-up, 6 × 800 m @ {I} (400 m easy jog), 2 km cool-down. Crisp VO2max ceiling and turnover during down week.",
           "extras": [
             {
               "kind": "gym",
@@ -2377,7 +2447,12 @@
           "planned_km": 7,
           "optional_km": 0,
           "detail": "12:30 pm social, ~7 km easy.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "hiit",
+              "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2406,7 +2481,12 @@
           "planned_km": 7,
           "optional_km": 0,
           "detail": "Lighter week. Relaxed parkrun with the last km @ {T}. Short jog either side.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2415,9 +2495,9 @@
           "dow": 6,
           "type": "long",
           "title": "Long run",
-          "planned_km": 12,
+          "planned_km": 13,
           "optional_km": 0,
-          "detail": "12 km easy @ {E}. Absorb December's base work.",
+          "detail": "13 km easy @ {E}. Absorb December's base work.",
           "extras": [
             {
               "kind": "sauna",
@@ -2433,20 +2513,20 @@
       "week": 13,
       "start": "2027-01-04",
       "phase": "dev",
-      "planned_km": 70,
-      "optional_km": 10,
+      "planned_km": 71,
+      "optional_km": 5,
       "actual_km": 0,
       "down": false,
-      "mark": null,
+      "mark": "TT2",
       "days": [
         {
           "date": "2027-01-04",
           "dow": 0,
           "type": "easy",
-          "title": "Easy run",
-          "planned_km": 8,
+          "title": "Easy aerobic double (7 + 5 km)",
+          "planned_km": 12,
           "optional_km": 0,
-          "detail": "8 km easy @ {E} + 4 × 20 s strides.",
+          "detail": "First easy double: AM 7 km easy @ {E} (HR ≤145) + 4 × 20 s strides; PM 5 km very easy aerobic flush (HR ≤140; skip PM if feeling flat).",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2455,10 +2535,10 @@
           "date": "2027-01-05",
           "dow": 1,
           "type": "key",
-          "title": "Threshold 3 km reps",
-          "planned_km": 14,
+          "title": "Track: Pre-TT2 threshold (3 × 2 km)",
+          "planned_km": 12,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 3 × 3 km @ {T} (2 min jog), 2 km cool-down. 9 km of controlled Z3 threshold — core engine for 10K + HM.",
+          "detail": "Cushioned shoes on flat oval: 2.5 km warm-up, 3 × 2 km @ {T} (90 s jog, strict Z3 cap HR ≤168), 2.5 km cool-down. Trimmed threshold volume so legs stay sharp for Saturday's New Year TT2.",
           "extras": [
             {
               "kind": "gym",
@@ -2495,8 +2575,8 @@
           "detail": "12:30 pm social, ~7 km easy.",
           "extras": [
             {
-              "kind": "gym",
-              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+              "kind": "hiit",
+              "text": "HIIT class (PM): SKIP or very light mobility only (inside 72 h of checkpoint / race weekend)."
             }
           ],
           "actual_km": 0,
@@ -2509,7 +2589,7 @@
           "title": "Easy shakeout (or rest)",
           "planned_km": 4,
           "optional_km": 0,
-          "detail": "4 km very easy @ {E} + 4 strides. Skip and rest/swim if legs feel heavy.",
+          "detail": "4 km very easy @ {E} + 4 strides (or rest/swim). Hydrate and carb-top ahead of Saturday's New Year TT2.",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2517,11 +2597,11 @@
         {
           "date": "2027-01-09",
           "dow": 5,
-          "type": "key",
-          "title": "parkrun progressive",
-          "planned_km": 10,
-          "optional_km": 5,
-          "detail": "Jog there. 3 km @ {T}, last 2 km @ {CV}. Jog home.",
+          "type": "tt",
+          "title": "TT2: New Year 5 km Time Trial",
+          "planned_km": 11,
+          "optional_km": 0,
+          "detail": "3 km warm-up + strides, all-out 5 km time trial (Armidale parkrun or flat measured loop/oval) to re-anchor VDOT for peak block, 3 km easy cool-down.",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2530,10 +2610,10 @@
           "date": "2027-01-10",
           "dow": 6,
           "type": "long",
-          "title": "Long run (MP finish)",
-          "planned_km": 20,
+          "title": "Easy aerobic long run",
+          "planned_km": 18,
           "optional_km": 0,
-          "detail": "20 km: 16 km easy @ {E}, last 4 km smooth @ {M}. Fuel 60 g/h carbs.",
+          "detail": "18 km easy @ {E} (no MP finish — protect legs day after all-out TT2). Fuel 1–2 gels (45–60 g/h).",
           "extras": [
             {
               "kind": "sauna",
@@ -2549,8 +2629,8 @@
       "week": 14,
       "start": "2027-01-11",
       "phase": "dev",
-      "planned_km": 71,
-      "optional_km": 5,
+      "planned_km": 80,
+      "optional_km": 0,
       "actual_km": 0,
       "down": false,
       "mark": null,
@@ -2559,10 +2639,10 @@
           "date": "2027-01-11",
           "dow": 0,
           "type": "easy",
-          "title": "Easy run",
-          "planned_km": 8,
+          "title": "Easy aerobic double (7 + 5 km)",
+          "planned_km": 12,
           "optional_km": 0,
-          "detail": "8 km easy @ {E} + 4 × 20 s strides.",
+          "detail": "AM 7 km easy @ {E} + 4 × 20 s strides; PM 5 km very easy aerobic flush (HR ≤140; drop PM if fatigued). Optional start of 5-week Hb_mass heat-sauna induction (4–5×/wk post-run 25–30 min through W18).",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2571,10 +2651,10 @@
           "date": "2027-01-12",
           "dow": 1,
           "type": "key",
-          "title": "VO2 kms (short rest)",
+          "title": "Track: 6 × 1 km CV/5K (or Double-T)",
           "planned_km": 12,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 6 × 1 km @ {I}/{5K} (90 s jog), 2 km cool-down. Controlled, repeatable.",
+          "detail": "Cushioned shoes on flat oval: 2.5 km warm-up, 6 × 1 km @ {CV}/{5K} (90 s jog) + 4 × 200 m smooth @ {R}, 2 km cool-down. Optional Norwegian double-threshold upgrade when fresh: AM 4 × 1.6 km @ {T} (60 s) + PM 6 × 1 km @ {T} (60 s), both strictly Z3-capped (HR ≤166).",
           "extras": [
             {
               "kind": "gym",
@@ -2588,10 +2668,10 @@
           "date": "2027-01-13",
           "dow": 2,
           "type": "social",
-          "title": "Wednesday social",
-          "planned_km": 7,
-          "optional_km": 5,
-          "detail": "6:00 am social, ~7 km easy. Optional +5 km from 5:30 if fresh.",
+          "title": "5:30 + 6:00 am aerobic double-block",
+          "planned_km": 12,
+          "optional_km": 0,
+          "detail": "5 km easy from 5:30 am straight into ~7 km 6:00 am social (all easy Z1–Z2, HR ≤145).",
           "extras": [
             {
               "kind": "sauna",
@@ -2611,8 +2691,8 @@
           "detail": "12:30 pm social, ~7 km easy.",
           "extras": [
             {
-              "kind": "gym",
-              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+              "kind": "hiit",
+              "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
             }
           ],
           "actual_km": 0,
@@ -2638,7 +2718,12 @@
           "planned_km": 13,
           "optional_km": 0,
           "detail": "2 km jog there. 5 km parkrun @ {T}, 10 min active jog + 30 g carb gel/drink, then 3 × 1 km @ {CV}/{5K} (90 s jog). Jog home. Carb-rich dinner tonight!",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2665,8 +2750,8 @@
       "week": 15,
       "start": "2027-01-18",
       "phase": "dev",
-      "planned_km": 73,
-      "optional_km": 5,
+      "planned_km": 84,
+      "optional_km": 0,
       "actual_km": 0,
       "down": false,
       "mark": null,
@@ -2675,10 +2760,10 @@
           "date": "2027-01-18",
           "dow": 0,
           "type": "easy",
-          "title": "Easy run",
-          "planned_km": 8,
+          "title": "Easy aerobic double (8 + 5 km)",
+          "planned_km": 13,
           "optional_km": 0,
-          "detail": "8 km easy @ {E} + 4 × 20 s strides.",
+          "detail": "AM 8 km easy @ {E} + 4 × 20 s strides; PM 5 km very easy aerobic flush (HR ≤140).",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2687,10 +2772,10 @@
           "date": "2027-01-19",
           "dow": 1,
           "type": "key",
-          "title": "2 × 5 km threshold cruise",
+          "title": "Track/Flat: 2 × 5 km T (or Double-T)",
           "planned_km": 15,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 2 × 5 km @ {T} (3 min easy jog), 2 km cool-down. 10 km threshold volume; keep HR capped in Z3 (≤168).",
+          "detail": "2.5 km warm-up, 2 × 5 km @ {T} (3 min easy jog) on flat oval/loop, 2 km cool-down (10 km threshold volume; strict Z3 cap HR ≤168). Optional Norwegian double-threshold upgrade when fresh: AM 5 × 1.6 km @ {T} + PM 8 × 1 km @ {T} (HR ≤166).",
           "extras": [
             {
               "kind": "gym",
@@ -2704,10 +2789,10 @@
           "date": "2027-01-20",
           "dow": 2,
           "type": "social",
-          "title": "Wednesday social",
-          "planned_km": 7,
-          "optional_km": 5,
-          "detail": "6:00 am social, ~7 km easy. Optional +5 km only if fully recovered.",
+          "title": "5:30 + 6:00 am aerobic double-block",
+          "planned_km": 12,
+          "optional_km": 0,
+          "detail": "5 km easy from 5:30 am straight into ~7 km 6:00 am social (all easy Z1–Z2, HR ≤145).",
           "extras": [
             {
               "kind": "sauna",
@@ -2727,8 +2812,8 @@
           "detail": "12:30 pm social, ~7 km easy.",
           "extras": [
             {
-              "kind": "gym",
-              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+              "kind": "hiit",
+              "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
             }
           ],
           "actual_km": 0,
@@ -2750,11 +2835,16 @@
           "date": "2027-01-23",
           "dow": 5,
           "type": "key",
-          "title": "parkrun tempo + 400s",
-          "planned_km": 10,
+          "title": "parkrun tempo + 4 × 400 m pops",
+          "planned_km": 11,
           "optional_km": 0,
-          "detail": "Jog there. 5 km @ {T}, then 4 × 400 m @ {3K}/{R} (200 m jog). Jog home.",
-          "extras": [],
+          "detail": "2 km WU, 5 km parkrun @ {T} (Z3 cap), 5 min easy jog, 4 × 400 m @ {3K}/{R} (200 m jog), 2 km CD.",
+          "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2781,7 +2871,7 @@
       "week": 16,
       "start": "2027-01-25",
       "phase": "dev",
-      "planned_km": 54,
+      "planned_km": 55,
       "optional_km": 0,
       "actual_km": 0,
       "down": true,
@@ -2803,10 +2893,10 @@
           "date": "2027-01-26",
           "dow": 1,
           "type": "key",
-          "title": "Australia Day speed 400s",
-          "planned_km": 9,
+          "title": "Track: Australia Day T + 400s",
+          "planned_km": 10,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 8 × 400 m @ {R} (400 m jog), 2 km cool-down. Crisp leg speed, low aerobic drain.",
+          "detail": "Cushioned shoes on flat oval: 2.5 km warm-up, 2 km @ {T} + 6 × 400 m @ {3K}/{R} (400 m jog), 2 km cool-down. Crisp leg speed, low aerobic drain ahead of TT3.",
           "extras": [
             {
               "kind": "gym",
@@ -2841,7 +2931,12 @@
           "planned_km": 6,
           "optional_km": 0,
           "detail": "12:30 pm social, ~6 km easy.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "hiit",
+              "text": "HIIT class (PM): SKIP or very light mobility only (inside 72 h of checkpoint / race weekend)."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2897,8 +2992,8 @@
       "week": 17,
       "start": "2027-02-01",
       "phase": "specific",
-      "planned_km": 69,
-      "optional_km": 5,
+      "planned_km": 78,
+      "optional_km": 0,
       "actual_km": 0,
       "down": false,
       "mark": null,
@@ -2907,10 +3002,10 @@
           "date": "2027-02-01",
           "dow": 0,
           "type": "easy",
-          "title": "Easy run",
-          "planned_km": 8,
+          "title": "Easy aerobic double (7 + 5 km)",
+          "planned_km": 12,
           "optional_km": 0,
-          "detail": "8 km easy @ {E} + 4 × 20 s strides.",
+          "detail": "AM 7 km easy @ {E} + 4 × 20 s strides; PM 5 km very easy aerobic flush (HR ≤140).",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2919,10 +3014,10 @@
           "date": "2027-02-02",
           "dow": 1,
           "type": "key",
-          "title": "Threshold miles",
+          "title": "Track: Threshold miles (5 × 1.6 km)",
           "planned_km": 13,
           "optional_km": 0,
-          "detail": "2 km warm-up, 5 × 1.6 km @ {T} (60 s jog), 2 km cool-down. Compare EAP & HR against Nov 17 benchmark!",
+          "detail": "Cushioned shoes on flat oval: 2 km warm-up, 5 × 1.6 km @ {T} (60 s jog), 2 km cool-down. Direct benchmark vs Nov 17 (3:51.6 EAP @ 160 bpm)! Optional double-T PM add-on (5 × 1 km @ {T}, Z3-capped) only if fully fresh.",
           "extras": [
             {
               "kind": "gym",
@@ -2936,10 +3031,10 @@
           "date": "2027-02-03",
           "dow": 2,
           "type": "social",
-          "title": "Wednesday social",
-          "planned_km": 7,
-          "optional_km": 5,
-          "detail": "6:00 am social, ~7 km easy. Optional +5 km if feeling fresh.",
+          "title": "5:30 + 6:00 am aerobic double-block",
+          "planned_km": 12,
+          "optional_km": 0,
+          "detail": "5 km easy from 5:30 am straight into ~7 km 6:00 am social (all easy Z1–Z2).",
           "extras": [
             {
               "kind": "sauna",
@@ -2959,8 +3054,8 @@
           "detail": "12:30 pm social, ~7 km easy.",
           "extras": [
             {
-              "kind": "gym",
-              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+              "kind": "hiit",
+              "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
             }
           ],
           "actual_km": 0,
@@ -2986,7 +3081,12 @@
           "planned_km": 12,
           "optional_km": 0,
           "detail": "2 km warm-up. 2 × 1 km @ controlled {5K} (3 min jog), 10 min break + 30 g carb drink + cool down, then 5 km parkrun @ {T}/{CV}. 2 km cool-down. Practice Saturday night carb reload!",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -3013,7 +3113,7 @@
       "week": 18,
       "start": "2027-02-08",
       "phase": "specific",
-      "planned_km": 61,
+      "planned_km": 62,
       "optional_km": 0,
       "actual_km": 0,
       "down": false,
@@ -3035,10 +3135,10 @@
           "date": "2027-02-09",
           "dow": 1,
           "type": "key",
-          "title": "Controlled 1k touch (race wk)",
-          "planned_km": 10,
+          "title": "Track/Flat: Controlled 1k touch (race wk)",
+          "planned_km": 11,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 4 × 1 km @ {T}/{CV} (90 s jog), 2 km cool-down. Sharp, not draining: Tarawera is Saturday.",
+          "detail": "2.5 km warm-up, 4 × 1 km @ {T}/{CV} (90 s jog) + 4 × 200 m relaxed, 2 km cool-down. Sharp, not draining: Tarawera is Saturday.",
           "extras": [
             {
               "kind": "gym",
@@ -3073,7 +3173,12 @@
           "planned_km": 7,
           "optional_km": 0,
           "detail": "12:30 pm social, ~7 km easy.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "hiit",
+              "text": "HIIT class (PM): SKIP or very light mobility only (inside 72 h of checkpoint / race weekend)."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -3119,7 +3224,7 @@
       "week": 19,
       "start": "2027-02-15",
       "phase": "specific",
-      "planned_km": 48,
+      "planned_km": 50,
       "optional_km": 0,
       "actual_km": 0,
       "down": true,
@@ -3161,7 +3266,7 @@
           "title": "Wednesday social + heat sauna",
           "planned_km": 7,
           "optional_km": 0,
-          "detail": "6:00 am social, ~7 km easy. Begin 3-week heat-acclimation sauna block for March afternoon races.",
+          "detail": "6:00 am social, ~7 km easy. Continue/transition to 3×/wk heat-acclimation sauna maintenance for March afternoon races.",
           "extras": [
             {
               "kind": "sauna",
@@ -3179,7 +3284,12 @@
           "planned_km": 7,
           "optional_km": 0,
           "detail": "12:30 pm social, ~7 km easy.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "hiit",
+              "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -3205,13 +3315,17 @@
           "dow": 5,
           "type": "key",
           "title": "parkrun 4 + 1 (return to T)",
-          "planned_km": 11,
+          "planned_km": 12,
           "optional_km": 0,
-          "detail": "First quality since Tarawera. Jog there. 4 km @ {T}, last 1 km @ {5K} (or all @ {T} if legs still feel Rotorua). Jog home.",
+          "detail": "First quality since Tarawera. 3 km WU, 4 km @ {T} + 1 km @ {5K} (or all @ {T} if legs still feel Rotorua), 4 km CD.",
           "extras": [
             {
               "kind": "sauna",
               "text": "Heat-acclimation sauna: 25–30 min post-run (builds plasma volume & heat tolerance for Saturday afternoon Golden Ticket races). Rehydrate 750 ml with sodium."
+            },
+            {
+              "kind": "gym",
+              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
             }
           ],
           "actual_km": 0,
@@ -3222,9 +3336,9 @@
           "dow": 6,
           "type": "long",
           "title": "Long run + heat sauna",
-          "planned_km": 15,
+          "planned_km": 16,
           "optional_km": 0,
-          "detail": "15 km easy @ {E}. Trails or soft surfaces.",
+          "detail": "16 km easy @ {E}. Trails or soft surfaces.",
           "extras": [
             {
               "kind": "sauna",
@@ -3240,7 +3354,7 @@
       "week": 20,
       "start": "2027-02-22",
       "phase": "specific",
-      "planned_km": 64,
+      "planned_km": 66,
       "optional_km": 0,
       "actual_km": 0,
       "down": false,
@@ -3262,10 +3376,10 @@
           "date": "2027-02-23",
           "dow": 1,
           "type": "key",
-          "title": "Threshold + 3K pop",
-          "planned_km": 12,
+          "title": "Track: Threshold + 3K pop",
+          "planned_km": 13,
           "optional_km": 0,
-          "detail": "2.5 km warm-up, 3 × 2 km @ {T} (90 s jog) + 3 × 400 m @ {3K} (90 s jog), 2 km cool-down. Last heavy gym lift PM.",
+          "detail": "Cushioned shoes on flat oval: 2.5 km warm-up, 3 × 2 km @ {T} (90 s jog) + 3 × 400 m @ {3K} (90 s jog), 2.5 km cool-down. Last heavy maintenance gym lift PM.",
           "extras": [
             {
               "kind": "gym",
@@ -3300,7 +3414,12 @@
           "planned_km": 6,
           "optional_km": 0,
           "detail": "12:30 pm social, ~6 km easy.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "hiit",
+              "text": "HIIT class (PM): SKIP or very light mobility only (inside 72 h of checkpoint / race weekend)."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -3326,9 +3445,9 @@
           "dow": 5,
           "type": "tt",
           "title": "GOLDEN TICKET SIM — DAY 1",
-          "planned_km": 14,
+          "planned_km": 15,
           "optional_km": 0,
-          "detail": "Full dress rehearsal (ideal in midday/afternoon warmth if schedule allows!): 2 km WU → 2 × 1 km @ controlled {5K} (5 min easy) → 15 min break (30 g carb drink + cold towel) → 3 km @ {CV} → 20 min break (30 g carb gel/drink + legs up) → 5 km @ {T}/HM+. 1 km CD. IMMEDIATELY execute the 14 h overnight turnaround: 300–350 g low-fibre carbs + 35 g protein + heavy electrolytes between finish and bedtime!",
+          "detail": "Full dress rehearsal (ideal in midday/afternoon warmth if schedule allows!): 2 km WU → 2 × 1 km @ controlled {5K} (5 min easy) → 15 min break (30 g carb drink + cold towel) → 3 km @ {CV} → 20 min break (30 g carb gel/drink + legs up) → 5 km @ {T}/HM+. 2 km CD. IMMEDIATELY execute the 14 h overnight turnaround: 300–350 g low-fibre carbs + 35 g protein + heavy electrolytes between finish and bedtime!",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -3416,7 +3535,12 @@
           "planned_km": 6,
           "optional_km": 0,
           "detail": "12:30 pm social, ~6 km easy.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "hiit",
+              "text": "HIIT class (PM): light conditioning only (taper week, cap HR ≤145–150, zero soreness)."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -3522,7 +3646,12 @@
           "planned_km": 5,
           "optional_km": 0,
           "detail": "12:30 pm ~5 km very easy. Begin carb-loading tomorrow.",
-          "extras": [],
+          "extras": [
+            {
+              "kind": "hiit",
+              "text": "HIIT class (PM): SKIP or very light mobility only (inside 72 h of checkpoint / race weekend)."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
