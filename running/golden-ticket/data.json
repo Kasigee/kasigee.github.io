@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-16 20:04 AEDT",
-  "today": "2026-12-16",
+  "updated_at": "2026-12-17 20:04 AEDT",
+  "today": "2026-12-17",
   "current_week": 10,
   "total_weeks": 22,
-  "days_to_golden_ticket": 87,
+  "days_to_golden_ticket": 86,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 320.7,
-    "block_runs": 48,
-    "current_week_actual_km": 24.48,
+    "block_km": 325.8,
+    "block_runs": 49,
+    "current_week_actual_km": 29.5,
     "current_week_planned_km": 60,
-    "rolling_7d_km": 32.3,
-    "rolling_28d_avg_km": 29.1
+    "rolling_7d_km": 35.3,
+    "rolling_28d_avg_km": 28.7
   },
   "checkpoints": [
     {
@@ -175,35 +175,66 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-16",
-    "verdict": "Rebuilt (VDOT 56.0)",
-    "headline": "15.72 km w/ 5 km @ 3:47.9 EAP (162 bpm) — working fitness raised to VDOT 56.0, Weeks 11–20 rebuilt",
-    "summary": "Instead of racing an all-out pre-Christmas TT2, Kas paced 5.02 km at threshold inside a 15.72 km morning run (19:56, 3:47.9/km EAP v2.0 at just 162 bpm — 9 bpm lower than TT1), followed by 9.06 km easy cool-down (136 → 132 bpm negative drift) and 2.42 km of light midday conditioning (90% Z1–Z2). Paired with Saturday 12 Dec's EAP breakdown (19:46 moving → 18:05 EAP acclim = VDOT 56.0 / 17:40 sea-level = VDOT 57.6 after a 101.3 s altitude/hill/heat penalty), working paces move to VDOT 56.0 and Weeks 11–20 are rebuilt around easy aerobic doubles, cushioned-shoe oval track work, and a New Year all-out 5 km TT2 on Sat 9 Jan.",
+    "date": "2026-12-17",
+    "verdict": "As planned",
+    "headline": "5.02 km recovery @ 124 bpm (0% Z3+) + controlled HIIT (0% Z4–Z5) — primed for Saturday",
+    "summary": "Textbook recovery Thursday after Wednesday's 15.72 km combo: midday 5.02 km social run (+55/−47 m, 26.0 °C, 15.5 km/h breeze) cruised at 5:46.4/km watch → 5:12.9/km EAP v2.0 acclim on just 124 bpm avg HR (100% Z1–Z2), followed by a disciplined 37.8 min PM HIIT class kept completely out of Z4–Z5 (136 avg / 167 max HR). Week 10 sits at 36.18 / 60 km ahead of Friday's rest day and Saturday's 11 km parkrun @ T + 2 × 1 km stack + Gym B.",
     "next_three_days": [
-      {
-        "date": "2026-12-17",
-        "day": "Thu 17 Dec",
-        "status": "As planned",
-        "title": "Thursday Midday Social + Controlled HIIT (7 km)",
-        "target": "5:00–5:31/km watch (VDOT 56.0 EAP @ 26 °C) · HR ≤145 · PM HIIT capped HR ≤155"
-      },
       {
         "date": "2026-12-18",
         "day": "Fri 18 Dec",
         "status": "As planned",
         "title": "Rest Day (Optional Easy Swim)",
-        "target": "0 km · recovery buffer ahead of Saturday stack + Gym B"
+        "target": "0 km · full recovery buffer ahead of Saturday stack + Gym B"
       },
       {
         "date": "2026-12-19",
         "day": "Sat 19 Dec",
         "status": "Key",
         "title": "parkrun + 2 × 1 km Stack + Gym B (11 km)",
-        "target": "2 km WU + 5 km parkrun @ T (~4:01/km, Z3 ≤168) + 2 × 1 km @ CV/5K (3:53–3:44) + 2 km CD · Gym B post-parkrun"
+        "target": "2 km WU + 5 km parkrun @ T (~4:04/km watch in 15.8 °C & 18.6 km/h wind, Z3 ≤168) + 2 × 1 km @ CV/5K (3:56→3:47/km) + 2 km CD · Gym B"
+      },
+      {
+        "date": "2026-12-20",
+        "day": "Sun 20 Dec",
+        "status": "As planned",
+        "title": "Rebuilt Easy Long Run + Sauna (15 km)",
+        "target": "14–16 km easy @ {E} (HR ≤148) · optional 2 km @ M (~4:15/km) · 1–2 gels + post-run sauna"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-17-recovery-social-and-controlled-hiit",
+      "date": "2026-12-17",
+      "week": 10,
+      "tag": "Recovery",
+      "title": "5.02 km easy @ 124 bpm (100% Z1–Z2) + controlled PM HIIT (0% Z4–Z5)",
+      "summary": "Smart aerobic absorb day following Wednesday's 15.72 km effort: midday 5.02 km run in 28:58 (+55/−47 m, 26.0 °C, DP 16.3 °C, 15.5 km/h wind) averaged 5:46.4/km watch → 5:12.9/km EAP v2.0 acclim with 100% of time in Z1–Z2 (50.8% Z1, 49.2% Z2, 0% Z3+, 124 bpm avg / 143 max, load 44.9). In the evening, a 37.8 min HIIT class was deliberately capped out of Z4–Z5 (136 avg / 167 max HR, 45.5% Z3 / 54.5% Z1–Z2, TE 3.2/2.0, load 127.6) so legs recover cleanly through Friday's rest day.",
+      "metrics": [
+        {
+          "label": "Midday Run",
+          "value": "5.02 km (5:12.9 EAP)"
+        },
+        {
+          "label": "Run Avg / Max HR",
+          "value": "124 / 143 bpm (100% Z1–Z2)"
+        },
+        {
+          "label": "PM HIIT",
+          "value": "37.8 min · 136/167 bpm"
+        },
+        {
+          "label": "HIIT Zone Split",
+          "value": "54.5% Z1–Z2 · 45.5% Z3 · 0% Z4+"
+        },
+        {
+          "label": "Week 10 Logged",
+          "value": "36.18 / 60 km"
+        }
+      ],
+      "adaptation": "No changes needed — keeping Friday as full rest sets up Saturday 19 Dec (5 km parkrun @ T ~4:04/km + 2 × 1 km @ CV/5K + post-parkrun Gym B) and Sunday's 15 km easy long run right on target (~62 km Week 10 total)."
+    },
     {
       "id": "2026-12-16-efficiency-breakthrough-vdot56-rebuild",
       "date": "2026-12-16",
@@ -2108,7 +2139,7 @@
       "phase": "dev",
       "planned_km": 60,
       "optional_km": 0,
-      "actual_km": 24.48,
+      "actual_km": 29.5,
       "down": false,
       "mark": null,
       "days": [
@@ -2201,8 +2232,17 @@
               "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 5.02,
+          "actual_runs": [
+            {
+              "km": 5.02,
+              "duration_min": 28.9,
+              "pace": "5:46/km",
+              "avg_hr": 124,
+              "elev_m": 55,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-18",
