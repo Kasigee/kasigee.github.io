@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17 20:04 AEDT",
-  "today": "2026-12-17",
+  "updated_at": "2026-12-18 20:02 AEDT",
+  "today": "2026-12-18",
   "current_week": 10,
   "total_weeks": 22,
-  "days_to_golden_ticket": 86,
+  "days_to_golden_ticket": 85,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -131,7 +131,7 @@
     "block_km": 325.8,
     "block_runs": 49,
     "current_week_actual_km": 29.5,
-    "current_week_planned_km": 60,
+    "current_week_planned_km": 64,
     "rolling_7d_km": 35.3,
     "rolling_28d_avg_km": 28.7
   },
@@ -175,35 +175,66 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-17",
-    "verdict": "As planned",
-    "headline": "5.02 km recovery @ 124 bpm (0% Z3+) + controlled HIIT (0% Z4–Z5) — primed for Saturday",
-    "summary": "Textbook recovery Thursday after Wednesday's 15.72 km combo: midday 5.02 km social run (+55/−47 m, 26.0 °C, 15.5 km/h breeze) cruised at 5:46.4/km watch → 5:12.9/km EAP v2.0 acclim on just 124 bpm avg HR (100% Z1–Z2), followed by a disciplined 37.8 min PM HIIT class kept completely out of Z4–Z5 (136 avg / 167 max HR). Week 10 sits at 36.18 / 60 km ahead of Friday's rest day and Saturday's 11 km parkrun @ T + 2 × 1 km stack + Gym B.",
+    "date": "2026-12-18",
+    "verdict": "Plan Update",
+    "headline": "Christmas week tuned: Fri 8 km lights run, Sat 16 km turnaround & Mon 21 km Gravy Run",
+    "summary": "Heading into Friday's 8:00 pm 8 km Christmas lights social (4:55–5:27/km watch, 40–60 g liquid carbs on the move), Week 10 and Week 11 are locked in around a classic festive block. Saturday 19 Dec becomes a 16 km Golden Ticket turnaround rehearsal — 5–6 km pre-parkrun easy social, 5 km parkrun smoothly @ T (~4:04/km watch, Z3 cap), a 15–30 min social break with 30–40 g carbs, 1 km re-warm-up + strides, 2 × 1 km @ CV/5K (3:56 → 3:48/km), and post-parkrun Gym B — followed by a light 6 km flush Sunday so legs are fresh for Monday 21 Dec's 21 km Gravy Run social long run (Week 11: 70 km, shifting Track 2 × [3 × 1 km] + Gym A to Wed 23 Dec).",
     "next_three_days": [
-      {
-        "date": "2026-12-18",
-        "day": "Fri 18 Dec",
-        "status": "As planned",
-        "title": "Rest Day (Optional Easy Swim)",
-        "target": "0 km · full recovery buffer ahead of Saturday stack + Gym B"
-      },
       {
         "date": "2026-12-19",
         "day": "Sat 19 Dec",
         "status": "Key",
-        "title": "parkrun + 2 × 1 km Stack + Gym B (11 km)",
-        "target": "2 km WU + 5 km parkrun @ T (~4:04/km watch in 15.8 °C & 18.6 km/h wind, Z3 ≤168) + 2 × 1 km @ CV/5K (3:56→3:47/km) + 2 km CD · Gym B"
+        "title": "Social + parkrun T + Re-WU + 2 × 1 km + Gym B (16 km)",
+        "target": "5–6 km easy social (4:55–5:25/km) + 5 km parkrun @ T (~4:04/km, Z3 ≤168) + 15–30m break/carbs + 1 km re-WU + 2 × 1 km @ CV/5K (3:56→3:48/km) · Gym B"
       },
       {
         "date": "2026-12-20",
         "day": "Sun 20 Dec",
         "status": "As planned",
-        "title": "Rebuilt Easy Long Run + Sauna (15 km)",
-        "target": "14–16 km easy @ {E} (HR ≤148) · optional 2 km @ M (~4:15/km) · 1–2 gels + post-run sauna"
+        "title": "Easy Flush (or Rest) Pre-Gravy Run + Sauna (6 km)",
+        "target": "6 km easy @ {E} (HR ≤140) or rest · stay fresh for Monday's 21 km Gravy Run"
+      },
+      {
+        "date": "2026-12-21",
+        "day": "Mon 21 Dec",
+        "status": "Key",
+        "title": "Gravy Run — 21 km Social Long Run (21 km)",
+        "target": "21 km easy social @ {E} (4:52–5:22/km Armidale, HR ≤148) · practice 1–2 gels (45–60 g/h carbs)"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-18-festive-weekend-and-gravy-run-update",
+      "date": "2026-12-18",
+      "week": 10,
+      "tag": "Plan Update",
+      "title": "Festive weekend & Mon 21 km Gravy Run domino slotted cleanly (Wk 10 = 64 km, Wk 11 = 70 km)",
+      "summary": "Friday stayed resting during the day ahead of tonight's 8:00 pm 8 km Christmas lights run (practicing 40–60 g liquid carbs on the move). Saturday 19 Dec steps up into a 16 km mini Golden Ticket turnaround (pre-parkrun social → 5 km @ T → 15–30 min social break with carbs → 1 km re-warm-up + strides → 2 × 1 km @ CV/5K → Gym B), while Sunday drops from 15 km to a 6 km flush so Monday 21 Dec's 21 km Gravy Run serves cleanly as Week 11's long run. Week 11's cushioned-shoe oval track session (2 × [3 × 1 km @ CV/5K]) and heavy Gym A shift 24 h to Wed 23 Dec for a full 48 h recovery buffer, and Sun 27 Dec trims to 12 km easy (70 km Week 11 total).",
+      "metrics": [
+        {
+          "label": "Fri 8 pm Run",
+          "value": "8 km easy + 40–60 g carbs"
+        },
+        {
+          "label": "Sat Turnaround",
+          "value": "~16 km stack + Gym B"
+        },
+        {
+          "label": "Sun Flush",
+          "value": "6 km easy (pre-Gravy)"
+        },
+        {
+          "label": "Mon 21 Dec",
+          "value": "21 km Gravy Run (Wk 11)"
+        },
+        {
+          "label": "Week 10 / 11 Target",
+          "value": "64 km / 70 km"
+        }
+      ],
+      "adaptation": "Traded Sunday's 15 km long run for Monday 21 Dec's 21 km Gravy Run and shifted Week 11's track + Gym A from Tue 22 to Wed 23 Dec — preserving 48 h recovery post-21 km and 72 h before Boxing Day."
+    },
     {
       "id": "2026-12-17-recovery-social-and-controlled-hiit",
       "date": "2026-12-17",
@@ -2137,7 +2168,7 @@
       "week": 10,
       "start": "2026-12-14",
       "phase": "dev",
-      "planned_km": 60,
+      "planned_km": 64,
       "optional_km": 0,
       "actual_km": 29.5,
       "down": false,
@@ -2247,11 +2278,11 @@
         {
           "date": "2026-12-18",
           "dow": 4,
-          "type": "rest",
-          "title": "Rest (optional swim)",
-          "planned_km": 0,
+          "type": "social",
+          "title": "Christmas lights social run (8 km @ 8 pm)",
+          "planned_km": 8,
           "optional_km": 0,
-          "detail": "No running. Optional 20–30 min easy swim or pool-jog for recovery.",
+          "detail": "Relaxed 8:00 pm Christmas lights social (~8 km easy @ {E}, HR ≤145). Sip 40–60 g liquid carbs + electrolytes during the run to offset glycogen burn cleanly without a heavy late-night meal ahead of Saturday morning.",
           "extras": [
             {
               "kind": "swim",
@@ -2265,10 +2296,10 @@
           "date": "2026-12-19",
           "dow": 5,
           "type": "key",
-          "title": "parkrun + 2 × 1 km stack",
-          "planned_km": 11,
+          "title": "Social + parkrun T + re-WU + 2 × 1 km stack",
+          "planned_km": 16,
           "optional_km": 0,
-          "detail": "2 km WU, 5 km parkrun smoothly @ {T} (Z3 cap HR ≤168), 5 min easy jog + carbs, then 2 × 1 km @ {CV}/{5K} (2 min jog), 2 km CD.",
+          "detail": "Pre-parkrun social (~5–6 km easy @ {E}, HR ≤145), 5 km parkrun smoothly @ {T} (Z3 cap HR ≤168), socialise 15–30 min (dry layer + 30–40 g carbs — real Golden Ticket turnaround practice!), 1 km easy re-warm-up + 2 × 15–20 s strides, 2 × 1 km @ {CV}/{5K} (2 min jog), 2 km CD.",
           "extras": [
             {
               "kind": "gym",
@@ -2281,11 +2312,11 @@
         {
           "date": "2026-12-20",
           "dow": 6,
-          "type": "long",
-          "title": "Long run (rebuilt)",
-          "planned_km": 15,
+          "type": "easy",
+          "title": "Easy flush (or rest) pre-Gravy Run",
+          "planned_km": 6,
           "optional_km": 0,
-          "detail": "14–16 km easy aerobic @ {E} (HR ≤148) on slight tired-leg durability after Sat parkrun + Gym B; optional last 2 km smooth @ {M} only if fresh. Practice 1–2 gels (45–60 g/h carbs).",
+          "detail": "6 km very easy @ {E} (HR ≤140) — or full rest — after Saturday's 16 km stack + Gym B so legs are fresh for tomorrow's 21 km Gravy Run.",
           "extras": [
             {
               "kind": "sauna",
@@ -2301,8 +2332,8 @@
       "week": 11,
       "start": "2026-12-21",
       "phase": "dev",
-      "planned_km": 64,
-      "optional_km": 10,
+      "planned_km": 70,
+      "optional_km": 5,
       "actual_km": 0,
       "down": false,
       "mark": null,
@@ -2310,11 +2341,11 @@
         {
           "date": "2026-12-21",
           "dow": 0,
-          "type": "easy",
-          "title": "Easy run",
-          "planned_km": 8,
+          "type": "long",
+          "title": "Gravy Run (21 km social long run)",
+          "planned_km": 21,
           "optional_km": 0,
-          "detail": "8 km easy @ {E} + 4 × 20 s strides.",
+          "detail": "21st of December Gravy Run: 21 km social aerobic long run @ {E} (HR ≤148). Enjoy the group, keep effort genuinely easy, and practice 1–2 gels (45–60 g/h carbs).",
           "extras": [],
           "actual_km": 0,
           "actual_runs": []
@@ -2322,29 +2353,28 @@
         {
           "date": "2026-12-22",
           "dow": 1,
-          "type": "key",
-          "title": "Track: Repeatable 1 km sets",
-          "planned_km": 12,
+          "type": "easy",
+          "title": "Post-Gravy easy recovery flush",
+          "planned_km": 6,
           "optional_km": 0,
-          "detail": "Cushioned trainers/supershoes on flat oval (no spikes): 2.5 km warm-up, 2 sets of 3 × 1 km @ {CV}/{5K} (90 s jog), 4 min easy walk/jog between sets, 2 km cool-down. Trains Saturday's 3 × 1 km lactate clearance and economy.",
-          "extras": [
-            {
-              "kind": "gym",
-              "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
-            }
-          ],
+          "detail": "6 km very easy recovery @ {E} (HR ≤140) to flush Monday's 21 km ahead of tomorrow's track session.",
+          "extras": [],
           "actual_km": 0,
           "actual_runs": []
         },
         {
           "date": "2026-12-23",
           "dow": 2,
-          "type": "social",
-          "title": "Wednesday social",
-          "planned_km": 7,
-          "optional_km": 5,
-          "detail": "6:00 am social, ~7 km easy. Optional +5 km from 5:30 if fresh.",
+          "type": "key",
+          "title": "Track: Repeatable 1 km sets + Gym A",
+          "planned_km": 12,
+          "optional_km": 0,
+          "detail": "Shifted 24 h for a 48 h buffer after Monday's 21 km Gravy Run. Cushioned trainers/supershoes on flat oval (no spikes): 2.5 km warm-up, 2 sets of 3 × 1 km @ {CV}/{5K} (90 s jog), 4 min easy walk/jog between sets, 2 km cool-down (can roll CD into 6:00 am social).",
           "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
+            },
             {
               "kind": "sauna",
               "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
@@ -2407,11 +2437,11 @@
         {
           "date": "2026-12-27",
           "dow": 6,
-          "type": "long",
-          "title": "Long run",
-          "planned_km": 18,
+          "type": "easy",
+          "title": "Easy aerobic run + sauna",
+          "planned_km": 12,
           "optional_km": 0,
-          "detail": "18 km easy @ {E} on trails or rolling roads. Take 1–2 gels to keep gut trained.",
+          "detail": "12 km easy @ {E} on trails or rolling roads (trimmed from 18 km since Monday's 21 km Gravy Run banked the week's long run).",
           "extras": [
             {
               "kind": "sauna",
