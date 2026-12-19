@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18 20:02 AEDT",
-  "today": "2026-12-18",
+  "updated_at": "2026-12-19 20:02 AEDT",
+  "today": "2026-12-19",
   "current_week": 10,
   "total_weeks": 22,
-  "days_to_golden_ticket": 85,
+  "days_to_golden_ticket": 84,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 325.8,
-    "block_runs": 49,
-    "current_week_actual_km": 29.5,
+    "block_km": 345.8,
+    "block_runs": 51,
+    "current_week_actual_km": 49.57,
     "current_week_planned_km": 64,
-    "rolling_7d_km": 35.3,
-    "rolling_28d_avg_km": 28.7
+    "rolling_7d_km": 49.6,
+    "rolling_28d_avg_km": 29.9
   },
   "checkpoints": [
     {
@@ -175,35 +175,70 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-18",
-    "verdict": "Plan Update",
-    "headline": "Christmas week tuned: Fri 8 km lights run, Sat 16 km turnaround & Mon 21 km Gravy Run",
-    "summary": "Heading into Friday's 8:00 pm 8 km Christmas lights social (4:55–5:27/km watch, 40–60 g liquid carbs on the move), Week 10 and Week 11 are locked in around a classic festive block. Saturday 19 Dec becomes a 16 km Golden Ticket turnaround rehearsal — 5–6 km pre-parkrun easy social, 5 km parkrun smoothly @ T (~4:04/km watch, Z3 cap), a 15–30 min social break with 30–40 g carbs, 1 km re-warm-up + strides, 2 × 1 km @ CV/5K (3:56 → 3:48/km), and post-parkrun Gym B — followed by a light 6 km flush Sunday so legs are fresh for Monday 21 Dec's 21 km Gravy Run social long run (Week 11: 70 km, shifting Track 2 × [3 × 1 km] + Gym A to Wed 23 Dec).",
+    "date": "2026-12-19",
+    "verdict": "As planned",
+    "headline": "Turnaround nailed (5 km @ 3:41 EAP + 2 × 1 km @ 3:33/3:30); Mon 21 km Gravy Run next",
+    "summary": "Friday night's 7.56 km lights social stayed textbook easy (4:53.0/km EAP v2.0 acclim, avg HR 126 / max 151, 100% Z1–Z2, −8.4 bpm negative drift). Saturday morning's mini Golden Ticket turnaround packed real race-specific pop into 12.51 km (55:19 moving, 4:06.6/km EAP acclim overall, avg HR 152 / max 176, 0% Z5): 5.02 km parkrun in 20:09.6 (+63/−62 m → 3:41.2/km EAP acclim [18:25.8/5 km, 18:00.0 SL], 164/175 bpm), a 52.9 min social break + 893 m re-warm-up, and 2 × 1 km hitting 3:33.3 and 3:30.4/km EAP acclim (161/171 & 166/174 bpm, 2:00 jog). No afternoon session logged. Week 10 sits at 49.56 / 64 km single-sport (56.25 km incl. Tue multisport), with Sunday trimmed to rest or an easy 6 km flush so legs arrive fresh for Monday 21 Dec's 21 km Gravy Run in dry, mild weather.",
     "next_three_days": [
-      {
-        "date": "2026-12-19",
-        "day": "Sat 19 Dec",
-        "status": "Key",
-        "title": "Social + parkrun T + Re-WU + 2 × 1 km + Gym B (16 km)",
-        "target": "5–6 km easy social (4:55–5:25/km) + 5 km parkrun @ T (~4:04/km, Z3 ≤168) + 15–30m break/carbs + 1 km re-WU + 2 × 1 km @ CV/5K (3:56→3:48/km) · Gym B"
-      },
       {
         "date": "2026-12-20",
         "day": "Sun 20 Dec",
         "status": "As planned",
-        "title": "Easy Flush (or Rest) Pre-Gravy Run + Sauna (6 km)",
-        "target": "6 km easy @ {E} (HR ≤140) or rest · stay fresh for Monday's 21 km Gravy Run"
+        "title": "Easy Flush (or Rest) + Sauna (6 km)",
+        "target": "Bias toward full rest + 20–30 min sauna, or optional 6 km @ 4:53–5:24/km EAP watch (HR ≤140) · overcast, 12 °C"
       },
       {
         "date": "2026-12-21",
         "day": "Mon 21 Dec",
         "status": "Key",
         "title": "Gravy Run — 21 km Social Long Run (21 km)",
-        "target": "21 km easy social @ {E} (4:52–5:22/km Armidale, HR ≤148) · practice 1–2 gels (45–60 g/h carbs)"
+        "target": "21 km easy social @ 4:52–5:25/km EAP watch (HR ≤148) · 12–17 °C, 0% rain · 1–2 gels (45–60 g/h carbs)"
+      },
+      {
+        "date": "2026-12-22",
+        "day": "Tue 22 Dec",
+        "status": "As planned",
+        "title": "Post-Gravy Easy Recovery Flush (6 km)",
+        "target": "6 km very easy @ {E} (HR ≤140) ahead of Wednesday's track 2 × (3 × 1 km) + Gym A"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-19-mini-golden-ticket-turnaround",
+      "date": "2026-12-19",
+      "week": 10,
+      "tag": "Key Session",
+      "title": "Mini Golden Ticket turnaround: 5 km @ 3:41.2 EAP + 53 min break + 2 × 1 km @ 3:33/3:30 EAP",
+      "summary": "Back-to-back festive execution started Friday night with a textbook 7.56 km Christmas lights run (41:55 moving, +105/−63 m, 18.9 °C, DP 17.3 °C, 13.3 km/h wind): 5:32.6/km watch → 4:53.0/km EAP v2.0 acclim (4:45.9 SL), avg HR 126 / max 151, 100.0% Z1–Z2 (35.2% Z1, 64.8% Z2), and −8.4 bpm negative drift (load 73.3). Saturday morning delivered the mini Golden Ticket turnaround in 12.51 km (55:19 moving / 2:02:42 wall, +82/−83 m, 16.9 °C, DP 15.5 °C, 17.5 km/h wind, 4:06.6/km EAP acclim overall, avg HR 152 / max 176, 172.8 spm, 425 W, load 160.6, TE 3.7/1.1, 0% Z5): 3.25 km warm-up + 2 strides (L05 2.32 km @ 4:39.7 EAP, HR 141) → 5.02 km parkrun in 20:09.6 (4:01.0/km lap, +63/−62 m → 98.7 s environmental penalty = 3:41.2/km EAP acclim [18:25.8/5 km, 18:00.0 SL]; 164/175 bpm, 63% Z3 / 30% Z4; splits 3:57.2, 4:06.7, 4:25.0 [+28 m], 3:51.0, 3:44.9) → 52.9 min social break + 893 m re-warm-up (4:48.9 EAP, HR 130) → 1.004 km in 3:45.7 (3:33.3/km EAP, 161/171 bpm, 505 W) → 2:00 jog (HR −19.2 bpm) → 1.007 km in 3:48.7 into a 19.1 km/h breeze (3:30.4/km EAP, 166/174 bpm, 497 W, 184.3 spm) → 971 m cool-down. Notice that parkrun averaged only +2 bpm higher than Wednesday's 5.02 km @ 3:47.9/km EAP while running 6.7 s/km faster EAP — strong aerobic efficiency ahead of the New Year 5 km TT2 (9 Jan).",
+      "metrics": [
+        {
+          "label": "Fri Lights Run",
+          "value": "7.56 km (4:53 EAP, 100% Z1–Z2)"
+        },
+        {
+          "label": "Sat 5k Parkrun",
+          "value": "20:09.6 · 3:41.2 EAP (164/175 bpm)"
+        },
+        {
+          "label": "Sat 2 × 1 km",
+          "value": "3:33.3 & 3:30.4 EAP (53m break)"
+        },
+        {
+          "label": "Total Sat Load",
+          "value": "12.51 km · Load 160.6 (0% Z5)"
+        },
+        {
+          "label": "Week 10 Logged",
+          "value": "49.56 / 64 km (+6.69 ms)"
+        },
+        {
+          "label": "Next Up (Mon)",
+          "value": "21 km Gravy Run (0% rain)"
+        }
+      ],
+      "adaptation": "Not an all-out TT — working fitness stays anchored at inferred VDOT 56.0 until Sat 9 Jan TT2. Afternoon Gym B was left off the schedule, and Sunday 20 Dec biases toward full rest + sauna (or an optional 6 km flush ≤140 bpm) so legs are fresh for Monday 21 Dec's 21 km Gravy Run (12–17 °C, 0% rain)."
+    },
     {
       "id": "2026-12-18-festive-weekend-and-gravy-run-update",
       "date": "2026-12-18",
@@ -2170,7 +2205,7 @@
       "phase": "dev",
       "planned_km": 64,
       "optional_km": 0,
-      "actual_km": 29.5,
+      "actual_km": 49.57,
       "down": false,
       "mark": null,
       "days": [
@@ -2289,8 +2324,17 @@
               "text": "Optional: 20–30 min easy swim. Recovery only; skip if tired."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 7.56,
+          "actual_runs": [
+            {
+              "km": 7.56,
+              "duration_min": 41.9,
+              "pace": "5:33/km",
+              "avg_hr": 126,
+              "elev_m": 105,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-19",
@@ -2306,8 +2350,17 @@
               "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 12.51,
+          "actual_runs": [
+            {
+              "km": 12.51,
+              "duration_min": 55.3,
+              "pace": "4:25/km",
+              "avg_hr": 152,
+              "elev_m": 82,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-20",
