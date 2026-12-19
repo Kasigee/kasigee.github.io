@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Run Repair · Running · Dr Kasimir Gregory</title>
+  <meta name="description" content="Free, browser-only tool to repair forgot-to-unpause GPS gaps in FIT or GPX runs using footpath routing, off-track freehand drawing on satellite imagery, straight lines, or a mate's GPX/FIT file.">
+  <meta property="og:title" content="Run Repair · Running · Dr Kasimir Gregory">
+  <meta property="og:description" content="Fix forgot-to-unpause GPS gaps in FIT or GPX runs privately in your browser. Snap to footpaths, trace off-track trails on satellite imagery, draw a straight line, or splice a mate's track.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kasimirgregory.com/running/repair/">
+  <meta property="og:image" content="https://kasimirgregory.com/img/og-eap.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1312" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kasimirgregory.com/running/repair/">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../../img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <script data-goatcounter="https://kasimirgregory.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=Dr%20KasRAS&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="repair.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="../../js/chrome.js"></script>
+  <script type="module" src="repair.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="logo" href="../../"><i aria-hidden="true"></i>Kasimir Gregory</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="../../#research">Research</a>
+      <a href="../../#publications">Publications</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../" aria-current="page">Running</a>
+      <a class="tape-link" href="../../papers/">Papers on disc</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">✦</span></button>
+  </header>
+
+  <nav class="overlay" id="menu" aria-label="Menu" hidden>
+    <button class="roll light close" type="button"><span data-text="Close">Close</span></button>
+    <ol>
+      <li><a href="../../">Home</a></li>
+      <li><a href="../../#research">Research</a></li>
+      <li><a href="../../#publications">Publications</a></li>
+      <li><a href="../../blog/">Blog</a></li>
+      <li><a href="../" aria-current="page">Running</a></li>
+      <li><a href="../../papers/">Papers on disc</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ol>
+    <p>Dr Kasimir Gregory · Computational chemistry · University of New England</p>
+  </nav>
+
+  <main id="main">
+    <section class="page wrap rr-hero" aria-labelledby="rr-title">
+      <p class="rr-crumb"><a href="../">← Back to Running &amp; EAP</a></p>
+      <p class="label">Running · Free browser tool</p>
+      <h1 id="rr-title">Run Repair</h1>
+      <p class="lede">Paused your watch at a crossing and forgot to restart it for half a kilometre? Drop in your <code>.fit</code>, <code>.zip</code>, or <code>.gpx</code> file to patch the gap right in your browser — snap to footpaths, trace off-track trails through the trees on satellite imagery, draw a straight line, or splice in a mate's track. Your file never leaves this device.</p>
+
+      <div class="rr-load-card" id="dropZone">
+        <div class="rr-load-main">
+          <div class="rr-load-actions">
+            <label class="rr-btn rr-btn-primary" for="primaryFile">Choose .FIT / .ZIP / .GPX</label>
+            <input class="sr-only" id="primaryFile" type="file" accept=".fit,.zip,.gpx">
+            <button class="rr-btn rr-btn-secondary" type="button" id="btnDemo">Try Armidale parkrun demo</button>
+          </div>
+          <p class="rr-file-status" id="fileStatus" role="status" aria-live="polite">Drop a file here, pick one above, or load the synthetic SportUNE demo run to explore all four modes.</p>
+        </div>
+        <div class="rr-thresholds">
+          <label class="rr-mini-field">
+            <span>Min gap (s)</span>
+            <input id="minDtInput" type="number" min="5" max="300" step="1" value="10">
+          </label>
+          <label class="rr-mini-field">
+            <span>Min jump (m)</span>
+            <input id="minDistInput" type="number" min="10" max="500" step="5" value="30">
+          </label>
+          <button class="rr-btn rr-btn-ghost" type="button" id="btnRescan" disabled>Rescan</button>
+        </div>
+      </div>
+
+      <div class="rr-kpis" aria-label="Before and after totals">
+        <article class="rr-kpi">
+          <span class="k-label">Original</span>
+          <b id="kpiOrigDist">—</b>
+          <small id="kpiOrigSub">No run loaded</small>
+        </article>
+        <article class="rr-kpi">
+          <span class="k-label">Repaired distance</span>
+          <b id="kpiNewDist">—</b>
+          <small id="kpiNewDelta">Waiting for file</small>
+        </article>
+        <article class="rr-kpi">
+          <span class="k-label">Moving time</span>
+          <b id="kpiNewTime">—</b>
+          <small id="kpiTimeSub">Includes active gaps</small>
+        </article>
+        <article class="rr-kpi">
+          <span class="k-label">Average pace</span>
+          <b id="kpiNewPace">—</b>
+          <small id="kpiPaceSub">Updated live</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap rr-workbench" aria-label="Interactive gap editor">
+      <div class="rr-map-panel">
+        <div class="rr-map-head">
+          <div class="rr-map-legend" aria-label="Map legend">
+            <span><i class="sw sw-orig"></i>Recorded</span>
+            <span><i class="sw sw-routed"></i>Paths</span>
+            <span><i class="sw sw-offtrack"></i>Off-track</span>
+            <span><i class="sw sw-straight"></i>Straight</span>
+            <span><i class="sw sw-friend"></i>Mate</span>
+          </div>
+          <div class="rr-map-controls">
+            <div class="rr-seg" role="group" aria-label="Map imagery">
+              <button type="button" id="btnLayerStreet" aria-pressed="true">Street</button>
+              <button type="button" id="btnLayerSat" aria-pressed="false">Satellite</button>
+            </div>
+            <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnZoomGap" disabled>Zoom gap</button>
+            <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnZoomAll" disabled>Full run</button>
+          </div>
+        </div>
+        <div id="map" class="rr-map" role="application" aria-label="Interactive run route map">
+          <div class="rr-map-empty" id="mapEmpty">Load a run or try the SportUNE demo to inspect gaps on the map.</div>
+        </div>
+        <p class="rr-map-hint" id="mapHint">Click the map once a gap is selected to add draggable route points.</p>
+      </div>
+
+      <div class="rr-controls-panel">
+        <article class="rr-panel">
+          <div class="rr-panel-head">
+            <h2>1. Detected spatial gaps</h2>
+            <span class="rr-pill" id="gapCountPill">0 gaps</span>
+          </div>
+          <div class="rr-gap-list" id="gapList">
+            <p class="rr-empty-copy">No run loaded yet. Pauses shorter than your threshold stay untouched.</p>
+          </div>
+        </article>
+
+        <article class="rr-panel" id="modePanel">
+          <div class="rr-panel-head">
+            <h2>2. Repair mode</h2>
+            <span class="rr-pill" id="routeStatus">Idle</span>
+          </div>
+          <div class="rr-tabs" role="tablist" aria-label="Gap repair mode">
+            <button type="button" role="tab" data-mode="routed" aria-selected="true" disabled>Snap to paths</button>
+            <button type="button" role="tab" data-mode="offtrack" aria-selected="false" disabled>Off-track</button>
+            <button type="button" role="tab" data-mode="straight" aria-selected="false" disabled>Straight line</button>
+            <button type="button" role="tab" data-mode="friend" aria-selected="false" disabled>Mate's GPX/FIT</button>
+          </div>
+
+          <div class="rr-mode-body" id="modeDetail">
+            <p class="rr-empty-copy" id="modeDesc">Select a gap to pick how to rebuild it.</p>
+
+            <div class="rr-mode-extra" id="extraRouted" hidden>
+              <div class="rr-row">
+                <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnReroute">Re-route OSM</button>
+                <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnClearVia">Clear points</button>
+              </div>
+              <p class="rr-meta" id="streetNames">Click on the map to add draggable via-points; click a pin to remove it.</p>
+            </div>
+
+            <div class="rr-mode-extra" id="extraOfftrack" hidden>
+              <div class="rr-row">
+                <button class="rr-btn rr-btn-secondary rr-btn-sm" type="button" id="btnQuickSat">Switch to Satellite</button>
+                <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnUndoFree">Undo last</button>
+                <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnClearFree">Clear trail</button>
+              </div>
+              <p class="rr-meta">Click straight through trees, ovals, or unmapped fire trails — no road snapping applied. Drag any waypoint to refine.</p>
+            </div>
+
+            <div class="rr-mode-extra" id="extraStraight" hidden>
+              <p class="rr-meta">Direct point-to-point chord between the pause and resume fixes. Useful on straight roads or open playing fields.</p>
+            </div>
+
+            <div class="rr-mode-extra" id="extraFriend" hidden>
+              <label class="rr-mini-field">
+                <span>Mate's file (.gpx, .fit, or .zip)</span>
+                <input id="friendFile" type="file" accept=".gpx,.fit,.zip">
+              </label>
+              <label class="rr-slider-label" for="friendOffsetSlider">
+                Clock offset: <strong class="mono" id="friendOffsetVal">0 s</strong>
+              </label>
+              <input id="friendOffsetSlider" type="range" min="-60" max="60" value="0" step="1">
+              <label class="rr-check">
+                <input id="keepOwnHr" type="checkbox" checked>
+                <span>Keep my HR (borrow GPS &amp; elevation only)</span>
+              </label>
+              <p class="rr-meta" id="friendStatus">Drop a running partner's export to splice the matching timestamp window.</p>
+            </div>
+          </div>
+          <p class="rr-meta rr-ele-line" id="eleStatus">Elevation: —</p>
+        </article>
+
+        <article class="rr-panel">
+          <div class="rr-panel-head">
+            <h2>3. Stop time &amp; heart rate</h2>
+            <span class="rr-pill" id="gapPacePill">—</span>
+          </div>
+          <label class="rr-slider-label" for="stopSlider">
+            Actual stopped time at start of gap: <strong class="mono" id="stopVal">0 s</strong>
+          </label>
+          <input id="stopSlider" type="range" min="0" max="60" value="0" step="1" disabled>
+          <div class="rr-row">
+            <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnAutoPace" disabled>Auto-match pace</button>
+            <button class="rr-btn rr-btn-ghost rr-btn-sm" type="button" id="btnAutoHr" disabled>Auto-detect from HR</button>
+          </div>
+          <label class="rr-mini-field rr-hr-upload">
+            <span>Optional 24/7 daily HR (.json or .csv)</span>
+            <input id="dailyHrFile" type="file" accept=".json,.csv,text/csv,application/json">
+          </label>
+          <p class="rr-meta" id="dailyHrStatus">No daily HR loaded. Gap HR will interpolate between pause and resume bpm.</p>
+          <svg class="rr-hr-svg" id="hrChart" viewBox="0 0 360 120" role="img" aria-label="Heart rate around selected gap"></svg>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap rr-export-section" aria-labelledby="export-title">
+      <div class="rr-export-card">
+        <div>
+          <p class="label">Step 4 · Review &amp; export</p>
+          <h2 id="export-title">Download repaired GPX</h2>
+          <p class="rr-export-note" id="exportSummary">Load a run to generate a Strava-ready GPX 1.1 file with strictly increasing UTC timestamps, blended elevation, and heart-rate extensions.</p>
+        </div>
+        <button class="rr-btn rr-btn-primary rr-btn-lg" type="button" id="btnExport" disabled>Download Repaired GPX</button>
+      </div>
+
+      <div class="rr-guides">
+        <details open>
+          <summary>How to export your original file</summary>
+          <ul>
+            <li><strong>Garmin Connect (web):</strong> Open the activity → gear icon (top right) → <em>Export Original</em> (gives a <code>.zip</code> containing the raw <code>.fit</code>).</li>
+            <li><strong>Strava (web):</strong> Open the activity → <code>•••</code> menu → <em>Export Original</em> (gives <code>.fit</code> or <code>.gpx</code>), or <em>Export GPX</em>.</li>
+            <li><strong>Optional daily HR (Garmin):</strong> Garmin's Personal API <code>dailyHeartRate</code> JSON gives 2-minute intraday HR samples you can drop into Step 3.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>How to replace your run on Strava</summary>
+          <ol>
+            <li>Review the reconstructed distance, pace, and path on the map above, then download the repaired <code>.gpx</code>.</li>
+            <li>On Strava, delete the broken activity first — Strava rejects uploads whose timestamps overlap an existing activity. <em>(Note: kudos and comments cannot transfer.)</em></li>
+            <li>Go to <a href="https://www.strava.com/upload/select" rel="noopener">strava.com/upload/select</a> and upload your repaired <code>.gpx</code>, then restore the title, shoes, and description.</li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Why not replace inside Garmin Connect?</summary>
+          <p>Uploading a <code>.gpx</code> to Garmin Connect loses proprietary watch metrics stored only inside Garmin's native binary <code>.fit</code> — including <strong>Training Load, Training Effect, VO2 Max, running power, and running dynamics</strong>. If you track Garmin Training Status, it's usually better to keep Garmin as-is and replace the activity on Strava only.</p>
+        </details>
+
+        <details>
+          <summary>Why heart rate instead of cadence for auto-unpause?</summary>
+          <p>Cadence reacts instantaneously when you start running again, which would be ideal in theory — but Garmin watches stop writing 1 Hz cadence once paused, and all-day background steps are only bucketed into 15-minute windows. All-day heart rate keeps recording at 2-minute intervals right through pauses, making it much sharper for finding when you actually restarted.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div><h3>Dr Kasimir Gregory</h3><p>Computational chemist and Lecturer in Chemistry at the University of New England, Armidale.</p></div>
+        <div><h3>On this site</h3><ul><li><a href="../../">Home</a></li><li><a href="../../papers/">Papers on disc</a></li><li><a href="../../blog/">Blog</a></li><li><a href="../">Running</a></li></ul></div>
+        <div><h3>Elsewhere</h3><ul><li><a href="https://orcid.org/0000-0002-8055-370X">ORCID ↗</a></li><li><a href="https://open.spotify.com/show/17Def43GZ8wubUTK5jnaEU">Anion The Future ↗</a></li><li><a href="https://www.strava.com/athletes/49302230">Strava ↗</a></li></ul></div>
+      </div>
+      <p class="big" aria-hidden="true">Dr Kas</p>
+      <p class="fine">© <span data-year>2026</span> Kasimir Gregory · Armidale, Australia · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies</p>
+    </div>
+  </footer>
+</body>
+</html>
