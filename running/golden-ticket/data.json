@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-19 20:02 AEDT",
-  "today": "2026-12-19",
+  "updated_at": "2026-12-20 20:01 AEDT",
+  "today": "2026-12-20",
   "current_week": 10,
   "total_weeks": 22,
-  "days_to_golden_ticket": 84,
+  "days_to_golden_ticket": 83,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -175,31 +175,31 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "verdict": "As planned",
-    "headline": "Turnaround nailed (5 km @ 3:41 EAP + 2 × 1 km @ 3:33/3:30); Mon 21 km Gravy Run next",
-    "summary": "Friday night's 7.56 km lights social stayed textbook easy (4:53.0/km EAP v2.0 acclim, avg HR 126 / max 151, 100% Z1–Z2, −8.4 bpm negative drift). Saturday morning's mini Golden Ticket turnaround packed real race-specific pop into 12.51 km (55:19 moving, 4:06.6/km EAP acclim overall, avg HR 152 / max 176, 0% Z5): 5.02 km parkrun in 20:09.6 (+63/−62 m → 3:41.2/km EAP acclim [18:25.8/5 km, 18:00.0 SL], 164/175 bpm), a 52.9 min social break + 893 m re-warm-up, and 2 × 1 km hitting 3:33.3 and 3:30.4/km EAP acclim (161/171 & 166/174 bpm, 2:00 jog). No afternoon session logged. Week 10 sits at 49.56 / 64 km single-sport (56.25 km incl. Tue multisport), with Sunday trimmed to rest or an easy 6 km flush so legs arrive fresh for Monday 21 Dec's 21 km Gravy Run in dry, mild weather.",
+    "headline": "Week 10 closed (49.56 km + 6.69 ms); Mon 21 km Gravy Run ready in dry weather",
+    "summary": "Week 10 wrapped with a planned Sunday rest day to stay fresh after back-to-back quality work — finishing at 49.56 / 64 km single-sport (56.25 km incl. Tue multisport), highlighted by Wednesday's 15.72 km w/ 5.02 km @ 3:47.9/km EAP (162 bpm), Thursday's 5.02 km easy (100% Z1–Z2) + controlled HIIT (0% Z4–Z5), Friday's 7.56 km lights run (100% Z1–Z2), and Saturday's 12.51 km mini Golden Ticket turnaround (5.02 km @ 3:41.2/km EAP + 52.9 min break + 2 × 1 km @ 3:33.3/3:30.4/km EAP, 0% Z5). Week 11 (70 km) kicks off Monday 21 Dec with the 21 km Gravy Run social long run in ideal dry, mild conditions (12–18 °C, 0% rain, gusts under 35 km/h).",
     "next_three_days": [
-      {
-        "date": "2026-12-20",
-        "day": "Sun 20 Dec",
-        "status": "As planned",
-        "title": "Easy Flush (or Rest) + Sauna (6 km)",
-        "target": "Bias toward full rest + 20–30 min sauna, or optional 6 km @ 4:53–5:24/km EAP watch (HR ≤140) · overcast, 12 °C"
-      },
       {
         "date": "2026-12-21",
         "day": "Mon 21 Dec",
         "status": "Key",
         "title": "Gravy Run — 21 km Social Long Run (21 km)",
-        "target": "21 km easy social @ 4:52–5:25/km EAP watch (HR ≤148) · 12–17 °C, 0% rain · 1–2 gels (45–60 g/h carbs)"
+        "target": "21 km easy social @ 4:52–5:25/km EAP watch (HR ≤148) · 12–18 °C, 0% rain · 1–2 gels (45–60 g/h carbs)"
       },
       {
         "date": "2026-12-22",
         "day": "Tue 22 Dec",
         "status": "As planned",
         "title": "Post-Gravy Easy Recovery Flush (6 km)",
-        "target": "6 km very easy @ {E} (HR ≤140) ahead of Wednesday's track 2 × (3 × 1 km) + Gym A"
+        "target": "6 km very easy @ 4:52–5:24/km EAP watch (HR ≤140) · calm AM (13–16 °C, 0–2% rain)"
+      },
+      {
+        "date": "2026-12-23",
+        "day": "Wed 23 Dec",
+        "status": "Key",
+        "title": "Track: Repeatable 1 km Sets + Gym A (12 km)",
+        "target": "Cushioned trainers on flat oval: 2.5 km WU, 2 × (3 × 1 km @ {CV}/{5K}, 90 s jog), 2 km CD + Gym A PM"
       }
     ]
   },
