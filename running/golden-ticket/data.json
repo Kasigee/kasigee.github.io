@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-20 20:01 AEDT",
-  "today": "2026-12-20",
-  "current_week": 10,
+  "updated_at": "2026-12-21 20:03 AEDT",
+  "today": "2026-12-21",
+  "current_week": 11,
   "total_weeks": 22,
-  "days_to_golden_ticket": 83,
+  "days_to_golden_ticket": 82,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 345.8,
-    "block_runs": 51,
-    "current_week_actual_km": 49.57,
-    "current_week_planned_km": 64,
-    "rolling_7d_km": 49.6,
-    "rolling_28d_avg_km": 29.9
+    "block_km": 367.0,
+    "block_runs": 52,
+    "current_week_actual_km": 21.12,
+    "current_week_planned_km": 70,
+    "rolling_7d_km": 64.4,
+    "rolling_28d_avg_km": 35.1
   },
   "checkpoints": [
     {
@@ -175,35 +175,70 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "verdict": "As planned",
-    "headline": "Week 10 closed (49.56 km + 6.69 ms); Mon 21 km Gravy Run ready in dry weather",
-    "summary": "Week 10 wrapped with a planned Sunday rest day to stay fresh after back-to-back quality work — finishing at 49.56 / 64 km single-sport (56.25 km incl. Tue multisport), highlighted by Wednesday's 15.72 km w/ 5.02 km @ 3:47.9/km EAP (162 bpm), Thursday's 5.02 km easy (100% Z1–Z2) + controlled HIIT (0% Z4–Z5), Friday's 7.56 km lights run (100% Z1–Z2), and Saturday's 12.51 km mini Golden Ticket turnaround (5.02 km @ 3:41.2/km EAP + 52.9 min break + 2 × 1 km @ 3:33.3/3:30.4/km EAP, 0% Z5). Week 11 (70 km) kicks off Monday 21 Dec with the 21 km Gravy Run social long run in ideal dry, mild conditions (12–18 °C, 0% rain, gusts under 35 km/h).",
+    "headline": "21.12 km Gravy Run @ 127 bpm (100% Z1–Z2, 4:51 EAP) launches Week 11",
+    "summary": "Week 11 (70 km) opened with a textbook aerobic long run on Monday morning: 21.12 km in 1:49:39 moving (+214/−213 m, 11.6 °C, DP 11.3 °C, 10.0 km/h wind) at 5:12.0/km watch → 4:51.3/km EAP v2.0 acclim (4:44.2 SL) while holding 126.9 bpm avg / 151 max — 100.0% Z1–Z2 (41.3% Z1, 58.7% Z2, 0% Z3+). Zero afternoon sessions logged. Tuesday stays strictly easy (6 km flush ≤140 bpm) ahead of Wednesday's track session + Gym A.",
     "next_three_days": [
-      {
-        "date": "2026-12-21",
-        "day": "Mon 21 Dec",
-        "status": "Key",
-        "title": "Gravy Run — 21 km Social Long Run (21 km)",
-        "target": "21 km easy social @ 4:52–5:25/km EAP watch (HR ≤148) · 12–18 °C, 0% rain · 1–2 gels (45–60 g/h carbs)"
-      },
       {
         "date": "2026-12-22",
         "day": "Tue 22 Dec",
         "status": "As planned",
         "title": "Post-Gravy Easy Recovery Flush (6 km)",
-        "target": "6 km very easy @ 4:52–5:24/km EAP watch (HR ≤140) · calm AM (13–16 °C, 0–2% rain)"
+        "target": "6 km very easy @ 4:51–5:23/km EAP watch (HR ≤140) · calm dry AM (11–16 °C, 0% rain)"
       },
       {
         "date": "2026-12-23",
         "day": "Wed 23 Dec",
         "status": "Key",
         "title": "Track: Repeatable 1 km Sets + Gym A (12 km)",
-        "target": "Cushioned trainers on flat oval: 2.5 km WU, 2 × (3 × 1 km @ {CV}/{5K}, 90 s jog), 2 km CD + Gym A PM"
+        "target": "Cushioned trainers on flat oval: 2.5 km WU, 2 × (3 × 1 km @ CV 3:55 / 5K 3:46–3:47, 90 s jog), 2 km CD + Gym A PM"
+      },
+      {
+        "date": "2026-12-24",
+        "day": "Thu 24 Dec",
+        "status": "As planned",
+        "title": "Christmas Eve Social (7 km)",
+        "target": "7 km easy @ {E} + controlled PM HIIT if on (cap HR ≤155–160)"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-21-gravy-run-21km-aerobic-base",
+      "date": "2026-12-21",
+      "week": 11,
+      "tag": "Long Run",
+      "title": "21.12 km Gravy Run @ 127 bpm avg (100% Z1–Z2, 4:51.3/km EAP) launches Week 11",
+      "summary": "Monday's 21st of December Gravy Run banked 30% of Week 11's 70 km target in one remarkably controlled effort: 21.12 km in 1:49:39 moving (2:04:35 wall with 10 brief pauses, +214/−213 m, 11.6 °C, DP 11.3 °C, 10.0 km/h wind), averaging 5:12.0/km watch → 4:51.3/km EAP v2.0 acclim (4:44.2 SL; 440.6 s environmental penalty: hills 206.7 s, altitude 196.9 s, wind 23.5 s, heat 16.8 s, corners 0.2 s, thin_air −3.5 s). Heart rate never touched Z3: 126.9 bpm avg / 151 max (41.3% Z1, 58.7% Z2, 0.0% Z3–Z5), 171.0 spm, 363 W, load 137.8, TE 3.6/0.0. Five-km splits progressed cleanly into the hills and home: 5:21.7 (4:53.0 EAP, HR 120.3) · 5:08.9 (4:56.8, HR 123.2) · 5:25.4 (4:53.1, +97 m, HR 130.3) · 4:57.4 (4:47.5, HR 131.5) · tail 1.12 km 4:47.4 (4:26.0, HR 139.8), with +5.57% aerobic decoupling (HR 121.5 → 132.4 while speeding up 5:17.2 → 5:08.3/km).",
+      "metrics": [
+        {
+          "label": "Distance",
+          "value": "21.12 km (1:49:39 moving)"
+        },
+        {
+          "label": "Watch → EAP v2.0",
+          "value": "5:12.0 → 4:51.3/km acclim"
+        },
+        {
+          "label": "Avg / Max HR",
+          "value": "127 / 151 bpm"
+        },
+        {
+          "label": "Zone Split",
+          "value": "41.3% Z1 · 58.7% Z2 · 0% Z3+"
+        },
+        {
+          "label": "Elevation / Load",
+          "value": "+214 m · Load 137.8 (363 W)"
+        },
+        {
+          "label": "Week 11 Progress",
+          "value": "21.12 / 70 km (30.2%)"
+        }
+      ],
+      "adaptation": "Week 11 (70 km) is 30% banked on Day 1 without touching Z3 — keeping Tuesday strictly easy (6 km flush ≤140 bpm) so legs absorb the 21.1 km volume cleanly ahead of Wednesday's track session and Gym A."
+    },
     {
       "id": "2026-12-19-mini-golden-ticket-turnaround",
       "date": "2026-12-19",
@@ -2387,7 +2422,7 @@
       "phase": "dev",
       "planned_km": 70,
       "optional_km": 5,
-      "actual_km": 0,
+      "actual_km": 21.12,
       "down": false,
       "mark": null,
       "days": [
@@ -2400,8 +2435,17 @@
           "optional_km": 0,
           "detail": "21st of December Gravy Run: 21 km social aerobic long run @ {E} (HR ≤148). Enjoy the group, keep effort genuinely easy, and practice 1–2 gels (45–60 g/h carbs).",
           "extras": [],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 21.12,
+          "actual_runs": [
+            {
+              "km": 21.12,
+              "duration_min": 109.7,
+              "pace": "5:12/km",
+              "avg_hr": 127,
+              "elev_m": 214,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-22",
