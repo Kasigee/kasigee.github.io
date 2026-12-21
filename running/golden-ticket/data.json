@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 20:03 AEDT",
+  "updated_at": "2026-12-21 21:08 AEDT",
   "today": "2026-12-21",
   "current_week": 11,
   "total_weeks": 22,
@@ -178,21 +178,21 @@
     "date": "2026-12-21",
     "verdict": "As planned",
     "headline": "21.12 km Gravy Run @ 127 bpm (100% Z1–Z2, 4:51 EAP) launches Week 11",
-    "summary": "Week 11 (70 km) opened with a textbook aerobic long run on Monday morning: 21.12 km in 1:49:39 moving (+214/−213 m, 11.6 °C, DP 11.3 °C, 10.0 km/h wind) at 5:12.0/km watch → 4:51.3/km EAP v2.0 acclim (4:44.2 SL) while holding 126.9 bpm avg / 151 max — 100.0% Z1–Z2 (41.3% Z1, 58.7% Z2, 0% Z3+). Zero afternoon sessions logged. Tuesday stays strictly easy (6 km flush ≤140 bpm) ahead of Wednesday's track session + Gym A.",
+    "summary": "Week 11 (70 km) opened with a textbook aerobic long run on Monday morning: 21.12 km in 1:49:39 moving (+214/−213 m, 11.6 °C, DP 11.3 °C, 10.0 km/h wind) at 5:12.0/km watch → 4:51.3/km EAP v2.0 acclim (4:44.2 SL) while holding 126.9 bpm avg / 151 max — 100.0% Z1–Z2 (41.3% Z1, 58.7% Z2, 0% Z3+). Zero afternoon sessions logged. Swapped Tue/Wed so controlled 4–5 × 1 km oval track reps + Gym A run in Tuesday's dead-calm morning, restoring Wednesday's 6:00 am social + sauna and a 72 h buffer before Christmas parkruns.",
     "next_three_days": [
       {
         "date": "2026-12-22",
         "day": "Tue 22 Dec",
-        "status": "As planned",
-        "title": "Post-Gravy Easy Recovery Flush (6 km)",
-        "target": "6 km very easy @ 4:51–5:23/km EAP watch (HR ≤140) · calm dry AM (11–16 °C, 0% rain)"
+        "status": "Key",
+        "title": "Track: Controlled 1 km Reps + Gym A (11 km)",
+        "target": "Cushioned trainers on flat oval: 2.5 km WU, 4–5 × 1 km @ T 4:01 → CV 3:52–3:53/km (90 s jog, Z3 ≤168 on reps 1–3), 2 km CD + Gym A PM · calm dry AM (11–16 °C, 0% rain)"
       },
       {
         "date": "2026-12-23",
         "day": "Wed 23 Dec",
-        "status": "Key",
-        "title": "Track: Repeatable 1 km Sets + Gym A (12 km)",
-        "target": "Cushioned trainers on flat oval: 2.5 km WU, 2 × (3 × 1 km @ CV 3:55 / 5K 3:46–3:47, 90 s jog), 2 km CD + Gym A PM"
+        "status": "As planned",
+        "title": "Wednesday Social + Sauna (7 km)",
+        "target": "6:00 am easy social @ 4:54–5:25/km EAP watch (HR ≤145) + 20–30 min sauna"
       },
       {
         "date": "2026-12-24",
@@ -237,7 +237,7 @@
           "value": "21.12 / 70 km (30.2%)"
         }
       ],
-      "adaptation": "Week 11 (70 km) is 30% banked on Day 1 without touching Z3 — keeping Tuesday strictly easy (6 km flush ≤140 bpm) so legs absorb the 21.1 km volume cleanly ahead of Wednesday's track session and Gym A."
+      "adaptation": "Because Monday's 21.12 km stayed 100% Z1–Z2, swapped Tue/Wed: controlled 4–5 × 1 km @ T→CV oval track reps + crisp Gym A move back to Tuesday's dead-calm morning (bailing to 6 km easy if flat), restoring Wednesday's 6:00 am social + sauna and leaving a full 72 h buffer before Christmas parkruns (Week 11 still 70 km)."
     },
     {
       "id": "2026-12-19-mini-golden-ticket-turnaround",
@@ -2450,28 +2450,29 @@
         {
           "date": "2026-12-22",
           "dow": 1,
-          "type": "easy",
-          "title": "Post-Gravy easy recovery flush",
-          "planned_km": 6,
+          "type": "key",
+          "title": "Track: Controlled 1 km reps + Gym A",
+          "planned_km": 11,
           "optional_km": 0,
-          "detail": "6 km very easy recovery @ {E} (HR ≤140) to flush Monday's 21 km ahead of tomorrow's track session.",
-          "extras": [],
+          "detail": "Moved back to Tuesday after an easy-HR 21 km Gravy Run (preserves Wednesday 6 am social and a 72 h buffer before Christmas parkrun). Cushioned trainers/supershoes on flat oval (no spikes): 2.5 km warm-up, 4–5 × 1 km controlled @ {T}→{CV} (90 s jog; cap first 3 reps in Z3 ≤168, touch {5K} on final rep only if legs feel snappy), 2 km cool-down. Bail to 6 km easy @ {E} (HR ≤140) if feeling flat.",
+          "extras": [
+            {
+              "kind": "gym",
+              "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
+            }
+          ],
           "actual_km": 0,
           "actual_runs": []
         },
         {
           "date": "2026-12-23",
           "dow": 2,
-          "type": "key",
-          "title": "Track: Repeatable 1 km sets + Gym A",
-          "planned_km": 12,
+          "type": "social",
+          "title": "Wednesday social",
+          "planned_km": 7,
           "optional_km": 0,
-          "detail": "Shifted 24 h for a 48 h buffer after Monday's 21 km Gravy Run. Cushioned trainers/supershoes on flat oval (no spikes): 2.5 km warm-up, 2 sets of 3 × 1 km @ {CV}/{5K} (90 s jog), 4 min easy walk/jog between sets, 2 km cool-down (can roll CD into 6:00 am social).",
+          "detail": "6:00 am social, ~7 km easy recovery flush @ {E} (HR ≤145; conversation pace counts as easy).",
           "extras": [
-            {
-              "kind": "gym",
-              "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
-            },
             {
               "kind": "sauna",
               "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
