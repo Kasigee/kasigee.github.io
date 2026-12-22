@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-21 21:08 AEDT",
-  "today": "2026-12-21",
+  "updated_at": "2026-12-22 13:03 AEDT",
+  "today": "2026-12-22",
   "current_week": 11,
   "total_weeks": 22,
-  "days_to_golden_ticket": 82,
+  "days_to_golden_ticket": 81,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 367.0,
-    "block_runs": 52,
-    "current_week_actual_km": 21.12,
+    "block_km": 378.3,
+    "block_runs": 55,
+    "current_week_actual_km": 32.43,
     "current_week_planned_km": 70,
-    "rolling_7d_km": 64.4,
-    "rolling_28d_avg_km": 35.1
+    "rolling_7d_km": 75.7,
+    "rolling_28d_avg_km": 38.0
   },
   "checkpoints": [
     {
@@ -175,24 +175,17 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "verdict": "As planned",
-    "headline": "21.12 km Gravy Run @ 127 bpm (100% Z1–Z2, 4:51 EAP) launches Week 11",
-    "summary": "Week 11 (70 km) opened with a textbook aerobic long run on Monday morning: 21.12 km in 1:49:39 moving (+214/−213 m, 11.6 °C, DP 11.3 °C, 10.0 km/h wind) at 5:12.0/km watch → 4:51.3/km EAP v2.0 acclim (4:44.2 SL) while holding 126.9 bpm avg / 151 max — 100.0% Z1–Z2 (41.3% Z1, 58.7% Z2, 0% Z3+). Zero afternoon sessions logged. Swapped Tue/Wed so controlled 4–5 × 1 km oval track reps + Gym A run in Tuesday's dead-calm morning, restoring Wednesday's 6:00 am social + sauna and a 72 h buffer before Christmas parkruns.",
+    "headline": "Oval 5 × 1 km crushed (3:57.7 → 3:38.8/km, 0% Z5); Gym A PM & Wed 6 am social next",
+    "summary": "Just 24 hours after Monday's 21.12 km Gravy Run, Tuesday morning delivered a sharp negative-split oval track session totaling 11.31 km (combined load 268.1): 3.09 km warm-up w/ 2 strides (100% Z1–Z2), 5 × 1 km on 90 s jogs dropping from 3:57.7 down to 3:38.8/km (3:48.3 → 3:29.9/km EAP v2.0 acclim; avg HR 159 / max 177, 0% Z5, −32 to −37 bpm HR recovery every rest), and 2.20 km cool-down. Week 11 already sits at 32.43 / 70 km (46.3%) on Day 2, with crisp Gym A this afternoon and Wednesday's 6:00 am easy social + sauna next.",
     "next_three_days": [
-      {
-        "date": "2026-12-22",
-        "day": "Tue 22 Dec",
-        "status": "Key",
-        "title": "Track: Controlled 1 km Reps + Gym A (11 km)",
-        "target": "Cushioned trainers on flat oval: 2.5 km WU, 4–5 × 1 km @ T 4:01 → CV 3:52–3:53/km (90 s jog, Z3 ≤168 on reps 1–3), 2 km CD + Gym A PM · calm dry AM (11–16 °C, 0% rain)"
-      },
       {
         "date": "2026-12-23",
         "day": "Wed 23 Dec",
         "status": "As planned",
         "title": "Wednesday Social + Sauna (7 km)",
-        "target": "6:00 am easy social @ 4:54–5:25/km EAP watch (HR ≤145) + 20–30 min sauna"
+        "target": "6:00 am easy social @ 4:54–5:25/km EAP watch (HR ≤145) · 16–17 °C, 0% rain · 20–30 min sauna"
       },
       {
         "date": "2026-12-24",
@@ -200,10 +193,52 @@
         "status": "As planned",
         "title": "Christmas Eve Social (7 km)",
         "target": "7 km easy @ {E} + controlled PM HIIT if on (cap HR ≤155–160)"
+      },
+      {
+        "date": "2026-12-25",
+        "day": "Fri 25 Dec",
+        "status": "As planned",
+        "title": "Christmas Day: Rest",
+        "target": "Full rest (or easy social jog if Christmas parkrun is on)"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-22-oval-track-5x1k-negative-split",
+      "date": "2026-12-22",
+      "week": 11,
+      "tag": "Track",
+      "title": "First oval track session: 5 × 1 km negative-split (3:57.7 → 3:38.8/km, 0% Z5) 24 h post-21 km",
+      "summary": "Tuesday morning's oval track session packed 11.31 km (combined load 268.1) just 24 h after Monday's 21.12 km Gravy Run: 3.09 km warm-up with 2 strides (96 m @ 3:11 & 98 m @ 2:43, avg HR 116 / max 137, 100% Z1–Z2, load 55.5), 6.02 km track block (17.7 °C, DP 13.8 °C, 4.9 km/h wind; 4:02.0/km → 3:50.6/km EAP v2.0 acclim, avg HR 159 / max 177, 167.7 spm, 418 W, load 178.9, TE 3.5/2.5; 44.8% Z3 / 27.7% Z4 / 0.0% Z5), and 2.20 km cool-down (137/150 bpm, 95.1% Z2, load 33.7). Negative-split 1 km reps on 90 s jogs (flat-track EAP acclim / HR / rest drop): R1 3:57.7 (3:48.3 EAP, 158/174 early spike, −32 bpm) · R2 3:54.9 (3:45.6, 157/166 0% Z4, −34 bpm) · R3 3:52.0 (3:42.8, 162/170, −37 bpm) · R4 3:46.2 (3:37.1, 166/174, −35 bpm) · R5 1,010 m @ 3:38.8/km (3:29.9 EAP, 170/177 0% Z5, 180.6 spm, 492 W, −33 bpm).",
+      "metrics": [
+        {
+          "label": "Total Session",
+          "value": "11.31 km · Load 268.1"
+        },
+        {
+          "label": "5 × 1 km Watch",
+          "value": "3:57.7 → 3:38.8/km"
+        },
+        {
+          "label": "EAP v2.0 Range",
+          "value": "3:48.3 → 3:29.9/km acclim"
+        },
+        {
+          "label": "Track HR / Zones",
+          "value": "159/177 bpm (0% Z5)"
+        },
+        {
+          "label": "90 s Jog Drops",
+          "value": "−32 to −37 bpm every rep"
+        },
+        {
+          "label": "Week 11 Progress",
+          "value": "32.43 / 70 km (46.3%)"
+        }
+      ],
+      "adaptation": "Gym A PM stays crisp (3 × 5 @ ~80%, 2 RIR) to pair hard-with-hard before Wednesday's 6:00 am easy social (7 km, HR ≤145) + sauna, leaving a clean 72 h buffer before Christmas parkruns."
+    },
     {
       "id": "2026-12-21-gravy-run-21km-aerobic-base",
       "date": "2026-12-21",
@@ -2422,7 +2457,7 @@
       "phase": "dev",
       "planned_km": 70,
       "optional_km": 5,
-      "actual_km": 21.12,
+      "actual_km": 32.43,
       "down": false,
       "mark": null,
       "days": [
@@ -2461,8 +2496,33 @@
               "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 11.31,
+          "actual_runs": [
+            {
+              "km": 2.2,
+              "duration_min": 12.6,
+              "pace": "5:44/km",
+              "avg_hr": 137,
+              "elev_m": 16,
+              "surface": "Road"
+            },
+            {
+              "km": 6.02,
+              "duration_min": 26.5,
+              "pace": "4:24/km",
+              "avg_hr": 159,
+              "elev_m": 5,
+              "surface": "Road"
+            },
+            {
+              "km": 3.09,
+              "duration_min": 19.3,
+              "pace": "6:15/km",
+              "avg_hr": 116,
+              "elev_m": 11,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-23",
