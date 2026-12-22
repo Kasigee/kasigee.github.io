@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 13:03 AEDT",
+  "updated_at": "2026-12-22 20:02 AEDT",
   "today": "2026-12-22",
   "current_week": 11,
   "total_weeks": 22,
@@ -177,22 +177,22 @@
   "current_call": {
     "date": "2026-12-22",
     "verdict": "As planned",
-    "headline": "Oval 5 × 1 km crushed (3:57.7 → 3:38.8/km, 0% Z5); Gym A PM & Wed 6 am social next",
-    "summary": "Just 24 hours after Monday's 21.12 km Gravy Run, Tuesday morning delivered a sharp negative-split oval track session totaling 11.31 km (combined load 268.1): 3.09 km warm-up w/ 2 strides (100% Z1–Z2), 5 × 1 km on 90 s jogs dropping from 3:57.7 down to 3:38.8/km (3:48.3 → 3:29.9/km EAP v2.0 acclim; avg HR 159 / max 177, 0% Z5, −32 to −37 bpm HR recovery every rest), and 2.20 km cool-down. Week 11 already sits at 32.43 / 70 km (46.3%) on Day 2, with crisp Gym A this afternoon and Wednesday's 6:00 am easy social + sauna next.",
+    "headline": "Oval 5 × 1 km (3:57.7 → 3:38.8/km, 0% Z5) + crisp Gym A done; Wed 6 am social next",
+    "summary": "Just 24 hours after Monday's 21.12 km Gravy Run, Tuesday paired sharp oval speed with crisp afternoon strength (total day load 277.2): 11.31 km morning track block (3.09 km WU + 5 × 1 km negative-split from 3:57.7 down to 3:38.8/km [3:48.3 → 3:29.9/km EAP v2.0 acclim, avg HR 159 / max 177, 0% Z5, −32 to −37 bpm jog drops] + 2.20 km CD, load 268.1) followed by a clean 22.1 min Gym A session (10 sets / 131 reps, 98/132 bpm, 95.6% Z1, load 9.1). Week 11 sits at 32.43 / 70 km (46.3%) on Day 2, with Wednesday's 6:00 am easy social + sauna next.",
     "next_three_days": [
       {
         "date": "2026-12-23",
         "day": "Wed 23 Dec",
         "status": "As planned",
         "title": "Wednesday Social + Sauna (7 km)",
-        "target": "6:00 am easy social @ 4:54–5:25/km EAP watch (HR ≤145) · 16–17 °C, 0% rain · 20–30 min sauna"
+        "target": "6:00 am easy social @ 4:54–5:25/km EAP watch (HR ≤145) · clear dry AM (15.5–17.1 °C, 0% rain) · 20–30 min sauna"
       },
       {
         "date": "2026-12-24",
         "day": "Thu 24 Dec",
         "status": "As planned",
         "title": "Christmas Eve Social (7 km)",
-        "target": "7 km easy @ {E} + controlled PM HIIT if on (cap HR ≤155–160)"
+        "target": "7 km easy @ {E} (watch AM storms; 45% midday / 8% @ 17:00) + controlled PM HIIT if on (cap HR ≤155–160)"
       },
       {
         "date": "2026-12-25",
@@ -209,11 +209,11 @@
       "date": "2026-12-22",
       "week": 11,
       "tag": "Track",
-      "title": "First oval track session: 5 × 1 km negative-split (3:57.7 → 3:38.8/km, 0% Z5) 24 h post-21 km",
-      "summary": "Tuesday morning's oval track session packed 11.31 km (combined load 268.1) just 24 h after Monday's 21.12 km Gravy Run: 3.09 km warm-up with 2 strides (96 m @ 3:11 & 98 m @ 2:43, avg HR 116 / max 137, 100% Z1–Z2, load 55.5), 6.02 km track block (17.7 °C, DP 13.8 °C, 4.9 km/h wind; 4:02.0/km → 3:50.6/km EAP v2.0 acclim, avg HR 159 / max 177, 167.7 spm, 418 W, load 178.9, TE 3.5/2.5; 44.8% Z3 / 27.7% Z4 / 0.0% Z5), and 2.20 km cool-down (137/150 bpm, 95.1% Z2, load 33.7). Negative-split 1 km reps on 90 s jogs (flat-track EAP acclim / HR / rest drop): R1 3:57.7 (3:48.3 EAP, 158/174 early spike, −32 bpm) · R2 3:54.9 (3:45.6, 157/166 0% Z4, −34 bpm) · R3 3:52.0 (3:42.8, 162/170, −37 bpm) · R4 3:46.2 (3:37.1, 166/174, −35 bpm) · R5 1,010 m @ 3:38.8/km (3:29.9 EAP, 170/177 0% Z5, 180.6 spm, 492 W, −33 bpm).",
+      "title": "Oval track 5 × 1 km negative-split (3:57.7 → 3:38.8/km, 0% Z5) + crisp Gym A",
+      "summary": "Tuesday paired the morning's 11.31 km oval track block (load 268.1) with crisp afternoon strength (total day load 277.2), just 24 h after Monday's 21.12 km Gravy Run: 3.09 km warm-up with 2 strides (96 m @ 3:11 & 98 m @ 2:43, avg HR 116 / max 137, 100% Z1–Z2, load 55.5), 6.02 km track block (17.5 °C, DP 14.0 °C, 6.5 km/h wind; 4:02.0/km → 3:50.5/km EAP v2.0 acclim, avg HR 159 / max 177, 167.7 spm, 418 W, load 178.9, TE 3.5/2.5; 44.8% Z3 / 27.7% Z4 / 0.0% Z5), and 2.20 km cool-down (137/150 bpm, 95.1% Z2, load 33.7). Negative-split 1 km reps on 90 s jogs (flat-track EAP acclim / HR / rest drop): R1 3:57.7 (3:48.3 EAP, 158/174 early spike, −32 bpm) · R2 3:54.9 (3:45.6, 157/166 0% Z4, −34 bpm) · R3 3:52.0 (3:42.8, 162/170, −37 bpm) · R4 3:46.2 (3:37.1, 166/174, −35 bpm) · R5 1,010 m @ 3:38.8/km (3:29.9 EAP, 170/177 0% Z5, 180.6 spm, 492 W, −33 bpm). Afternoon Gym A wrapped cleanly in 22.1 min (10 sets / 131 reps, avg HR 98 / max 132 bpm, 95.6% Z1 / 4.4% Z2, 159 kcal, load 9.1).",
       "metrics": [
         {
-          "label": "Total Session",
+          "label": "Track Block",
           "value": "11.31 km · Load 268.1"
         },
         {
@@ -229,15 +229,15 @@
           "value": "159/177 bpm (0% Z5)"
         },
         {
-          "label": "90 s Jog Drops",
-          "value": "−32 to −37 bpm every rep"
+          "label": "PM Gym A",
+          "value": "22.1 m · 10 sets / 131 reps"
         },
         {
           "label": "Week 11 Progress",
           "value": "32.43 / 70 km (46.3%)"
         }
       ],
-      "adaptation": "Gym A PM stays crisp (3 × 5 @ ~80%, 2 RIR) to pair hard-with-hard before Wednesday's 6:00 am easy social (7 km, HR ≤145) + sauna, leaving a clean 72 h buffer before Christmas parkruns."
+      "adaptation": "Hard-with-hard day banked cleanly (combined load 277.2) — Wednesday's 6:00 am easy social (7 km, HR ≤145) + sauna kicks off a clean 72 h buffer before Christmas parkruns."
     },
     {
       "id": "2026-12-21-gravy-run-21km-aerobic-base",
