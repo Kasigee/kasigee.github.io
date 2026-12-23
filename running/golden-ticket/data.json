@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 10:03 AEDT",
+  "updated_at": "2026-12-23 20:02 AEDT",
   "today": "2026-12-23",
   "current_week": 11,
   "total_weeks": 22,
@@ -177,22 +177,22 @@
   "current_call": {
     "date": "2026-12-23",
     "verdict": "As planned",
-    "headline": "6.02 km recovery social @ 123 bpm avg (0% Z3+, 4:46.4 EAP) — Wk 11 now 54.9%",
-    "summary": "Wednesday kept things super controlled on the back of Monday's 21.12 km Gravy Run and Tuesday's 277.2-load track + Gym A day: 6.02 km morning social in 30:30 moving (15.8 °C, DP 14.3 °C, 8.8 km/h wind; 5:04.2/km watch → 4:46.4/km EAP v2.0 acclim, avg HR 123 / max 139, 37.9% Z1 / 62.1% Z2 / 0.0% Z3+, +0.19% decoupling, load 46.6, TE 2.3/0.0). No bonus km added, keeping Week 11 comfortably at 38.45 / 70 km (54.9%) heading into Thursday's Christmas Eve social.",
+    "headline": "6.02 km recovery social @ 123 bpm (4:46.3 EAP) + clean PM rest — Wk 11 now 54.9%",
+    "summary": "Wednesday stayed crisp and controlled on the back of Monday's 21.12 km Gravy Run and Tuesday's 277.2-load track + Gym A double: 6.02 km morning social in 30:30 moving (refreshed 16.0 °C, DP 14.6 °C, 9.4 km/h wind; 5:04.2/km watch → 4:46.3/km EAP v2.0 acclim, avg HR 123 / max 139, 37.9% Z1 / 62.1% Z2 / 0.0% Z3+, +0.19% decoupling, load 46.6, TE 2.3/0.0) followed by a clean rest afternoon. Week 11 sits at 38.45 / 70 km (54.9%) heading into Thursday's dry, blustery 12:30 pm Christmas Eve social.",
     "next_three_days": [
       {
         "date": "2026-12-24",
         "day": "Thu 24 Dec",
         "status": "As planned",
         "title": "Christmas Eve Social (7 km)",
-        "target": "12:30 pm easy @ 4:55.5–5:25.9/km EAP watch (HR ≤145; AM storm clears to 5% rain, gusty 46 km/h) + controlled PM HIIT (HR ≤155–160)"
+        "target": "12:30 pm easy @ 4:54.5–5:25.0/km EAP watch (HR ≤145; 18.2–18.5 °C, 0% rain, blustery G46 km/h) + controlled PM HIIT (HR ≤155–160)"
       },
       {
         "date": "2026-12-25",
         "day": "Fri 25 Dec",
         "status": "As planned",
         "title": "Christmas Day: Rest",
-        "target": "Full rest (or easy social jog if Christmas parkrun is on)"
+        "target": "Full rest (crisp calm AM: 10.9–12.2 °C, 11–14% rain — or easy social jog if Christmas parkrun is on)"
       },
       {
         "date": "2026-12-26",
@@ -209,8 +209,8 @@
       "date": "2026-12-23",
       "week": 11,
       "tag": "Recovery",
-      "title": "6.02 km easy social @ 123 bpm avg (4:46.4/km EAP, 0% Z3+) absorbs Mon–Tue load",
-      "summary": "Following Monday's 21.12 km Gravy Run and Tuesday's track + Gym A double (total load 277.2), Wednesday morning delivered a textbook easy absorb run: 6.02 km in 30:30 moving (34:22 elapsed with three brief stops of 119 s, 70 s, and 43 s; +40/−37 m, 15.8 °C, DP 14.3 °C, 8.8 km/h wind), averaging 5:04.2/km watch → 4:46.4/km EAP v2.0 acclim (4:39.8/km SL; 106.8 s environmental penalty: altitude 53.5 s, hills 34.4 s, heat 16.2 s, wind 3.9 s, thin_air −1.2 s). Heart rate never touched Z3: 123.5 bpm avg / 139 max (37.9% Z1, 62.1% Z2, 0.0% Z3–Z5), 173.5 spm, 367 W, load 46.6, TE 2.3/0.0. Km splits (watch / EAP / HR): 5:19.0 / 4:44.2 (115/126) · 5:07.6 / 4:48.0 (123/131) · 4:52.4 / 4:28.9 (130/139) · 5:00.4 / 4:57.2 (121/137) · 4:52.6 / 4:46.6 (123/131) · 5:11.7 / 4:52.3 (129/135), with +0.19% decoupling across the run (−2.20% excluding the first 2 min).",
+      "title": "6.02 km easy social @ 123 bpm avg (4:46.3/km EAP, 0% Z3+) absorbs Mon–Tue load",
+      "summary": "Following Monday's 21.12 km Gravy Run and Tuesday's track + Gym A double (total load 277.2), Wednesday morning delivered a textbook easy absorb run with a clean rest afternoon: 6.02 km in 30:30 moving (34:22 elapsed with three brief stops of 119 s, 70 s, and 43 s; +40/−37 m, refreshed 16.0 °C, DP 14.6 °C, 9.4 km/h N wind), averaging 5:04.2/km watch → 4:46.3/km EAP v2.0 acclim (4:39.6/km SL; 107.6 s environmental penalty: altitude 53.4 s, hills 34.4 s, heat 16.9 s, wind 4.0 s, thin_air −1.2 s). Heart rate never touched Z3: 123.5 bpm avg / 139 max (37.9% Z1, 62.1% Z2, 0.0% Z3–Z5), 173.5 spm, 367 W, load 46.6, TE 2.3/0.0. Km splits (watch / EAP / HR): 5:19.0 / 4:44.2 (115/126) · 5:07.6 / 4:48.0 (123/131) · 4:52.4 / 4:28.9 (130/139) · 5:00.4 / 4:57.2 (121/137) · 4:52.6 / 4:46.6 (123/131) · 5:11.7 / 4:52.3 (129/135), with +0.19% decoupling across the run (−2.20% excluding the first 2 min).",
       "metrics": [
         {
           "label": "Distance",
@@ -218,7 +218,7 @@
         },
         {
           "label": "Watch → EAP v2.0",
-          "value": "5:04.2 → 4:46.4/km acclim"
+          "value": "5:04.2 → 4:46.3/km acclim"
         },
         {
           "label": "Avg / Max HR",
@@ -237,7 +237,7 @@
           "value": "38.45 / 70 km (54.9%)"
         }
       ],
-      "adaptation": "Kept volume trimmed (no bonus km) and HR capped cleanly below 140 bpm to absorb the heavy Mon–Tue block — leaving Week 11 at 54.9% complete ahead of Thursday's 12:30 pm Christmas Eve social and Boxing Day parkrun."
+      "adaptation": "Kept volume trimmed (no bonus km), HR capped cleanly below 140 bpm, and afternoon fully resting to absorb the heavy Mon–Tue block — leaving Week 11 at 54.9% complete ahead of Thursday's 12:30 pm Christmas Eve social and Boxing Day parkrun."
     },
     {
       "id": "2026-12-22-oval-track-5x1k-negative-split",
