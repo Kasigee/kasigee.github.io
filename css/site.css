@@ -61,6 +61,12 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 180ms; }
+  /* Keep the shared header in place, except behind the full-screen menu. */
+  .top:has(+ .overlay[hidden]) { view-transition-name: site-header; }
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -180,6 +186,14 @@ h3 { margin: 0 0 0.6rem; font-size: 1.3rem; line-height: 1.2; }
 .sticker { position: absolute; z-index: 2; margin: 0; transform: rotate(var(--r, 0deg)); animation: float 6s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.16)); }
 .sticker:nth-of-type(2n) { animation-duration: 7.5s; animation-delay: -2s; }
 @keyframes float { 50% { translate: 0 -12px; } }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .sticker {
+    --travel: 10px;
+    transform: translate(calc(var(--pointer-x, 0) * var(--travel)), calc(var(--pointer-y, 0) * var(--travel))) rotate(var(--r, 0deg));
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sticker.s2, .sticker.s3 { --travel: -16px; }
+}
 .portrait { text-align: center; }
 .portrait img { width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; border: 5px solid #fff; object-fit: cover; }
 .portrait figcaption { position: relative; width: max-content; max-width: 170px; margin: -12px auto 0; padding: 4px 11px 5px; border-radius: 12px; background: #fff; color: #121412; line-height: 1.15; }
@@ -453,9 +467,12 @@ h3 { margin: 0 0 0.6rem; font-size: 1.3rem; line-height: 1.2; }
 .site-footer .big { max-width: none; margin: 56px 0 26px; color: var(--green); font: 800 clamp(3.6rem, 15vw, 13rem)/0.85 var(--word); letter-spacing: -0.06em; white-space: nowrap; }
 .site-footer .fine { max-width: none; color: #7f8a83; font-size: 0.86rem; }
 
-/* Reveal on scroll */
-.js .reveal { transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.js .reveal:not(.in) { opacity: 0; transform: translateY(26px); }
+/* Content is visible by default. Animate only its first arrival, independently of hover. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes reveal { from { opacity: 0; translate: 0 18px; } }
+  .reveal.in { animation: reveal 580ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) backwards; }
+  .reveal.in:is(:focus-within, :target) { animation-duration: 0s; animation-delay: 0s; }
+}
 
 @media (max-width: 1100px) {
   .reaction { grid-template-columns: minmax(0, 1fr); }
@@ -519,7 +536,6 @@ h3 { margin: 0 0 0.6rem; font-size: 1.3rem; line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal:not(.in) { opacity: 1; transform: none; }
 }
 
 /* Blog and Running pages */
