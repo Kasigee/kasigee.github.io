@@ -2,7 +2,7 @@
 // back, two spines, top and bottom) on a CSS 3D ring, with its disc inside; the disc slides out of the
 // case at the front of the shelf. Turn the ring by dragging, scrolling or with the arrow keys; flip a
 // case to read its back; press play to open the paper. The shelf holds all the papers or only the
-// first-author ones, and the catalogue jumps to any of them. Three discs play an interactive
+// first-author ones, and the catalogue jumps to any of them. Six discs play an interactive
 // Three.js scene, mounted the first time they play. (The code still calls each case a tape: the shelf
 // began as a row of video tapes, and the file names date from then.)
 import { START, TAPES } from './tapes-data.js';
@@ -33,7 +33,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const mod = (a, n) => ((a % n) + n) % n;
 const roleOf = (t) => t.role || (t.first ? 'first author' : `led by ${t.lead}`);
 
-/* Playback pages: six are written out in index.html; the rest are built here from tapes-data.js. */
+/* Nine playback pages live in index.html. Build the rest from tapes-data.js. */
 function genericBody(t) {
   const b = t.body;
   const article = document.createElement('article');

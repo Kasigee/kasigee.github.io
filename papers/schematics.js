@@ -183,6 +183,18 @@ const DRAW = {
     return svg('Schematic of trehalose, two sugar rings joined through an oxygen atom, with amino acid groups attached.', body + text(18, 212, 'trehalose') + text(302, 212, 'amino acid groups (aa)', { anchor: 'end', fill: c }));
   },
 
+  aiReview: (c) => {
+    const sheet = (x, y, stroke) => `<rect x="${x}" y="${y}" width="118" height="145" rx="6" fill="#152335" stroke="${stroke}" stroke-width="2"/>`;
+    const stack = sheet(61, 47, FAINT) + sheet(71, 37, DIM) + sheet(81, 27, c);
+    const writing = line('M98 48h60 M98 59h34', c, 4)
+      + line('M98 85h76 M98 96h76 M98 107h76 M98 131h40 M98 142h53 M98 153h28', DIM, 2);
+    const lens = line('M226 139l42 42', c, 12)
+      + `<circle cx="195" cy="108" r="46" fill="#0e1829" stroke="${c}" stroke-width="5"/>`
+      + line('M171 119l23 -25 24 21', INK, 3)
+      + ball(171, 119, 9, AMBER) + ball(194, 94, 12, c) + ball(218, 115, 8, VIOLET);
+    return svg('A magnifying glass picks out a molecular sketch in a stack of manuscripts.', stack + writing + lens);
+  },
+
   antenna: (c) => {
     let body = '';
     const pigment = (x, y, s) => line(poly(hexagon(x, y, 16 * s, Math.PI / 4).slice(0, 6)), c, 2.2) + `<circle cx="${x}" cy="${y}" r="${5 * s}" fill="${c}"/>`;

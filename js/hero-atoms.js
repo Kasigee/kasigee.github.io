@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const FONT = '800 250px Unbounded, "Arial Black", sans-serif';
 const PX_PER_UNIT = 100; // raster pixels per world unit
 const GRID = 13; // raster pixels between atoms
@@ -171,9 +171,17 @@ export async function mountHero(hero) {
   new ResizeObserver(resize).observe(hero);
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  window.addEventListener('pointermove', (event) => {
+  hero.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || event.pointerType === 'touch') return;
     pointer.tx = event.clientX / window.innerWidth - 0.5;
     pointer.ty = event.clientY / window.innerHeight - 0.5;
+    hero.style.setProperty('--pointer-x', pointer.tx);
+    hero.style.setProperty('--pointer-y', pointer.ty);
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => {
+    pointer.tx = pointer.ty = 0;
+    hero.style.removeProperty('--pointer-x');
+    hero.style.removeProperty('--pointer-y');
   }, { passive: true });
 
   let visible = true;
@@ -182,17 +190,23 @@ export async function mountHero(hero) {
   const position = new THREE.Vector3();
   const turn = new THREE.Quaternion();
   const size = new THREE.Vector3();
+  let spread = 0;
+  let lastFrame;
   const frame = (t) => {
     requestAnimationFrame(frame);
     if (!visible || document.hidden) return;
     const time = t / 1000;
-    const spread = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
+    const reduce = reducedMotion.matches;
+    const target = reduce ? 0 : THREE.MathUtils.clamp(window.scrollY / (window.innerHeight * 0.9), 0, 1);
+    // Ease just the scatter, leaving native scrolling and restored scroll positions intact.
+    spread = reduce || lastFrame === undefined ? target : THREE.MathUtils.damp(spread, target, 13, time - lastFrame);
+    lastFrame = time;
     const ease = spread * spread * (3 - 2 * spread);
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
-    mesh.rotation.y = pointer.x * 0.5 + (REDUCE ? 0 : Math.sin(time * 0.3) * 0.08);
-    mesh.rotation.x = pointer.y * 0.3;
-    const wobble = REDUCE ? 0 : 0.025;
+    mesh.rotation.y = reduce ? 0 : pointer.x * 0.5 + Math.sin(time * 0.3) * 0.08;
+    mesh.rotation.x = reduce ? 0 : pointer.y * 0.3;
+    const wobble = reduce ? 0 : 0.025;
     for (let i = 0; i < base.length; i++) {
       position.copy(base[i]).addScaledVector(scatter[i], ease);
       position.x += Math.sin(time * 2.1 + phase[i]) * wobble;

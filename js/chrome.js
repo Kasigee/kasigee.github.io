@@ -26,15 +26,24 @@ for (const button of document.querySelectorAll('[data-copy-email]')) {
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = String(new Date().getFullYear());
 
-// Fade sections in as they arrive. Everything shows after 2.5 s regardless, so nothing stays
-// hidden if the observer never fires (for example in a full-page screenshot).
-const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
-  if (!entry.isIntersecting) return;
-  entry.target.classList.add('in');
-  reveal.unobserve(entry.target);
-}), { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
-setTimeout(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in')), 2500);
+// Only stagger siblings arriving together. A single card on a phone never has to wait.
+if (!REDUCE && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    const delays = new Map();
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      const group = target.parentElement;
+      if (group.matches('.threads, .cards, .talk-list')) {
+        const delay = delays.get(group) || 0;
+        target.style.setProperty('--reveal-delay', `${delay}ms`);
+        delays.set(group, Math.min(delay + 55, 165));
+      }
+      target.classList.add('in');
+      reveal.unobserve(target);
+    }
+  }, { rootMargin: '48px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+}
 
 // The header gets a background once the page has scrolled.
 const top = document.querySelector('.top');
