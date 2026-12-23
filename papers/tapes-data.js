@@ -1,7 +1,6 @@
-// Every paper on the disc shelf, oldest first: all 23 refereed articles and the 2026 preprint. Covers and
-// spines are built from these entries. Six papers have a hand-made playback page in index.html (three
-// with a 3D scene, three with a drawing); the rest are built from `body` here. Facts come from the
-// papers, their DOIs and Kas's October 2026 CV. `lead` names the first author when it isn't Kas.
+// Journal articles and preprints on the disc shelf, oldest first. Covers and spines use these entries.
+// Playback uses an article in index.html or the body below. The lead field names the first author
+// when it isn't Kas.
 export const START = 'hofmeister';
 
 export const TAPES = [
@@ -408,6 +407,7 @@ export const TAPES = [
         'Photosynthetic organisms gather light with antenna complexes: pigment molecules held in place by proteins so that they absorb light and pass its energy on.',
         'This paper sets out how to design antenna complexes in which polymers, rather than proteins, hold the pigments.',
       ],
+      after: 'The <a href="https://doi.org/10.1039/D6SC90162J" target="_blank" rel="noopener">published correction</a> points to the <a href="https://doi.org/10.15131/shef.data.31230256" target="_blank" rel="noopener">research data at Sheffield</a>.',
     },
   },
   {
@@ -445,7 +445,7 @@ export const TAPES = [
     synopsis: 'Trehalose is a sugar some organisms use to survive drying and freezing. This paper attaches amino acids to it to make cryoprotectants that do more than one job.',
     stills: [['Trehalose', 'plus amino acids'], ['Cells', 'kept safe through freezing']],
     credits: 'M. J. Foster, S. J. Bryant, A. Taher, K. P. Gregory, I. Palombini, R. N. Ben, G. Bryant, B. L. Wilkinson',
-    badges: ['Co-author', 'Cryopreservation'],
+    badges: ['Co-author', 'Front cover'],
     doi: '10.1039/D6TB01172A',
     lead: 'M. J. Foster',
     body: {
@@ -499,11 +499,38 @@ export const TAPES = [
     body: {
       journal: 'Journal of Chemical Education',
       title: 'The inductive effect: a response to Nguyen',
-      cite: 'Elliott, Johnson, Gregory and Hughes, J. Chem. Educ. (2026), published online 15 October 2026',
+      cite: 'Elliott, Johnson, Gregory and Hughes, J. Chem. Educ. 103, 6189–6193 (2026)',
       text: [
         'A commentary by Nguyen responded to our work on the inductive effect.',
         'This is our published reply, continuing the discussion of how the inductive effect should be understood and taught.',
       ],
+    },
+  },
+  {
+    id: 'ai-chemist',
+    title: 'The Computational Computational Chemist',
+    studio: 'alphaXiv · preprint',
+    year: 2026,
+    color: '#5cdec9',
+    schematic: 'aiReview',
+    tagline: 'What would convince a chemist?',
+    synopsis: 'I asked six AI models to do chemistry, write up their results and review the anonymous papers. We disagreed about which work was strongest.',
+    stills: [['10', 'manuscripts'], ['60', 'AI reviews']],
+    credits: 'K. P. Gregory',
+    badges: ['Preprint', 'Open data'],
+    doi: '10.83249/3ry0-z268',
+    first: true,
+    role: 'sole author',
+    body: {
+      journal: 'alphaXiv preprint',
+      title: 'The Computational Computational Chemist: Are Frontier AI Agents Ready for Autonomous Chemistry Research?',
+      cite: 'K. P. Gregory, alphaXiv preprint (2026)',
+      text: [
+        'What would an AI agent investigate if I gave it my computer and left the chemistry up to it? I commissioned ten projects from six models, removed the authors’ names and asked each model to review every manuscript.',
+        'The models and I ranked the papers differently. My top pick asked why halide ions favour a surface. I could see which calculations pointed to surface curvature over dispersion. In another paper, even identifying the central claim was hard.',
+      ],
+      tiles: [['6', 'AI models'], ['10', 'manuscripts'], ['60', 'AI reviews'], ['55', 'requests for further changes after revision']],
+      after: '<a href="https://doi.org/10.5281/zenodo.24763498" target="_blank" rel="noopener">Explore the prompts, logs, manuscripts and audits on Zenodo</a>.',
     },
   },
 ];

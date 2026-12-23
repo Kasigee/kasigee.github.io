@@ -1,8 +1,8 @@
 # Papers on disc
 
-All 24 of Kas's papers (23 refereed articles and a preprint) as glass disc cases on a rotating shelf (`index.html`, `tapes.css`, `tapes.js`, `tapes-data.js`). The disc slides out of the case at the front of the shelf, and pressing play opens its paper. The file and class names still say tape: the shelf began as VHS tapes, and that version is on the `archive/papers-vhs` branch. A filter narrows the shelf to the eight papers where Kas is first or joint first author, and the catalogue lists every paper, newest first. A paper led by someone else says so on its case and in its caption, naming the first author.
+All 25 of Kas's papers (23 refereed articles and two preprints) as glass disc cases on a rotating shelf (`index.html`, `tapes.css`, `tapes.js`, `tapes-data.js`). The disc slides out of the case at the front of the shelf, and pressing play opens its paper. The file and class names still say tape: the shelf began as VHS tapes, and that version is on the `archive/papers-vhs` branch. A filter narrows the shelf to the nine papers where Kas is sole, first or joint first author, and the catalogue lists every paper, newest first. A paper led by someone else says so on its case and in its caption, naming the first author.
 
-Six discs play an interactive Three.js scene drawn from the paper's own numbers; those scenes are described below. Every other disc shows a schematic drawing of the paper's subject, captioned as a schematic on the page. Three of those drawings (the 2022 specific-ion-effects review, the 2025 inductive-effect paper and the malaria transporter preprint) are SVGs in `index.html`, made by `build/schematic_art.py`. The other 18 are drawn in the browser by `schematics.js`.
+Six discs play an interactive Three.js scene drawn from the paper's own numbers. Those scenes are described below. Every other disc shows a schematic drawing of the paper's subject, captioned as a schematic on the page. Three of those drawings (the 2022 specific-ion-effects review, the 2025 inductive-effect paper and the malaria transporter preprint) are SVGs in `index.html`, made by `build/schematic_art.py`. The other 16 are drawn in the browser by `schematics.js`.
 
 | Paper | What the scene shows | Data |
 |---|---|---|
@@ -31,11 +31,11 @@ Six discs play an interactive Three.js scene drawn from the paper's own numbers;
 
 ## Files
 
-- `index.html`: the page. The six papers with a scene or a handwritten page play an `<article id="body-…">` in it, so their text is readable without JavaScript. Without JavaScript the page points to the full publication list on the home page for the rest.
-- `tapes-data.js`: every paper, oldest first. Each entry holds what is printed on the case (title, tagline, synopsis, credits, badges, DOI), `first: true` or the first author's name in `lead` (`role` overrides the role shown), and either `art` (an image), `schematic` (a key in `schematics.js`) or `scene: true`. The 18 papers without a handwritten page also carry a `body`, which `tapes.js` turns into the page that plays.
-- `schematics.js`: the 18 schematic drawings, as SVG strings. None of them shows data.
+- `index.html` contains nine handwritten articles, including the six with 3D scenes. Their text is readable without JavaScript, and the page links to the full publication list on the home page.
+- `tapes-data.js`: every paper, oldest first. Each entry holds what is printed on the case (title, tagline, synopsis, credits, badges, DOI), `first: true` or the first author's name in `lead` (`role` overrides the role shown), and either `art` (an image), `schematic` (a key in `schematics.js`) or `scene: true`. The 16 papers without a handwritten page also carry a `body`, which `tapes.js` turns into the page that plays.
+- `schematics.js`: draws the covers and playback illustrations for the 16 generated articles, including the manuscript and magnifying glass for `ai-chemist`.
 - `tapes.js`, `tapes.css`: the shelf, the cases and playback.
-- `paper-visuals.js`: the three scenes. Each one mounts the first time its disc plays.
+- `paper-visuals.js`: the six scenes. Each one mounts the first time its disc plays.
 - `paper-data.js`: the extracted data, about 150 KB.
 - `../vendor/three/`: Three.js r186 (MIT licence), shared with the home page.
 - `build/`: the scripts that produced `paper-data.js` (each takes its input and output paths as arguments), and `schematic_art.py`, which draws the three schematics in `index.html`.
