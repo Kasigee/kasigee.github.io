@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 20:02 AEDT",
+  "updated_at": "2026-12-24 20:30 AEDT",
   "today": "2026-12-24",
   "current_week": 11,
   "total_weeks": 22,
@@ -176,34 +176,65 @@
   ],
   "current_call": {
     "date": "2026-12-24",
-    "verdict": "As planned",
-    "headline": "Clean Christmas Eve rest — Wk 11 holds 38.45 / 70 km (54.9%) ahead of Boxing Day 2-1-2",
-    "summary": "Thursday was a clean Christmas Eve rest day (0 logged activities), absorbing Monday's 21.12 km Gravy Run, Tuesday's 277.2-load track + Gym A double, and Wednesday's 6.02 km easy social (123/139 bpm, 0% Z3+). Week 11 sits at 38.45 / 70 km (54.9%, 7d 58.52 km) heading into a crisp, dry Christmas morning and Saturday's Boxing Day parkrun 2-1-2 + Gym B.",
+    "verdict": "Adjusted",
+    "headline": "Option A locked: Christmas Mini Golden Ticket Sim (Fri 11 km + Sat 13 km + Sun rest)",
+    "summary": "Following a clean Thursday rest day (Wk 11 at 38.45 / 70 km, 54.9%), Option A is locked in for the holiday weekend: a controlled 24 h back-to-back Mini Golden Ticket Simulation — Friday's Christmas parkrun 'Sat stack' taste (5 km @ T 4:01.0/km + optional 1–2 × 1 km @ CV 3:52.7/km), a full 24 h feast/carb reload, Saturday's Boxing Day 'Sun HM tired-leg' taste (5 km @ M/HM 4:16.0/km + 7–8 km easy tail, skipping Gym B), and Sunday full rest + sauna ahead of Week 12's 50 km down week.",
     "next_three_days": [
       {
         "date": "2026-12-25",
         "day": "Fri 25 Dec",
-        "status": "As planned",
-        "title": "Christmas Day: Rest",
-        "target": "Full rest (or easy social jog if Christmas parkrun is on — 08:00: 10.9 °C, 0% rain, G29 km/h, E 4:51.8–5:21.9/km; PM drizzle/gusts 49–51 km/h)"
+        "status": "Adjusted",
+        "title": "Mini GT Sim Day 1 (11 km)",
+        "target": "08:00 (10.9 °C, 0% rain, G29 km/h) · 2.5–3 km WU · 5 km @ 4:01.0/km (T, HR ≤168) · 15–20 min break + carbs · opt 1–2 × 1 km @ 3:52.7/km (CV) · CD"
       },
       {
         "date": "2026-12-26",
         "day": "Sat 26 Dec",
-        "status": "As planned",
-        "title": "Boxing Day Parkrun 2-1-2 + Gym B (12 km)",
-        "target": "08:00 crisp & calm (12.8 °C, 0% rain, G20 km/h) · 3 km WU · 2 km @ 4:01.5/km (T) / 1 km easy / 2 km @ 3:53.2/km (CV) · 4 km CD + lighter Gym B"
+        "status": "Adjusted",
+        "title": "Mini GT Sim Day 2 (13 km, no Gym B)",
+        "target": "08:00 (12.8 °C, 0% rain, G20 km/h) · 1 km WU · 5 km @ 4:16.0/km (M/HM, HR ≤160–163) · 7–8 km easy tail @ 4:52.4–5:24.3/km (HR ≤148)"
       },
       {
         "date": "2026-12-27",
         "day": "Sun 27 Dec",
-        "status": "As planned",
-        "title": "Easy Aerobic Run + Sauna (12 km)",
-        "target": "12 km easy @ {E} on trails or rolling roads (trimmed since Monday banked the 21 km long run) + 20–30 min sauna"
+        "status": "Adjusted",
+        "title": "Post-Sim Rest + Sauna",
+        "target": "Full running rest + 20–30 min sauna (500–750 ml + sodium) before Week 12's 50 km down week"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-24-christmas-mini-golden-ticket-sim-option-a",
+      "date": "2026-12-24",
+      "week": 11,
+      "tag": "Plan Update",
+      "title": "Option A locked: Christmas–Boxing Day Mini Golden Ticket Sim (Fri 11 km + Sat 13 km)",
+      "summary": "With Thursday landing as a clean rest day (72 h clear of Tuesday's oval track session and Week 11 holding at 38.45 / 70 km), the holiday block pivots cleanly to Option A — a controlled 24-hour Golden Ticket dress rehearsal inside Week 11's existing 70 km budget. Friday morning mirrors Saturday's stacked race turnaround (2.5–3 km warm-up, Christmas parkrun 5 km smoothly @ T 4:01.0/km capped in Z3 ≤168 bpm, 15–20 min social break with carbs and electrolytes, optional 1–2 × 1 km @ CV 3:52.7/km only if parkrun stays in Z3, cool-down), followed by a 24-hour holiday carb reload. Saturday morning mirrors Sunday's tired-leg Half Marathon rhythm (1 km warm-up, Boxing Day parkrun 5 km @ M/HM 4:16.0/km capped ≤160–163 bpm, rolling straight into a 7–8 km easy aerobic tail @ 4:52.4–5:24.3/km, skipping Gym B). Sunday shifts to full rest + sauna ahead of Week 12's 50 km down week.",
+      "metrics": [
+        {
+          "label": "Fri Sim Day 1",
+          "value": "11 km · 5k @ 4:01 + opt 1–2×1k @ 3:53"
+        },
+        {
+          "label": "Sat Sim Day 2",
+          "value": "13 km · 5k @ 4:16 + 7–8k easy"
+        },
+        {
+          "label": "Sun Recovery",
+          "value": "Rest + 20–30 min sauna"
+        },
+        {
+          "label": "Gym B (Sat)",
+          "value": "Skipped (sim weekend)"
+        },
+        {
+          "label": "Week 11 Total",
+          "value": "70 km (unchanged)"
+        }
+      ],
+      "adaptation": "Swapped Christmas Day rest, Gym B, and Sunday's 12 km run for a disciplined two-day turnaround rehearsal without raising weekly mileage, feeding straight into Week 12's 50 km down week."
+    },
     {
       "id": "2026-12-23-recovery-social-6km-z1-z2",
       "date": "2026-12-23",
@@ -2605,17 +2636,12 @@
         {
           "date": "2026-12-25",
           "dow": 4,
-          "type": "rest",
-          "title": "Christmas Day: rest",
-          "planned_km": 0,
+          "type": "key",
+          "title": "Christmas parkrun Mini GT Sim (Day 1)",
+          "planned_km": 11,
           "optional_km": 0,
-          "detail": "Christmas Day. Rest (or easy social jog if Christmas parkrun is on).",
-          "extras": [
-            {
-              "kind": "swim",
-              "text": "Optional: 20–30 min easy swim. Recovery only; skip if tired."
-            }
-          ],
+          "detail": "Option A Sim Day 1 ('Sat stack' taste, 72 h clear of Tue track): 2.5–3 km WU + 2–3 strides, Christmas parkrun 5 km smoothly @ {T} (Z3 cap HR ≤168 — NOT a race), 15–20 min social turnaround break (dry layer + 30–40 g carbs + electrolytes), optional 1–2 × 1 km @ {CV} (2 min jog; skip the extra 1k reps if parkrun creeps into Z4), 1.5–2 km CD. Feast & hydrate for the 24 h carb reload.",
+          "extras": [],
           "actual_km": 0,
           "actual_runs": []
         },
@@ -2623,31 +2649,26 @@
           "date": "2026-12-26",
           "dow": 5,
           "type": "key",
-          "title": "Boxing Day parkrun 2-1-2",
-          "planned_km": 12,
-          "optional_km": 5,
-          "detail": "3 km WU, 2 km @ {T} / 1 km easy / 2 km @ {CV}, 4 km CD (or jog there & home).",
-          "extras": [
-            {
-              "kind": "gym",
-              "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
-            }
-          ],
+          "title": "Boxing Day parkrun Mini GT Sim (Day 2)",
+          "planned_km": 13,
+          "optional_km": 0,
+          "detail": "Option A Sim Day 2 ('Sun HM tired-leg' taste; Gym B skipped): 1 km easy WU, Boxing Day parkrun 5 km strictly @ {M}/HM (HR ≤160–163 — calm rhythm on tired legs, NOT a race), roll straight into 7–8 km easy aerobic tail @ {E} (HR ≤148). Drop to easy jogging if anything feels off or tight.",
+          "extras": [],
           "actual_km": 0,
           "actual_runs": []
         },
         {
           "date": "2026-12-27",
           "dow": 6,
-          "type": "easy",
-          "title": "Easy aerobic run + sauna",
-          "planned_km": 12,
+          "type": "rest",
+          "title": "Post-Sim Rest + Sauna",
+          "planned_km": 0,
           "optional_km": 0,
-          "detail": "12 km easy @ {E} on trails or rolling roads (trimmed from 18 km since Monday's 21 km Gravy Run banked the week's long run).",
+          "detail": "Full running rest to absorb the Christmas–Boxing Day Mini Golden Ticket Sim ahead of Week 12's 50 km down week.",
           "extras": [
             {
               "kind": "sauna",
-              "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
+              "text": "Sauna 20–30 min (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
             }
           ],
           "actual_km": 0,
