@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-24 20:30 AEDT",
-  "today": "2026-12-24",
+  "updated_at": "2026-12-25 10:03 AEDT",
+  "today": "2026-12-25",
   "current_week": 11,
   "total_weeks": 22,
-  "days_to_golden_ticket": 79,
+  "days_to_golden_ticket": 78,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 384.3,
-    "block_runs": 56,
-    "current_week_actual_km": 38.45,
+    "block_km": 390.5,
+    "block_runs": 57,
+    "current_week_actual_km": 44.7,
     "current_week_planned_km": 70,
-    "rolling_7d_km": 58.5,
-    "rolling_28d_avg_km": 39.5
+    "rolling_7d_km": 57.2,
+    "rolling_28d_avg_km": 41.0
   },
   "checkpoints": [
     {
@@ -175,24 +175,17 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "verdict": "Adjusted",
-    "headline": "Option A locked: Christmas Mini Golden Ticket Sim (Fri 11 km + Sat 13 km + Sun rest)",
-    "summary": "Following a clean Thursday rest day (Wk 11 at 38.45 / 70 km, 54.9%), Option A is locked in for the holiday weekend: a controlled 24 h back-to-back Mini Golden Ticket Simulation — Friday's Christmas parkrun 'Sat stack' taste (5 km @ T 4:01.0/km + optional 1–2 × 1 km @ CV 3:52.7/km), a full 24 h feast/carb reload, Saturday's Boxing Day 'Sun HM tired-leg' taste (5 km @ M/HM 4:16.0/km + 7–8 km easy tail, skipping Gym B), and Sunday full rest + sauna ahead of Week 12's 50 km down week.",
+    "headline": "Sim Day 1 nailed: 19:51 parkrun (3:43.7 EAP, 0% Z5) — Sat 13 km M/HM next",
+    "summary": "Friday delivered textbook pacing discipline on Option A Sim Day 1: 6.25 km total (1.26 km warm-up with 2 strides + Christmas parkrun 4.99 km in 19:51.0 [3:58.8/km watch → 3:43.7/km EAP v2.0 acclim, avg HR 162.5 / max 172, 69.2% Z3 / 22.0% Z4 / 0.0% Z5, 474 W], load 143.0) — 18.6 s faster raw than Sat 19 Dec at 1.5 bpm lower avg HR! Skipped the optional extra CV reps to keep legs primed for tomorrow's 24 h turnaround (Wk 11 now 44.70 / 70 km, 63.9%).",
     "next_three_days": [
-      {
-        "date": "2026-12-25",
-        "day": "Fri 25 Dec",
-        "status": "Adjusted",
-        "title": "Mini GT Sim Day 1 (11 km)",
-        "target": "08:00 (10.9 °C, 0% rain, G29 km/h) · 2.5–3 km WU · 5 km @ 4:01.0/km (T, HR ≤168) · 15–20 min break + carbs · opt 1–2 × 1 km @ 3:52.7/km (CV) · CD"
-      },
       {
         "date": "2026-12-26",
         "day": "Sat 26 Dec",
         "status": "Adjusted",
         "title": "Mini GT Sim Day 2 (13 km, no Gym B)",
-        "target": "08:00 (12.8 °C, 0% rain, G20 km/h) · 1 km WU · 5 km @ 4:16.0/km (M/HM, HR ≤160–163) · 7–8 km easy tail @ 4:52.4–5:24.3/km (HR ≤148)"
+        "target": "08:00 crisp & clear (14.5 °C, 0% rain, G21 km/h) · 1 km WU · 5 km @ 4:16.5/km (M/HM, HR ≤160–163) · 7–8 km easy tail @ 4:53.0–5:24.4/km (HR ≤148)"
       },
       {
         "date": "2026-12-27",
@@ -200,10 +193,48 @@
         "status": "Adjusted",
         "title": "Post-Sim Rest + Sauna",
         "target": "Full running rest + 20–30 min sauna (500–750 ml + sodium) before Week 12's 50 km down week"
+      },
+      {
+        "date": "2026-12-28",
+        "day": "Mon 28 Dec",
+        "status": "As planned",
+        "title": "Week 12 Easy + Strides (6 km)",
+        "target": "6 km easy @ {E} + 4 × 20 s relaxed strides (start of 50 km down week)"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-25-christmas-parkrun-sim-day-1-1951",
+      "date": "2026-12-25",
+      "week": 11,
+      "tag": "Sim Day 1",
+      "title": "Sim Day 1: controlled 19:51 Christmas parkrun (3:43.7 EAP, 0% Z5, max 172)",
+      "summary": "Option A Sim Day 1 hit the exact threshold control target: 6.25 km total (26:14 moving / 34:48 elapsed, +44/−45 m, 11.5 °C, DP 8.2 °C, 8.3 km/h WSW wind; 4:11.8/km watch → 3:57.9/km EAP v2.0 acclim, avg HR 154.9 / max 172, 0.0% Z5, 445 W, load 143.0, TE 3.4/1.6). A 1.26 km warm-up with 2 strides (207 m @ 3:09.4 & 234 m @ 3:14.2, HR 131/161) led into an 8.5 min pre-start pause and Christmas parkrun: 4,988 m in 19:51.0 (3:58.8/km watch [19:53.8/5 km] → 3:43.7/km EAP acclim [18:35.7 / 18:38.4 per 5 km, 18:09.8 SL], +69/−68 m, 75.3 s penalty: hills 38.3 s, altitude 34.6 s, wind 3.1 s, corners 0.4 s, heat 0.1 s, thin_air −1.2 s), avg HR 162.5 / max 172 (69.2% Z3 / 22.0% Z4 / 0.0% Z5), 177.3 spm, 474 W. Splits (watch / EAP / HR): km 1 3:48.0 / 3:37.0 (147/165) · km 2 3:58.9 / 3:46.7 (162/165) · km 3 4:18.6 / 3:43.5 (+30 m climb, 166/169) · km 4 3:53.0 / 3:45.3 (168/170) · km 5 3:55.4 / 3:47.8 (169/172) — 18.6 s faster raw than Sat 19 Dec's 20:09.6 while averaging 1.5 bpm lower HR and 13 bpm below Sat 12 Dec's peak. Optional extra CV reps were skipped cleanly after km 5 nudged Z4 to keep Saturday's turnaround sharp.",
+      "metrics": [
+        {
+          "label": "Parkrun (4.99 km)",
+          "value": "19:51.0 · 3:58.8/km watch"
+        },
+        {
+          "label": "EAP v2.0 (5 km eq)",
+          "value": "3:43.7/km · 18:38.4 acclim"
+        },
+        {
+          "label": "Parkrun HR / Zones",
+          "value": "162.5/172 (69% Z3, 0% Z5)"
+        },
+        {
+          "label": "Total Day / Load",
+          "value": "6.25 km · Load 143.0 (445 W)"
+        },
+        {
+          "label": "Week 11 Progress",
+          "value": "44.70 / 70 km (63.9%)"
+        }
+      ],
+      "adaptation": "Skipped the optional 1–2 × 1 km CV reps with km 5 touching Z4 — banking a controlled 24 h feast/reload into Saturday's 13 km Boxing Day Sim Day 2 (5 km @ 4:16.5/km M/HM + 7–8 km easy, no Gym B)."
+    },
     {
       "id": "2026-12-24-christmas-mini-golden-ticket-sim-option-a",
       "date": "2026-12-24",
@@ -2523,7 +2554,7 @@
       "phase": "dev",
       "planned_km": 70,
       "optional_km": 5,
-      "actual_km": 38.45,
+      "actual_km": 44.7,
       "down": false,
       "mark": null,
       "days": [
@@ -2642,8 +2673,17 @@
           "optional_km": 0,
           "detail": "Option A Sim Day 1 ('Sat stack' taste, 72 h clear of Tue track): 2.5–3 km WU + 2–3 strides, Christmas parkrun 5 km smoothly @ {T} (Z3 cap HR ≤168 — NOT a race), 15–20 min social turnaround break (dry layer + 30–40 g carbs + electrolytes), optional 1–2 × 1 km @ {CV} (2 min jog; skip the extra 1k reps if parkrun creeps into Z4), 1.5–2 km CD. Feast & hydrate for the 24 h carb reload.",
           "extras": [],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 6.25,
+          "actual_runs": [
+            {
+              "km": 6.25,
+              "duration_min": 26.2,
+              "pace": "4:11/km",
+              "avg_hr": 155,
+              "elev_m": 44,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-26",
