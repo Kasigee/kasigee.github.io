@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 20:02 AEDT",
-  "today": "2026-12-23",
+  "updated_at": "2026-12-24 20:02 AEDT",
+  "today": "2026-12-24",
   "current_week": 11,
   "total_weeks": 22,
-  "days_to_golden_ticket": 80,
+  "days_to_golden_ticket": 79,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -132,7 +132,7 @@
     "block_runs": 56,
     "current_week_actual_km": 38.45,
     "current_week_planned_km": 70,
-    "rolling_7d_km": 63.5,
+    "rolling_7d_km": 58.5,
     "rolling_28d_avg_km": 39.5
   },
   "checkpoints": [
@@ -175,31 +175,31 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "verdict": "As planned",
-    "headline": "6.02 km recovery social @ 123 bpm (4:46.3 EAP) + clean PM rest — Wk 11 now 54.9%",
-    "summary": "Wednesday stayed crisp and controlled on the back of Monday's 21.12 km Gravy Run and Tuesday's 277.2-load track + Gym A double: 6.02 km morning social in 30:30 moving (refreshed 16.0 °C, DP 14.6 °C, 9.4 km/h wind; 5:04.2/km watch → 4:46.3/km EAP v2.0 acclim, avg HR 123 / max 139, 37.9% Z1 / 62.1% Z2 / 0.0% Z3+, +0.19% decoupling, load 46.6, TE 2.3/0.0) followed by a clean rest afternoon. Week 11 sits at 38.45 / 70 km (54.9%) heading into Thursday's dry, blustery 12:30 pm Christmas Eve social.",
+    "headline": "Clean Christmas Eve rest — Wk 11 holds 38.45 / 70 km (54.9%) ahead of Boxing Day 2-1-2",
+    "summary": "Thursday was a clean Christmas Eve rest day (0 logged activities), absorbing Monday's 21.12 km Gravy Run, Tuesday's 277.2-load track + Gym A double, and Wednesday's 6.02 km easy social (123/139 bpm, 0% Z3+). Week 11 sits at 38.45 / 70 km (54.9%, 7d 58.52 km) heading into a crisp, dry Christmas morning and Saturday's Boxing Day parkrun 2-1-2 + Gym B.",
     "next_three_days": [
-      {
-        "date": "2026-12-24",
-        "day": "Thu 24 Dec",
-        "status": "As planned",
-        "title": "Christmas Eve Social (7 km)",
-        "target": "12:30 pm easy @ 4:54.5–5:25.0/km EAP watch (HR ≤145; 18.2–18.5 °C, 0% rain, blustery G46 km/h) + controlled PM HIIT (HR ≤155–160)"
-      },
       {
         "date": "2026-12-25",
         "day": "Fri 25 Dec",
         "status": "As planned",
         "title": "Christmas Day: Rest",
-        "target": "Full rest (crisp calm AM: 10.9–12.2 °C, 11–14% rain — or easy social jog if Christmas parkrun is on)"
+        "target": "Full rest (or easy social jog if Christmas parkrun is on — 08:00: 10.9 °C, 0% rain, G29 km/h, E 4:51.8–5:21.9/km; PM drizzle/gusts 49–51 km/h)"
       },
       {
         "date": "2026-12-26",
         "day": "Sat 26 Dec",
         "status": "As planned",
         "title": "Boxing Day Parkrun 2-1-2 + Gym B (12 km)",
-        "target": "3 km WU · 2 km @ T / 1 km easy / 2 km @ CV · 4 km CD + lighter posterior-chain Gym B"
+        "target": "08:00 crisp & calm (12.8 °C, 0% rain, G20 km/h) · 3 km WU · 2 km @ 4:01.5/km (T) / 1 km easy / 2 km @ 3:53.2/km (CV) · 4 km CD + lighter Gym B"
+      },
+      {
+        "date": "2026-12-27",
+        "day": "Sun 27 Dec",
+        "status": "As planned",
+        "title": "Easy Aerobic Run + Sauna (12 km)",
+        "target": "12 km easy @ {E} on trails or rolling roads (trimmed since Monday banked the 21 km long run) + 20–30 min sauna"
       }
     ]
   },
