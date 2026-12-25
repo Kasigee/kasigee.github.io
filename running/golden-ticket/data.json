@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 10:03 AEDT",
+  "updated_at": "2026-12-25 20:02 AEDT",
   "today": "2026-12-25",
   "current_week": 11,
   "total_weeks": 22,
@@ -177,15 +177,15 @@
   "current_call": {
     "date": "2026-12-25",
     "verdict": "Adjusted",
-    "headline": "Sim Day 1 nailed: 19:51 parkrun (3:43.7 EAP, 0% Z5) — Sat 13 km M/HM next",
-    "summary": "Friday delivered textbook pacing discipline on Option A Sim Day 1: 6.25 km total (1.26 km warm-up with 2 strides + Christmas parkrun 4.99 km in 19:51.0 [3:58.8/km watch → 3:43.7/km EAP v2.0 acclim, avg HR 162.5 / max 172, 69.2% Z3 / 22.0% Z4 / 0.0% Z5, 474 W], load 143.0) — 18.6 s faster raw than Sat 19 Dec at 1.5 bpm lower avg HR! Skipped the optional extra CV reps to keep legs primed for tomorrow's 24 h turnaround (Wk 11 now 44.70 / 70 km, 63.9%).",
+    "headline": "Sim Day 1 banked (19:51, 3:43.4 EAP, 0% Z5) + clean PM reload — dead-calm Sat 13k next",
+    "summary": "Friday delivered textbook pacing discipline on Option A Sim Day 1 plus a clean afternoon reload: 6.25 km total (1.26 km warm-up with 2 strides + Christmas parkrun 4.99 km in 19:51.0 [3:58.8/km watch → 3:43.4/km EAP v2.0 acclim, avg HR 162.5 / max 172, 69.2% Z3 / 22.0% Z4 / 0.0% Z5, 474 W], load 143.0) — 18.6 s faster raw than Sat 19 Dec at 1.5 bpm lower avg HR! Week 11 sits at 44.70 / 70 km (63.9%) heading into a glassy, dead-calm Boxing Day Sim Day 2 (13 km).",
     "next_three_days": [
       {
         "date": "2026-12-26",
         "day": "Sat 26 Dec",
         "status": "Adjusted",
         "title": "Mini GT Sim Day 2 (13 km, no Gym B)",
-        "target": "08:00 crisp & clear (14.5 °C, 0% rain, G21 km/h) · 1 km WU · 5 km @ 4:16.5/km (M/HM, HR ≤160–163) · 7–8 km easy tail @ 4:53.0–5:24.4/km (HR ≤148)"
+        "target": "08:00 dead calm (14.6 °C, 0% rain, 2 km/h wind) · 1 km WU · 5 km @ 4:15.7/km (M/HM, HR ≤160–163) · 7–8 km easy tail @ 4:52.0–5:23.2/km (HR ≤148)"
       },
       {
         "date": "2026-12-27",
@@ -209,8 +209,8 @@
       "date": "2026-12-25",
       "week": 11,
       "tag": "Sim Day 1",
-      "title": "Sim Day 1: controlled 19:51 Christmas parkrun (3:43.7 EAP, 0% Z5, max 172)",
-      "summary": "Option A Sim Day 1 hit the exact threshold control target: 6.25 km total (26:14 moving / 34:48 elapsed, +44/−45 m, 11.5 °C, DP 8.2 °C, 8.3 km/h WSW wind; 4:11.8/km watch → 3:57.9/km EAP v2.0 acclim, avg HR 154.9 / max 172, 0.0% Z5, 445 W, load 143.0, TE 3.4/1.6). A 1.26 km warm-up with 2 strides (207 m @ 3:09.4 & 234 m @ 3:14.2, HR 131/161) led into an 8.5 min pre-start pause and Christmas parkrun: 4,988 m in 19:51.0 (3:58.8/km watch [19:53.8/5 km] → 3:43.7/km EAP acclim [18:35.7 / 18:38.4 per 5 km, 18:09.8 SL], +69/−68 m, 75.3 s penalty: hills 38.3 s, altitude 34.6 s, wind 3.1 s, corners 0.4 s, heat 0.1 s, thin_air −1.2 s), avg HR 162.5 / max 172 (69.2% Z3 / 22.0% Z4 / 0.0% Z5), 177.3 spm, 474 W. Splits (watch / EAP / HR): km 1 3:48.0 / 3:37.0 (147/165) · km 2 3:58.9 / 3:46.7 (162/165) · km 3 4:18.6 / 3:43.5 (+30 m climb, 166/169) · km 4 3:53.0 / 3:45.3 (168/170) · km 5 3:55.4 / 3:47.8 (169/172) — 18.6 s faster raw than Sat 19 Dec's 20:09.6 while averaging 1.5 bpm lower HR and 13 bpm below Sat 12 Dec's peak. Optional extra CV reps were skipped cleanly after km 5 nudged Z4 to keep Saturday's turnaround sharp.",
+      "title": "Sim Day 1: controlled 19:51 Christmas parkrun (3:43.4 EAP, 0% Z5, max 172)",
+      "summary": "Option A Sim Day 1 hit the exact threshold control target, followed by a clean rest afternoon: 6.25 km total (26:14 moving / 34:48 elapsed, +44/−45 m, refreshed 11.5 °C, DP 8.2 °C, 10.5 km/h WSW wind; 4:11.8/km watch → 3:57.7/km EAP v2.0 acclim [3:52.2 SL; 88.2 s penalty], avg HR 154.9 / max 172, 0.0% Z5, 445 W, load 143.0, TE 3.4/1.6). A 1.26 km warm-up with 2 strides (207 m @ 3:09.4 & 234 m @ 3:14.2, HR 131/161) led into an 8.5 min pre-start pause and Christmas parkrun: 4,988 m in 19:51.0 (3:58.8/km watch [19:53.8/5 km] → 3:43.4/km EAP acclim [18:37.1 per 5 km, 18:08.6 SL], +69/−68 m, 76.6 s penalty: hills 38.3 s, altitude 34.6 s, wind 4.4 s, corners 0.4 s, heat 0.0 s, thin_air −1.2 s), avg HR 162.5 / max 172 (69.2% Z3 / 22.0% Z4 / 0.0% Z5), 177.3 spm, 474 W. Splits (watch / EAP / HR): km 1 3:48.0 / 3:37.0 (147/165) · km 2 3:58.9 / 3:46.7 (162/165) · km 3 4:18.6 / 3:43.5 (+30 m climb, 166/169) · km 4 3:53.0 / 3:45.3 (168/170) · km 5 3:55.4 / 3:47.8 (169/172) — 18.6 s faster raw than Sat 19 Dec's 20:09.6 while averaging 1.5 bpm lower HR and 13 bpm below Sat 12 Dec's peak. Optional extra CV reps were skipped cleanly after km 5 nudged Z4 to keep Saturday's turnaround sharp.",
       "metrics": [
         {
           "label": "Parkrun (4.99 km)",
@@ -218,7 +218,7 @@
         },
         {
           "label": "EAP v2.0 (5 km eq)",
-          "value": "3:43.7/km · 18:38.4 acclim"
+          "value": "3:43.4/km · 18:37.1 acclim"
         },
         {
           "label": "Parkrun HR / Zones",
@@ -233,7 +233,7 @@
           "value": "44.70 / 70 km (63.9%)"
         }
       ],
-      "adaptation": "Skipped the optional 1–2 × 1 km CV reps with km 5 touching Z4 — banking a controlled 24 h feast/reload into Saturday's 13 km Boxing Day Sim Day 2 (5 km @ 4:16.5/km M/HM + 7–8 km easy, no Gym B)."
+      "adaptation": "Skipped the optional 1–2 × 1 km CV reps with km 5 touching Z4 and banked a clean afternoon reload — heading into a glassy, dead-calm Saturday 13 km Boxing Day Sim Day 2 (5 km @ 4:15.7/km M/HM + 7–8 km easy, no Gym B)."
     },
     {
       "id": "2026-12-24-christmas-mini-golden-ticket-sim-option-a",
