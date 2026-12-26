@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 10:03 AEDT",
+  "updated_at": "2026-12-26 20:07 AEDT",
   "today": "2026-12-26",
   "current_week": 11,
   "total_weeks": 22,
@@ -177,8 +177,8 @@
   "current_call": {
     "date": "2026-12-26",
     "verdict": "As planned",
-    "headline": "Sim Day 2 done: 13.85 km (20:12.5 parkrun @ 159 bpm, 0% Z5) — Wk 11 hits 58.55 km",
-    "summary": "Saturday closed out the two-day Christmas–Boxing Day Mini Golden Ticket Sim with zero Z5 across both days: 13.85 km total (71:04 moving, 15.2 °C, 7.5 km/h wind; 5:08.0/km → 4:51.3/km EAP v2.0 acclim, avg HR 131.4 / max 175, 77.6% Z1–Z2 / 0.0% Z5, load 139.4) — combining a 4.65 km easy warm-up, a smooth 20:12.5 Boxing Day parkrun (4:02.7/km watch, 159.1 bpm avg — 3.4 bpm lower than Christmas Day!), and a 4.01 km easy tail (−2.34% negative decoupling). Week 11 stands at 58.55 / 70 km (83.6%, load 744.0) heading into Sunday's post-sim rest + sauna and Week 12's 50 km down week.",
+    "headline": "Sim Day 2 + 1.2k walk done (0% Z5) — Wk 11 hits 58.55 km; Sun rest + sauna",
+    "summary": "Saturday wrapped up the two-day Christmas–Boxing Day Mini Golden Ticket Sim with zero Z5 across both days and a clean afternoon rest (total day load 142.6): 13.85 km morning run (71:04 moving, refreshed 15.4 °C, 8.4 km/h wind; 5:08.0/km → 4:51.6/km EAP v2.0 acclim, avg HR 131.4 / max 175, 77.6% Z1–Z2 / 0.0% Z5, load 139.4) including a smooth 20:12.5 Boxing Day parkrun (159.1 bpm avg — 3.4 bpm lower than Christmas Day!) and 4.01 km easy tail (−2.34% decoupling), plus a gentle 1.22 km cooldown walk (93 bpm, 100% Z1, load 3.1). Week 11 stands at 58.55 / 70 km (83.6%) heading into Sunday's rest + sauna.",
     "next_three_days": [
       {
         "date": "2026-12-27",
@@ -192,7 +192,7 @@
         "day": "Mon 28 Dec",
         "status": "As planned",
         "title": "Week 12 Easy + Strides (6 km)",
-        "target": "Early start (06:00–07:00: 13.2–16.6 °C, 0% rain, E 4:52.3–5:24.1/km) + 4 × 20 s relaxed strides"
+        "target": "Go early (06:00–07:00: 12.0–14.6 °C, 0% rain, E 4:51.4–5:22.6/km) + 4 × 20 s strides (warms to 27.7 °C PM)"
       },
       {
         "date": "2026-12-29",
@@ -210,11 +210,11 @@
       "week": 11,
       "tag": "Sim Day 2",
       "title": "Sim Day 2: 13.85 km w/ 20:12.5 parkrun @ 159 bpm (−3.4 bpm vs Fri, 0% Z5)",
-      "summary": "Saturday wrapped up the 24-hour Christmas–Boxing Day Mini Golden Ticket Sim (20.10 km across both days, 0.0% Z5 throughout, Gym B skipped): 13.85 km total in 71:04 moving (1:49:31 elapsed, +90/−121 m, 15.2 °C, DP 11.4 °C, 7.5 km/h NE wind), averaging 5:08.0/km watch → 4:51.3/km EAP v2.0 acclim (4:44.6 SL; 230.6 s penalty), avg HR 131.4 / max 175 (43.9% Z1 / 33.7% Z2 / 17.8% Z3 / 4.6% Z4 / 0.0% Z5), 168.7 spm, 359 W, load 139.4, TE 3.5/0.1. Breakdown: 4.65 km easy warm-up (5:32.9 → 5:18.8 EAP, HR 113.9/129, 93.0% Z1) → Boxing Day parkrun (4,996 m lap in 20:12.5 @ 4:02.7/km, HR 159/175, 469 W; stream 5,029 m / 20:24.0, 4:03.4 → 3:47.3 EAP acclim [18:56.5/5 km, 3:42.0 SL], +58/−56 m, 81.0 s penalty: hills 36.6 s, altitude 35.5 s, heat 6.8 s, wind 2.9 s, corners 0.4 s, thin_air −1.2 s; HR 159.1/175, 63.0% Z3 / 16.3% Z4 / 0.0% Z5; splits: 4:05.7/3:52.0 [141] · 4:03.1/3:49.8 [157] · 4:17.3/3:41.9 [+28 m, 163] · 3:53.0/3:45.8 [166] · 3:55.8/3:47.0 [169/175]) → social break → 4.01 km easy tail (5:57.5 → 5:39.1 EAP, HR 127.0/141, 100% Z1–Z2, −0.8 bpm / −2.34% negative decoupling on tired legs). Although slightly brisker than the 4:16/km M/HM target, averaging 3.4 bpm lower HR than Christmas Day's 19:51 with zero Z5 showed strong back-to-back aerobic control.",
+      "summary": "Saturday wrapped up the 24-hour Christmas–Boxing Day Mini Golden Ticket Sim (20.10 km across both days, 0.0% Z5 throughout, Gym B skipped, total day load 142.6): 13.85 km total in 71:04 moving (1:49:31 elapsed, +90/−121 m, refreshed 15.4 °C, DP 11.0 °C, 8.4 km/h NNE wind), averaging 5:08.0/km watch → 4:51.6/km EAP v2.0 acclim (4:44.8 SL; 227.2 s penalty), avg HR 131.4 / max 175 (43.9% Z1 / 33.7% Z2 / 17.8% Z3 / 4.6% Z4 / 0.0% Z5), 168.7 spm, 359 W, load 139.4, TE 3.5/0.1. Breakdown: 4.65 km easy warm-up (5:32.9 → 5:18.8 EAP, HR 113.9/129, 93.0% Z1) → Boxing Day parkrun (4,996 m lap in 20:12.5 @ 4:02.7/km, HR 159/175, 469 W; stream 5,029 m / 20:24.0, refreshed 4:03.4 → 3:47.3 EAP acclim [18:56.3/5 km, 3:42.0 SL], +58/−56 m, 81.2 s penalty, HR 159.1/175, 63.0% Z3 / 16.3% Z4 / 0.0% Z5; splits: 4:05.7/3:52.0 [141] · 4:03.1/3:49.8 [157] · 4:17.3/3:41.9 [+28 m, 163] · 3:53.0/3:45.8 [166] · 3:55.8/3:47.0 [169/175]) → social break → 4.01 km easy tail (refreshed 5:57.5 → 5:40.2 EAP [5:32.3 SL], HR 127.0/141, 100% Z1–Z2, −0.8 bpm / −2.34% negative decoupling on tired legs), followed by a gentle 1.22 km cooldown walk (15:40 moving, 93 bpm, 100% Z1, load 3.1). Although slightly brisker than the 4:16/km M/HM target, averaging 3.4 bpm lower HR than Christmas Day's 19:51 with zero Z5 showed strong back-to-back aerobic control.",
       "metrics": [
         {
           "label": "Total Distance",
-          "value": "13.85 km (71:04 moving)"
+          "value": "13.85 km (+1.22 km walk)"
         },
         {
           "label": "Parkrun (L02)",
@@ -230,10 +230,10 @@
         },
         {
           "label": "Day Load / Week 11",
-          "value": "Load 139.4 · 58.55 / 70 km"
+          "value": "Load 142.6 · 58.55 / 70 km"
         }
       ],
-      "adaptation": "24-hour holiday turnaround complete (20.10 km, 0% Z5, Gym B skipped) — Sunday moves to full rest + sauna ahead of Week 12's 50 km down week and Tuesday's 6 × 800 m VO2 track session."
+      "adaptation": "24-hour holiday turnaround complete (20.10 km, 0% Z5, Gym B skipped, clean PM rest) — Sunday moves to full rest + sauna ahead of Week 12's 50 km down week and Tuesday's 6 × 800 m VO2 track session."
     },
     {
       "id": "2026-12-25-christmas-parkrun-sim-day-1-1951",
