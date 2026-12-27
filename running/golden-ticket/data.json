@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-26 20:07 AEDT",
-  "today": "2026-12-26",
+  "updated_at": "2026-12-27 20:02 AEDT",
+  "today": "2026-12-27",
   "current_week": 11,
   "total_weeks": 22,
-  "days_to_golden_ticket": 77,
+  "days_to_golden_ticket": 76,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -133,7 +133,7 @@
     "current_week_actual_km": 58.55,
     "current_week_planned_km": 70,
     "rolling_7d_km": 58.6,
-    "rolling_28d_avg_km": 43.2
+    "rolling_28d_avg_km": 42.0
   },
   "checkpoints": [
     {
@@ -175,31 +175,31 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "verdict": "As planned",
-    "headline": "Sim Day 2 + 1.2k walk done (0% Z5) — Wk 11 hits 58.55 km; Sun rest + sauna",
-    "summary": "Saturday wrapped up the two-day Christmas–Boxing Day Mini Golden Ticket Sim with zero Z5 across both days and a clean afternoon rest (total day load 142.6): 13.85 km morning run (71:04 moving, refreshed 15.4 °C, 8.4 km/h wind; 5:08.0/km → 4:51.6/km EAP v2.0 acclim, avg HR 131.4 / max 175, 77.6% Z1–Z2 / 0.0% Z5, load 139.4) including a smooth 20:12.5 Boxing Day parkrun (159.1 bpm avg — 3.4 bpm lower than Christmas Day!) and 4.01 km easy tail (−2.34% decoupling), plus a gentle 1.22 km cooldown walk (93 bpm, 100% Z1, load 3.1). Week 11 stands at 58.55 / 70 km (83.6%) heading into Sunday's rest + sauna.",
+    "headline": "Week 11 closed cleanly at 58.55 / 70 km — Week 12 (50 km down week) starts Mon 6 km easy",
+    "summary": "Sunday closed Week 11 with a clean full running rest day (0 km) to absorb the two-day Christmas–Boxing Day Mini Golden Ticket Sim (20.10 km across both days, 0.0% Z5). Week 11 finished at 58.55 / 70 km (83.6%, 7 runs, run load 734.9 / all-activity load 747.2), with the 4-week rolling average at 41.99 km/wk run-only (43.66 km/wk incl. multi-sport) and the block total at 404.35 km across 58 runs. Focus shifts to Week 12's 50 km down week, opening Monday morning with an easy 6 km shakeout + 4 × 20 s strides ahead of Tuesday's oval track VO2 6 × 800 m session.",
     "next_three_days": [
-      {
-        "date": "2026-12-27",
-        "day": "Sun 27 Dec",
-        "status": "Adjusted",
-        "title": "Post-Sim Rest + Sauna",
-        "target": "Full running rest + 20–30 min sauna (500–750 ml + sodium) before Week 12's 50 km down week"
-      },
       {
         "date": "2026-12-28",
         "day": "Mon 28 Dec",
         "status": "As planned",
         "title": "Week 12 Easy + Strides (6 km)",
-        "target": "Go early (06:00–07:00: 12.0–14.6 °C, 0% rain, E 4:51.4–5:22.6/km) + 4 × 20 s strides (warms to 27.7 °C PM)"
+        "target": "Run early (06:00: 13.8 °C, E 4:52.5–5:22.5/km · 07:00: 16.9 °C, E 4:54.1–5:24.3/km, 0% rain) + 4 × 20 s strides; warms to 26.8 °C PM"
       },
       {
         "date": "2026-12-29",
         "day": "Tue 29 Dec",
         "status": "As planned",
         "title": "Track: VO2 800s + Gym A (10 km)",
-        "target": "2.5 km WU · 6 × 800 m @ {I} (400 m jog) · 2 km CD + PM Gym A"
+        "target": "2.5 km WU · 6 × 800 m @ I (06:00: 3:42.1/km · 07:00: 3:43.5/km, 400 m jog) · 2 km CD + PM Gym A (78% rain @ 17:00)"
+      },
+      {
+        "date": "2026-12-30",
+        "day": "Wed 30 Dec",
+        "status": "As planned",
+        "title": "Wednesday Social + Sauna (7 km)",
+        "target": "6:00 am 7 km easy (19.2 °C, DP 16.7 °C, gust 31.7 km/h, E 4:57.8–5:28.4/km) + 20–30 min sauna"
       }
     ]
   },
