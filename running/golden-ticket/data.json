@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-27 20:02 AEDT",
-  "today": "2026-12-27",
-  "current_week": 11,
+  "updated_at": "2026-12-28 20:02 AEDT",
+  "today": "2026-12-28",
+  "current_week": 12,
   "total_weeks": 22,
-  "days_to_golden_ticket": 76,
+  "days_to_golden_ticket": 75,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 404.4,
-    "block_runs": 58,
-    "current_week_actual_km": 58.55,
-    "current_week_planned_km": 70,
-    "rolling_7d_km": 58.6,
-    "rolling_28d_avg_km": 42.0
+    "block_km": 411.2,
+    "block_runs": 59,
+    "current_week_actual_km": 6.84,
+    "current_week_planned_km": 50,
+    "rolling_7d_km": 44.3,
+    "rolling_28d_avg_km": 43.7
   },
   "checkpoints": [
     {
@@ -175,35 +175,70 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "verdict": "As planned",
-    "headline": "Week 11 closed cleanly at 58.55 / 70 km — Week 12 (50 km down week) starts Mon 6 km easy",
-    "summary": "Sunday closed Week 11 with a clean full running rest day (0 km) to absorb the two-day Christmas–Boxing Day Mini Golden Ticket Sim (20.10 km across both days, 0.0% Z5). Week 11 finished at 58.55 / 70 km (83.6%, 7 runs, run load 734.9 / all-activity load 747.2), with the 4-week rolling average at 41.99 km/wk run-only (43.66 km/wk incl. multi-sport) and the block total at 404.35 km across 58 runs. Focus shifts to Week 12's 50 km down week, opening Monday morning with an easy 6 km shakeout + 4 × 20 s strides ahead of Tuesday's oval track VO2 6 × 800 m session.",
+    "headline": "Week 12 opens with 6.84 km hilly + 4 crisp strides (4:33.2 EAP, 93.8% Z1–Z2)",
+    "summary": "Monday evening kicked off Week 12's 50 km down week with a humid, hilly 6.84 km run and 4 progressive strides (18:45 start, 25.0 °C, DP 17.1 °C, +86/−89 m; 5:03.1/km watch → 4:33.2/km EAP v2.0 acclim, avg HR 141.1 / max 162, 93.8% Z1–Z2, 0.0% Z4–Z5, load 108.1). Week 12 starts at 6.84 / 50 km (13.7%), pushing the 4-week rolling average to 43.70 km/wk run-only (45.37 km/wk incl. multi-sport) and block total to 411.19 km across 59 runs. Tuesday moves to the oval track for 6 × 800 m @ I + PM Gym A.",
     "next_three_days": [
-      {
-        "date": "2026-12-28",
-        "day": "Mon 28 Dec",
-        "status": "As planned",
-        "title": "Week 12 Easy + Strides (6 km)",
-        "target": "Run early (06:00: 13.8 °C, E 4:52.5–5:22.5/km · 07:00: 16.9 °C, E 4:54.1–5:24.3/km, 0% rain) + 4 × 20 s strides; warms to 26.8 °C PM"
-      },
       {
         "date": "2026-12-29",
         "day": "Tue 29 Dec",
         "status": "As planned",
         "title": "Track: VO2 800s + Gym A (10 km)",
-        "target": "2.5 km WU · 6 × 800 m @ I (06:00: 3:42.1/km · 07:00: 3:43.5/km, 400 m jog) · 2 km CD + PM Gym A (78% rain @ 17:00)"
+        "target": "2.5 km WU · 6 × 800 m @ I (06:00: 3:42.2/km · 07:00: 3:43.5/km, 400 m jog) · 2 km CD + PM Gym A (75% rain @ 17:00)"
       },
       {
         "date": "2026-12-30",
         "day": "Wed 30 Dec",
         "status": "As planned",
         "title": "Wednesday Social + Sauna (7 km)",
-        "target": "6:00 am 7 km easy (19.2 °C, DP 16.7 °C, gust 31.7 km/h, E 4:57.8–5:28.4/km) + 20–30 min sauna"
+        "target": "6:00 am 7 km easy (19.5 °C, DP 17.1 °C, gust 33.1 km/h, E 4:58.1–5:28.8/km) + 20–30 min sauna"
+      },
+      {
+        "date": "2026-12-31",
+        "day": "Thu 31 Dec",
+        "status": "As planned",
+        "title": "Thursday Social + HIIT (7 km)",
+        "target": "12:30 pm 7 km easy (hot/windy 29.4–30.0 °C, G44–45 — early AM or treadmill alt) + controlled PM HIIT (HR ≤155–160)"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-28-week-12-easy-strides-684km",
+      "date": "2026-12-28",
+      "week": 12,
+      "tag": "Easy + Strides",
+      "title": "6.84 km hilly + 4 progressive strides @ 25 °C (4:33.2 EAP, 93.8% Z1–Z2)",
+      "summary": "Week 12's 50 km down week opened Monday evening with a humid, hilly 6.84 km aerobic run finished with four sharp progressive strides (18:45 start, 34:32 moving / 34:34 elapsed, +86/−89 m, 0 pauses, 25.0 °C, DP 17.1 °C, 3.6 km/h wind): 5:03.1/km watch → 4:33.2/km EAP v2.0 acclim (204.4 s environmental penalty: hills 88.7 s, altitude 59.3 s, heat 57.5 s, wind 0.4 s, corners 0.2 s, thin_air −1.7 s), avg HR 141.1 / max 162 (11.4% Z1, 82.4% Z2, 6.2% Z3, 0.0% Z4–Z5), 168.4 spm, 381 W, 525 kcal, load 108.1, TE 3.1/1.0. Main block (5.89 km in 30:00.3): 5:05.7/km watch, avg HR 139 / max 153 despite a +57 m km 3 climb (6:03.1 watch → 4:19.6 EAP). Strides progressed cleanly on ~60 s recoveries: 96 m @ 3:29.4/km (151/155) · 102 m @ 3:28.2/km (145/149) · 125 m @ 3:10.5/km (144/153) · 113 m @ 2:59.7/km (148/154). Negative decoupling of −5.02% (−5.26% excl. 2 min) across the run.",
+      "metrics": [
+        {
+          "label": "Distance",
+          "value": "6.84 km (34:32 moving)"
+        },
+        {
+          "label": "Watch → EAP v2.0",
+          "value": "5:03.1 → 4:33.2/km acclim"
+        },
+        {
+          "label": "Main Block (5.89 km)",
+          "value": "5:05.7/km · HR 139/153"
+        },
+        {
+          "label": "4 × Strides",
+          "value": "3:29 → 3:28 → 3:11 → 3:00/km"
+        },
+        {
+          "label": "Zones / Load",
+          "value": "93.8% Z1–Z2 · Load 108.1"
+        },
+        {
+          "label": "Week 12 Progress",
+          "value": "6.84 / 50 km (13.7%)"
+        }
+      ],
+      "adaptation": "Down week off to a crisp start with zero Z4–Z5 — moving straight into Tuesday morning's oval track VO2 session (6 × 800 m @ I, 400 m jog) and afternoon Gym A."
+    },
     {
       "id": "2026-12-26-boxing-day-sim-day-2-1385km",
       "date": "2026-12-26",
@@ -2762,7 +2797,7 @@
       "phase": "dev",
       "planned_km": 50,
       "optional_km": 5,
-      "actual_km": 0,
+      "actual_km": 6.84,
       "down": true,
       "mark": null,
       "days": [
@@ -2775,8 +2810,17 @@
           "optional_km": 0,
           "detail": "6 km easy @ {E} + 4 × 20 s strides.",
           "extras": [],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 6.84,
+          "actual_runs": [
+            {
+              "km": 6.84,
+              "duration_min": 34.5,
+              "pace": "5:03/km",
+              "avg_hr": 141,
+              "elev_m": 86,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-29",
