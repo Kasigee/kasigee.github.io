@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-28 20:02 AEDT",
-  "today": "2026-12-28",
+  "updated_at": "2026-12-29 20:03 AEDT",
+  "today": "2026-12-29",
   "current_week": 12,
   "total_weeks": 22,
-  "days_to_golden_ticket": 75,
+  "days_to_golden_ticket": 74,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 411.2,
-    "block_runs": 59,
-    "current_week_actual_km": 6.84,
+    "block_km": 423.2,
+    "block_runs": 60,
+    "current_week_actual_km": 18.86,
     "current_week_planned_km": 50,
-    "rolling_7d_km": 44.3,
-    "rolling_28d_avg_km": 43.7
+    "rolling_7d_km": 45.0,
+    "rolling_28d_avg_km": 45.9
   },
   "checkpoints": [
     {
@@ -175,35 +175,70 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "verdict": "As planned",
-    "headline": "Week 12 opens with 6.84 km hilly + 4 crisp strides (4:33.2 EAP, 93.8% Z1–Z2)",
-    "summary": "Monday evening kicked off Week 12's 50 km down week with a humid, hilly 6.84 km run and 4 progressive strides (18:45 start, 25.0 °C, DP 17.1 °C, +86/−89 m; 5:03.1/km watch → 4:33.2/km EAP v2.0 acclim, avg HR 141.1 / max 162, 93.8% Z1–Z2, 0.0% Z4–Z5, load 108.1). Week 12 starts at 6.84 / 50 km (13.7%), pushing the 4-week rolling average to 43.70 km/wk run-only (45.37 km/wk incl. multi-sport) and block total to 411.19 km across 59 runs. Tuesday moves to the oval track for 6 × 800 m @ I + PM Gym A.",
+    "headline": "12.02 km VO2 6 × 800 m smoked in 24.5 °C (3:33.9/km avg, 0% Z5, load 246.8)",
+    "summary": "Tuesday evening delivered a standout Week 12 VO2 session in humid 24.5 °C / DP 18.3 °C conditions (18:49 start, 12.02 km, 62:33 moving, 5:11.9/km → 4:51.7/km EAP v2.0 acclim, avg HR 143.0 / max 174, 0.0% Z5, load 246.8, TE 3.5/3.2). All six 800 m reps beat the 3:45.3/km {I} target (mean 3:33.9/km watch; 2:49.0–2:57.0, 3:12.4–3:22.2/km EAP) with sharp 37–42 bpm drops on each 400 m jog recovery. Week 12 moves to 18.86 / 50 km (37.7%), 4-week rolling avg to 45.86 km/wk run-only (47.53 km/wk incl. multi-sport), and block total to 423.21 km across 60 runs.",
     "next_three_days": [
-      {
-        "date": "2026-12-29",
-        "day": "Tue 29 Dec",
-        "status": "As planned",
-        "title": "Track: VO2 800s + Gym A (10 km)",
-        "target": "2.5 km WU · 6 × 800 m @ I (06:00: 3:42.2/km · 07:00: 3:43.5/km, 400 m jog) · 2 km CD + PM Gym A (75% rain @ 17:00)"
-      },
       {
         "date": "2026-12-30",
         "day": "Wed 30 Dec",
-        "status": "As planned",
+        "status": "Adjusted",
         "title": "Wednesday Social + Sauna (7 km)",
-        "target": "6:00 am 7 km easy (19.5 °C, DP 17.1 °C, gust 33.1 km/h, E 4:58.1–5:28.8/km) + 20–30 min sauna"
+        "target": "6:00 am 7 km strictly easy (HR ≤140, skip optional +5 km; 20.5 °C, G34.9, E 4:58.3–5:29.0/km) + 20–30 min sauna"
       },
       {
         "date": "2026-12-31",
         "day": "Thu 31 Dec",
         "status": "As planned",
         "title": "Thursday Social + HIIT (7 km)",
-        "target": "12:30 pm 7 km easy (hot/windy 29.4–30.0 °C, G44–45 — early AM or treadmill alt) + controlled PM HIIT (HR ≤155–160)"
+        "target": "12:30 pm 7 km easy (gusty/warm 26.1–27.6 °C, G38.5–51.1 — early AM 06:00 or treadmill alt) + controlled PM HIIT (HR ≤155–160)"
+      },
+      {
+        "date": "2027-01-01",
+        "day": "Fri 1 Jan",
+        "status": "As planned",
+        "title": "New Year's Day Rest",
+        "target": "Full running rest (optional 20–30 min easy swim; cool 15.5 °C @ 07:00, 0–11% rain)"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-29-track-vo2-6x800m-1202km",
+      "date": "2026-12-29",
+      "week": 12,
+      "tag": "VO2 Track",
+      "title": "12.02 km VO2 6 × 800 m @ 3:33.9/km avg in 24.5 °C (3:12–3:22 EAP, 0% Z5)",
+      "summary": "Tuesday evening packed Week 12's centerpiece VO2max session into muggy 24.5 °C / DP 18.3 °C conditions (18:49 start, 12.02 km in 62:33 moving / 66:24 elapsed, +27/−24 m, 3 brief pauses of 58/68/83 s, 5.2 km/h wind): 5:11.9/km watch → 4:51.7/km EAP v2.0 acclim (243.1 s environmental penalty: heat 112.2 s, altitude 106.8 s, hills 22.2 s, wind 4.3 s, corners 0.7 s, thin_air −3.1 s), avg HR 143.0 / max 174 (6.4% Z1, 64.2% Z2, 17.1% Z3, 12.2% Z4, 0.0% Z5), 169.5 spm, 361 W, 889 kcal, load 246.8, TE 3.5/3.2. After a 3.00 km warm-up with 2 strides (104 m @ 3:00.0 & 129 m @ 3:00.2), all six 800 m reps beat the 3:45.3/km {I} target (mean 3:33.9/km watch; rep / watch pace / EAP / HR / 400 m jog HR drop): R1 2:49.0 (3:30.5 → 3:12.4 EAP, 158/165, −37 bpm) · R2 2:49.8 (3:32.1 → 3:12.5, 159/168, −42) · R3 2:50.8 (3:31.4 → 3:17.1, 161/172, −41) · R4 2:49.8 (3:31.6 → 3:18.3, 164/174, −40) · R5 2:52.8 (3:36.6 → 3:18.9, 165/173, −39) · R6 2:57.0 (3:40.9 → 3:22.2, 164/173), followed by a 2.04 km cool-down (173 → 122 bpm, −51 bpm). R1–R4 opened briskly at R/3K speed (~11–14 s/km quick) with only a slight +8 s fade on R6 and zero Z5.",
+      "metrics": [
+        {
+          "label": "Total Distance",
+          "value": "12.02 km (62:33 moving)"
+        },
+        {
+          "label": "6 × 800 m Watch",
+          "value": "2:49.0–2:57.0 (3:33.9/km avg)"
+        },
+        {
+          "label": "EAP v2.0 Reps",
+          "value": "3:12.4–3:22.2/km acclim"
+        },
+        {
+          "label": "HR / Jog Recovery",
+          "value": "Max 174 (0% Z5) · −37 to −42 bpm"
+        },
+        {
+          "label": "Session Load / TE",
+          "value": "Load 246.8 · TE 3.5/3.2"
+        },
+        {
+          "label": "Week 12 Progress",
+          "value": "18.86 / 50 km (37.7%)"
+        }
+      ],
+      "adaptation": "Fast late-evening VO2 stimulus banked cleanly (zero Z5) — Wednesday's 6:00 am social shifts strictly easy (7 km, HR ≤140, skip optional +5 km) plus 20–30 min sauna."
+    },
     {
       "id": "2026-12-28-week-12-easy-strides-684km",
       "date": "2026-12-28",
@@ -2797,7 +2832,7 @@
       "phase": "dev",
       "planned_km": 50,
       "optional_km": 5,
-      "actual_km": 6.84,
+      "actual_km": 18.86,
       "down": true,
       "mark": null,
       "days": [
@@ -2836,8 +2871,17 @@
               "text": "Gym A (PM): heavy lower-body strength (trap-bar deadlift / squat 4 × 5, Bulgarian split squat, single-leg RDL, bent-knee calf raise)."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 12.02,
+          "actual_runs": [
+            {
+              "km": 12.02,
+              "duration_min": 62.5,
+              "pace": "5:12/km",
+              "avg_hr": 143,
+              "elev_m": 27,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-30",
