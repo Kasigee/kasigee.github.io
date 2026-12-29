@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-29 20:03 AEDT",
-  "today": "2026-12-29",
+  "updated_at": "2026-12-30 10:03 AEDT",
+  "today": "2026-12-30",
   "current_week": 12,
   "total_weeks": 22,
-  "days_to_golden_ticket": 74,
+  "days_to_golden_ticket": 73,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 423.2,
-    "block_runs": 60,
-    "current_week_actual_km": 18.86,
+    "block_km": 430.3,
+    "block_runs": 61,
+    "current_week_actual_km": 25.88,
     "current_week_planned_km": 50,
-    "rolling_7d_km": 45.0,
-    "rolling_28d_avg_km": 45.9
+    "rolling_7d_km": 46.0,
+    "rolling_28d_avg_km": 45.6
   },
   "checkpoints": [
     {
@@ -175,35 +175,70 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "verdict": "As planned",
-    "headline": "12.02 km VO2 6 × 800 m smoked in 24.5 °C (3:33.9/km avg, 0% Z5, load 246.8)",
-    "summary": "Tuesday evening delivered a standout Week 12 VO2 session in humid 24.5 °C / DP 18.3 °C conditions (18:49 start, 12.02 km, 62:33 moving, 5:11.9/km → 4:51.7/km EAP v2.0 acclim, avg HR 143.0 / max 174, 0.0% Z5, load 246.8, TE 3.5/3.2). All six 800 m reps beat the 3:45.3/km {I} target (mean 3:33.9/km watch; 2:49.0–2:57.0, 3:12.4–3:22.2/km EAP) with sharp 37–42 bpm drops on each 400 m jog recovery. Week 12 moves to 18.86 / 50 km (37.7%), 4-week rolling avg to 45.86 km/wk run-only (47.53 km/wk incl. multi-sport), and block total to 423.21 km across 60 runs.",
+    "headline": "7.02 km flush @ 123 bpm (0% Z3+) + 49m Gym A — Week 12 passes halfway (25.88 km)",
+    "summary": "Wednesday morning absorbed Tuesday evening's 6 × 800 m VO2 session with textbook control: 7.02 km windy morning run (06:04 start, 20.7 °C, 23.5 km/h wind; 5:17.6/km → 4:47.5/km EAP v2.0 acclim, avg HR 123.0 / max 141, 45.7% Z1 / 54.3% Z2 / 0.0% Z3–Z5, −4.40% decoupling, load 49.7) followed by a low-HR 49 min Gym A catch-up (16 sets / 209 reps, HR 92/130, load 6.8; combined load 56.5). Week 12 passes halfway at 25.88 / 50 km (51.8%), 4-week rolling avg stands at 45.58 km/wk run-only (47.25 km/wk incl. multi-sport), and block total reaches 430.23 km across 61 runs.",
     "next_three_days": [
-      {
-        "date": "2026-12-30",
-        "day": "Wed 30 Dec",
-        "status": "Adjusted",
-        "title": "Wednesday Social + Sauna (7 km)",
-        "target": "6:00 am 7 km strictly easy (HR ≤140, skip optional +5 km; 20.5 °C, G34.9, E 4:58.3–5:29.0/km) + 20–30 min sauna"
-      },
       {
         "date": "2026-12-31",
         "day": "Thu 31 Dec",
         "status": "As planned",
         "title": "Thursday Social + HIIT (7 km)",
-        "target": "12:30 pm 7 km easy (gusty/warm 26.1–27.6 °C, G38.5–51.1 — early AM 06:00 or treadmill alt) + controlled PM HIIT (HR ≤155–160)"
+        "target": "7 km easy (early AM 06:00–07:00 calm: 19.9–21.1 °C, E 4:57.3–5:28.9/km; midday gusty 53–59 km/h) + controlled PM HIIT (HR ≤155–160)"
       },
       {
         "date": "2027-01-01",
         "day": "Fri 1 Jan",
         "status": "As planned",
         "title": "New Year's Day Rest",
-        "target": "Full running rest (optional 20–30 min easy swim; cool 15.5 °C @ 07:00, 0–11% rain)"
+        "target": "Full running rest (optional 20–30 min easy swim; crisp 14.4 °C @ 07:00, 0% rain)"
+      },
+      {
+        "date": "2027-01-02",
+        "day": "Sat 2 Jan",
+        "status": "As planned",
+        "title": "Steady Parkrun + Light Gym B (7 km)",
+        "target": "Crisp 12.0 °C @ 07:00 (0% rain) · relaxed parkrun w/ last km @ T 4:01.4/km + lighter Gym B (2 sets, 3 RIR)"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-30-recovery-social-7km-gym-a",
+      "date": "2026-12-30",
+      "week": 12,
+      "tag": "Recovery + Gym",
+      "title": "7.02 km recovery run @ 123 bpm (4:47.5 EAP, 0% Z3+) + 49m Gym A catch-up",
+      "summary": "Less than 11 hours after Tuesday evening's 12.02 km VO2 6 × 800 m session, Wednesday morning delivered a textbook easy absorb double with zero extra volume (combined load 56.5): 7.02 km in 37:09 moving (42:19 elapsed with three brief stops of 48/54/198 s, +77/−80 m, 20.7 °C, DP 17.0 °C, 23.5 km/h NW wind), averaging 5:17.6/km watch → 4:47.5/km EAP v2.0 acclim (211.5 s environmental penalty: hills 77.5 s, altitude 64.1 s, heat 46.0 s, wind 25.3 s, corners 0.1 s, thin_air −1.5 s). Heart rate never touched Z3: 123.0 bpm avg / 141 max (45.7% Z1, 54.3% Z2, 0.0% Z3–Z5), 175.5 spm, 363 W, load 49.7, TE 2.4/0.0, negative decoupling −4.40% (−7.18% excl. 2 min). Km splits (watch / EAP / HR): 5:24.9 / 4:58.5 (113) · 5:17.2 / 5:00.3 (121) · 5:31.3 / 4:53.1 (121) · 5:43.4 / 4:30.6 (+36 m, 128/141) · 4:47.0 / 4:45.1 (124) · 4:55.5 / 4:44.4 (128) · 5:22.2 / 4:38.3 (128). At 08:20, a controlled 49 min Gym A strength catch-up wrapped 16 sets / 209 reps at just 92 bpm avg / 130 max (load 6.8, TE 0.5/0.0).",
+      "metrics": [
+        {
+          "label": "Morning Run",
+          "value": "7.02 km (37:09 moving)"
+        },
+        {
+          "label": "Watch → EAP v2.0",
+          "value": "5:17.6 → 4:47.5/km acclim"
+        },
+        {
+          "label": "Avg / Max HR",
+          "value": "123 / 141 bpm (0% Z3+)"
+        },
+        {
+          "label": "Decoupling",
+          "value": "−4.40% (−7.18% excl. 2m)"
+        },
+        {
+          "label": "Gym A Catch-Up",
+          "value": "49 m · 16 sets / 209 reps"
+        },
+        {
+          "label": "Week 12 Progress",
+          "value": "25.88 / 50 km (51.8%)"
+        }
+      ],
+      "adaptation": "Skipped optional extra km and paired a 123 bpm flush with low-HR Gym A (combined load 56.5), keeping Week 12's 50 km down week cleanly past halfway ahead of Thursday's 7 km easy + controlled HIIT."
+    },
     {
       "id": "2026-12-29-track-vo2-6x800m-1202km",
       "date": "2026-12-29",
@@ -2832,7 +2867,7 @@
       "phase": "dev",
       "planned_km": 50,
       "optional_km": 5,
-      "actual_km": 18.86,
+      "actual_km": 25.88,
       "down": true,
       "mark": null,
       "days": [
@@ -2897,8 +2932,17 @@
               "text": "Sauna 20–30 min after the run (can split 2 × 12–15 min with a cool break). Rehydrate ~500–750 ml with sodium."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 7.02,
+          "actual_runs": [
+            {
+              "km": 7.02,
+              "duration_min": 37.1,
+              "pace": "5:18/km",
+              "avg_hr": 123,
+              "elev_m": 77,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2026-12-31",
