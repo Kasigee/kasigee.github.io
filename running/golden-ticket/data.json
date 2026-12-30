@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 10:02 AEDT",
+  "updated_at": "2026-12-31 10:14 AEDT",
   "today": "2026-12-31",
   "current_week": 12,
   "total_weeks": 22,
@@ -178,28 +178,28 @@
     "date": "2026-12-31",
     "verdict": "Adjusted",
     "headline": "7.07 km w/ 10 progressive pickups to 2:38.6/km done early — Week 12 hits 32.95 / 50 km",
-    "summary": "Thursday's 7 km run shifted to 06:06 ahead of midday gusts and rain, turning into a crisp 10-rep progressive pickups/strides ladder (7.07 km, 39:25 moving, 21.6 °C / DP 13.8 °C / 18.6 km/h wind; 5:34.2/km → 5:14.4/km EAP v2.0 acclim, avg HR 124 / max 165, 96.8% Z1–Z2 / 3.3% Z3 / 0.0% Z4–Z5, load 101.8, TE 2.6/2.3) topping out at 189 m @ 2:38.6/km (604 W). Week 12 climbs to 32.95 / 50 km (65.9%), 4-week rolling avg stands at 47.35 km/wk run-only, and block total hits 437.30 km across 62 runs. Running is done for Thursday with PM HIIT scaled back to optional easy mobility ahead of Saturday's steady parkrun.",
+    "summary": "Thursday's 7 km run shifted to 06:06 ahead of midday gusts and rain, turning into a crisp 10-rep progressive pickups/strides ladder (7.07 km, 39:25 moving, 21.6 °C / DP 13.8 °C / 18.6 km/h wind; 5:34.2/km → 5:14.4/km EAP v2.0 acclim, avg HR 124 / max 165, 96.8% Z1–Z2 / 3.3% Z3 / 0.0% Z4–Z5, load 101.8, TE 2.6/2.3) topping out at 189 m @ 2:38.6/km (604 W). Week 12 climbs to 32.95 / 50 km (65.9%), 4-week rolling avg stands at 47.35 km/wk run-only, and block total hits 437.30 km across 62 runs. PM HIIT is skipped Thursday and Week 12 is adjusted to fit back-to-back NYD + Saturday parkruns inside the 50 km down-week budget (Sun trimmed 13 → 8 km or optional rest) ahead of Week 13.",
     "next_three_days": [
       {
         "date": "2027-01-01",
         "day": "Fri 1 Jan",
-        "status": "As planned",
-        "title": "New Year's Day Rest",
-        "target": "Full running rest (optional 20–30 min easy swim; crisp 12.8–14.8 °C, 0% rain)"
+        "status": "Adjusted",
+        "title": "NYD Special Parkrun — Easy (5 km)",
+        "target": "Crisp 14.8 °C @ 08:00 (0% rain) · strictly easy aerobic cruise @ E 4:51.7–5:21.7/km (HR ≤145), no extra jogs"
       },
       {
         "date": "2027-01-02",
         "day": "Sat 2 Jan",
         "status": "As planned",
         "title": "Steady Parkrun + Light Gym B (7 km)",
-        "target": "Crisp 11.9–13.9 °C (0% rain) · relaxed parkrun w/ last km @ T 4:00.9–4:01.7/km (E 4:51.6–5:22.6/km) + lighter Gym B (2 sets, 3 RIR)"
+        "target": "Crisp 13.9 °C @ 08:00 (0% rain) · relaxed 4 km @ E 4:52.6–5:22.6/km + last 1 km @ T 4:01.7/km + lighter Gym B (2 sets, 3 RIR)"
       },
       {
         "date": "2027-01-03",
         "day": "Sun 3 Jan",
-        "status": "As planned",
-        "title": "Easy Long Run (13 km)",
-        "target": "Calm 13.1–16.7 °C (0% rain) · 13 km easy @ E 4:52.0–5:23.2/km to close Week 12"
+        "status": "Adjusted",
+        "title": "Easy Run or Rest (8 km)",
+        "target": "Calm 13.1–16.7 °C (0% rain) · trimmed to 8 km easy @ E 4:52.0–5:23.2/km (or full rest) to keep Week 12 at 50 km ahead of Week 13"
       }
     ]
   },
@@ -237,7 +237,7 @@
           "value": "32.95 / 50 km (65.9%)"
         }
       ],
-      "adaptation": "Running done for Thursday after banking crisp neuromuscular turnover before the storm front — scale PM HIIT back to optional light mobility so legs stay sharp for Saturday's steady parkrun."
+      "adaptation": "Running done for Thursday and PM HIIT skipped — Week 12 rebalanced (50 km preserved) to fit back-to-back parkruns: Fri 1 Jan NYD 5 km strictly easy (HR ≤145), Sat 2 Jan 7 km steady (4 km E + last km @ T) + lighter Gym B, and Sun 3 Jan trimmed 13 → 8 km easy (or full rest) ahead of Week 13."
     },
     {
       "id": "2026-12-30-recovery-social-7km-gym-a",
@@ -3008,15 +3008,15 @@
         {
           "date": "2027-01-01",
           "dow": 4,
-          "type": "rest",
-          "title": "New Year's Day: rest",
-          "planned_km": 0,
+          "type": "easy",
+          "title": "New Year's Day parkrun (easy)",
+          "planned_km": 5,
           "optional_km": 0,
-          "detail": "New Year's Day. Rest or easy swim/walk.",
+          "detail": "8:00 am NYD special parkrun — strictly easy @ {E} (Z1–Z2, HR ≤145; social cruise, no racing ahead of Saturday's parkrun and Week 13 TT2 build). Skip extra jogs either side.",
           "extras": [
             {
               "kind": "swim",
-              "text": "Optional: 20–30 min easy swim. Recovery only; skip if tired."
+              "text": "Optional: 15–20 min easy recovery swim only if legs feel fresh."
             }
           ],
           "actual_km": 0,
@@ -3029,7 +3029,7 @@
           "title": "parkrun steady",
           "planned_km": 7,
           "optional_km": 0,
-          "detail": "Lighter week. Relaxed parkrun with the last km @ {T}. Short jog either side.",
+          "detail": "Normal Saturday parkrun (down week, back-to-back after NYD). Relaxed @ {E} for 4 km with only the last 1 km @ {T} (Z3 cap HR ≤168) — resist racing early. 1 km jog either side.",
           "extras": [
             {
               "kind": "gym",
@@ -3042,11 +3042,11 @@
         {
           "date": "2027-01-03",
           "dow": 6,
-          "type": "long",
-          "title": "Long run",
-          "planned_km": 13,
+          "type": "easy",
+          "title": "Easy run (or full rest + sauna)",
+          "planned_km": 8,
           "optional_km": 0,
-          "detail": "13 km easy @ {E}. Absorb December's base work.",
+          "detail": "8 km easy @ {E} (trimmed from 13 km to keep Week 12 at 50 km after back-to-back parkruns — or take a full running rest day before Week 13's 71 km TT2 build if legs feel heavy after 6 straight days).",
           "extras": [
             {
               "kind": "sauna",
