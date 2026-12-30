@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-30 20:02 AEDT",
-  "today": "2026-12-30",
+  "updated_at": "2026-12-31 10:02 AEDT",
+  "today": "2026-12-31",
   "current_week": 12,
   "total_weeks": 22,
-  "days_to_golden_ticket": 73,
+  "days_to_golden_ticket": 72,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 430.3,
-    "block_runs": 61,
-    "current_week_actual_km": 25.88,
+    "block_km": 437.3,
+    "block_runs": 62,
+    "current_week_actual_km": 32.95,
     "current_week_planned_km": 50,
-    "rolling_7d_km": 46.0,
-    "rolling_28d_avg_km": 45.6
+    "rolling_7d_km": 53.1,
+    "rolling_28d_avg_km": 47.4
   },
   "checkpoints": [
     {
@@ -175,35 +175,70 @@
     }
   ],
   "current_call": {
-    "date": "2026-12-30",
-    "verdict": "As planned",
-    "headline": "7.02 km flush @ 123 bpm (0% Z3+) + 49m Gym A wraps clean Wed — Week 12 at 25.88 / 50 km",
-    "summary": "Evening wrap-up confirms a clean Wednesday recovery afternoon with zero extra volume after the morning double (combined load 56.5): 7.02 km windy morning run (06:04 start, refreshed 20.9 °C, DP 17.7 °C, 22.9 km/h NW wind; 5:17.6/km → 4:47.2/km EAP v2.0 acclim, avg HR 123.0 / max 141, 45.7% Z1 / 54.3% Z2 / 0.0% Z3–Z5, −4.40% decoupling, load 49.7) plus a low-HR 49 min Gym A catch-up (16 sets / 209 reps, HR 92/130, load 6.8). Week 12 sits past halfway at 25.88 / 50 km (51.8%), 4-week rolling avg is 45.58 km/wk run-only (47.25 km/wk incl. multi-sport), and block total reaches 430.23 km across 61 runs.",
+    "date": "2026-12-31",
+    "verdict": "Adjusted",
+    "headline": "7.07 km w/ 10 progressive pickups to 2:38.6/km done early — Week 12 hits 32.95 / 50 km",
+    "summary": "Thursday's 7 km run shifted to 06:06 ahead of midday gusts and rain, turning into a crisp 10-rep progressive pickups/strides ladder (7.07 km, 39:25 moving, 21.6 °C / DP 13.8 °C / 18.6 km/h wind; 5:34.2/km → 5:14.4/km EAP v2.0 acclim, avg HR 124 / max 165, 96.8% Z1–Z2 / 3.3% Z3 / 0.0% Z4–Z5, load 101.8, TE 2.6/2.3) topping out at 189 m @ 2:38.6/km (604 W). Week 12 climbs to 32.95 / 50 km (65.9%), 4-week rolling avg stands at 47.35 km/wk run-only, and block total hits 437.30 km across 62 runs. Running is done for Thursday with PM HIIT scaled back to optional easy mobility ahead of Saturday's steady parkrun.",
     "next_three_days": [
-      {
-        "date": "2026-12-31",
-        "day": "Thu 31 Dec",
-        "status": "As planned",
-        "title": "Thursday Social + HIIT (7 km)",
-        "target": "7 km easy (early AM 06:00–07:00 calm: 20.6–21.6 °C, E 4:54.9–5:27.9/km; midday gusty 48–50 km/h, E 5:02.6–5:35.2/km) + controlled PM HIIT (HR ≤155–160)"
-      },
       {
         "date": "2027-01-01",
         "day": "Fri 1 Jan",
         "status": "As planned",
         "title": "New Year's Day Rest",
-        "target": "Full running rest (optional 20–30 min easy swim; crisp 12.8 °C @ 07:00, 0% rain)"
+        "target": "Full running rest (optional 20–30 min easy swim; crisp 12.8–14.8 °C, 0% rain)"
       },
       {
         "date": "2027-01-02",
         "day": "Sat 2 Jan",
         "status": "As planned",
         "title": "Steady Parkrun + Light Gym B (7 km)",
-        "target": "Crisp 13.3–14.2 °C (0% rain) · relaxed parkrun w/ last km @ T 4:02.1–4:02.6/km + lighter Gym B (2 sets, 3 RIR)"
+        "target": "Crisp 11.9–13.9 °C (0% rain) · relaxed parkrun w/ last km @ T 4:00.9–4:01.7/km (E 4:51.6–5:22.6/km) + lighter Gym B (2 sets, 3 RIR)"
+      },
+      {
+        "date": "2027-01-03",
+        "day": "Sun 3 Jan",
+        "status": "As planned",
+        "title": "Easy Long Run (13 km)",
+        "target": "Calm 13.1–16.7 °C (0% rain) · 13 km easy @ E 4:52.0–5:23.2/km to close Week 12"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2026-12-31-progressive-pickups-strides-707km",
+      "date": "2026-12-31",
+      "week": 12,
+      "tag": "Strides Ladder",
+      "title": "7.07 km w/ 10 progressive pickups peaking at 2:38.6/km (96.8% Z1–Z2, load 101.8)",
+      "summary": "Moved Thursday's run early to 06:06 ahead of incoming midday gusts and afternoon rain: 7.07 km (7.06 km stream) in 39:25 moving / 41:11 elapsed (1 stop of 96 s, +13/−13 m, 21.6 °C, DP 13.8 °C, 18.6 km/h N wind), averaging 5:34.2/km watch → 5:14.4/km EAP v2.0 acclim (140.0 s penalty: altitude 67.2 s, heat 40.3 s, hills 17.0 s, wind 16.6 s, corners 0.5 s, thin_air −1.6 s), avg HR 124.0 / max 165 (50.5% Z1, 46.3% Z2, 3.3% Z3, 0.0% Z4–Z5), 168.2 spm, 331 W, 514 kcal, load 101.8, TE 2.6/2.3. After a 1.17 km easy warm-up (5:57.6/km, HR 108/121), the main block built through a 10-rep progressive pickups/strides ladder with 40–88 s jog recoveries: four moderate pickups (229–380 m @ 4:45.8–5:02.5/km), three brisk pickups (190–238 m @ 4:13.2–4:16.9/km), and three fast sprints — 171 m @ 2:57.5/km (535 W), 189 m @ 2:38.6/km (604 W, peaking 165 bpm on the jog), and 119 m @ 2:57.9/km (522 W) — closing with a 2.11 km easy cool-down (6:20.1/km, HR 125/160, final km 123.7 bpm).",
+      "metrics": [
+        {
+          "label": "Total Distance",
+          "value": "7.07 km (39:25 moving)"
+        },
+        {
+          "label": "Watch → EAP v2.0",
+          "value": "5:34.2 → 5:14.4/km acclim"
+        },
+        {
+          "label": "Peak Sprint",
+          "value": "189 m @ 2:38.6/km (604 W)"
+        },
+        {
+          "label": "Avg / Max HR",
+          "value": "124 / 165 bpm (96.8% Z1–Z2)"
+        },
+        {
+          "label": "Session Load / TE",
+          "value": "Load 101.8 · TE 2.6/2.3"
+        },
+        {
+          "label": "Week 12 Progress",
+          "value": "32.95 / 50 km (65.9%)"
+        }
+      ],
+      "adaptation": "Running done for Thursday after banking crisp neuromuscular turnover before the storm front — scale PM HIIT back to optional light mobility so legs stay sharp for Saturday's steady parkrun."
+    },
     {
       "id": "2026-12-30-recovery-social-7km-gym-a",
       "date": "2026-12-30",
@@ -2867,7 +2902,7 @@
       "phase": "dev",
       "planned_km": 50,
       "optional_km": 5,
-      "actual_km": 25.88,
+      "actual_km": 32.95,
       "down": true,
       "mark": null,
       "days": [
@@ -2958,8 +2993,17 @@
               "text": "HIIT class (PM): controlled metabolic conditioning (cap HR ≤155–160) so legs stay fresh for Saturday's key session."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 7.07,
+          "actual_runs": [
+            {
+              "km": 7.07,
+              "duration_min": 39.4,
+              "pace": "5:35/km",
+              "avg_hr": 124,
+              "elev_m": 13,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2027-01-01",
