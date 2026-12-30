@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 10:03 AEDT",
+  "updated_at": "2026-12-30 20:02 AEDT",
   "today": "2026-12-30",
   "current_week": 12,
   "total_weeks": 22,
@@ -177,29 +177,29 @@
   "current_call": {
     "date": "2026-12-30",
     "verdict": "As planned",
-    "headline": "7.02 km flush @ 123 bpm (0% Z3+) + 49m Gym A — Week 12 passes halfway (25.88 km)",
-    "summary": "Wednesday morning absorbed Tuesday evening's 6 × 800 m VO2 session with textbook control: 7.02 km windy morning run (06:04 start, 20.7 °C, 23.5 km/h wind; 5:17.6/km → 4:47.5/km EAP v2.0 acclim, avg HR 123.0 / max 141, 45.7% Z1 / 54.3% Z2 / 0.0% Z3–Z5, −4.40% decoupling, load 49.7) followed by a low-HR 49 min Gym A catch-up (16 sets / 209 reps, HR 92/130, load 6.8; combined load 56.5). Week 12 passes halfway at 25.88 / 50 km (51.8%), 4-week rolling avg stands at 45.58 km/wk run-only (47.25 km/wk incl. multi-sport), and block total reaches 430.23 km across 61 runs.",
+    "headline": "7.02 km flush @ 123 bpm (0% Z3+) + 49m Gym A wraps clean Wed — Week 12 at 25.88 / 50 km",
+    "summary": "Evening wrap-up confirms a clean Wednesday recovery afternoon with zero extra volume after the morning double (combined load 56.5): 7.02 km windy morning run (06:04 start, refreshed 20.9 °C, DP 17.7 °C, 22.9 km/h NW wind; 5:17.6/km → 4:47.2/km EAP v2.0 acclim, avg HR 123.0 / max 141, 45.7% Z1 / 54.3% Z2 / 0.0% Z3–Z5, −4.40% decoupling, load 49.7) plus a low-HR 49 min Gym A catch-up (16 sets / 209 reps, HR 92/130, load 6.8). Week 12 sits past halfway at 25.88 / 50 km (51.8%), 4-week rolling avg is 45.58 km/wk run-only (47.25 km/wk incl. multi-sport), and block total reaches 430.23 km across 61 runs.",
     "next_three_days": [
       {
         "date": "2026-12-31",
         "day": "Thu 31 Dec",
         "status": "As planned",
         "title": "Thursday Social + HIIT (7 km)",
-        "target": "7 km easy (early AM 06:00–07:00 calm: 19.9–21.1 °C, E 4:57.3–5:28.9/km; midday gusty 53–59 km/h) + controlled PM HIIT (HR ≤155–160)"
+        "target": "7 km easy (early AM 06:00–07:00 calm: 20.6–21.6 °C, E 4:54.9–5:27.9/km; midday gusty 48–50 km/h, E 5:02.6–5:35.2/km) + controlled PM HIIT (HR ≤155–160)"
       },
       {
         "date": "2027-01-01",
         "day": "Fri 1 Jan",
         "status": "As planned",
         "title": "New Year's Day Rest",
-        "target": "Full running rest (optional 20–30 min easy swim; crisp 14.4 °C @ 07:00, 0% rain)"
+        "target": "Full running rest (optional 20–30 min easy swim; crisp 12.8 °C @ 07:00, 0% rain)"
       },
       {
         "date": "2027-01-02",
         "day": "Sat 2 Jan",
         "status": "As planned",
         "title": "Steady Parkrun + Light Gym B (7 km)",
-        "target": "Crisp 12.0 °C @ 07:00 (0% rain) · relaxed parkrun w/ last km @ T 4:01.4/km + lighter Gym B (2 sets, 3 RIR)"
+        "target": "Crisp 13.3–14.2 °C (0% rain) · relaxed parkrun w/ last km @ T 4:02.1–4:02.6/km + lighter Gym B (2 sets, 3 RIR)"
       }
     ]
   },
@@ -210,7 +210,7 @@
       "week": 12,
       "tag": "Recovery + Gym",
       "title": "7.02 km recovery run @ 123 bpm (4:47.5 EAP, 0% Z3+) + 49m Gym A catch-up",
-      "summary": "Less than 11 hours after Tuesday evening's 12.02 km VO2 6 × 800 m session, Wednesday morning delivered a textbook easy absorb double with zero extra volume (combined load 56.5): 7.02 km in 37:09 moving (42:19 elapsed with three brief stops of 48/54/198 s, +77/−80 m, 20.7 °C, DP 17.0 °C, 23.5 km/h NW wind), averaging 5:17.6/km watch → 4:47.5/km EAP v2.0 acclim (211.5 s environmental penalty: hills 77.5 s, altitude 64.1 s, heat 46.0 s, wind 25.3 s, corners 0.1 s, thin_air −1.5 s). Heart rate never touched Z3: 123.0 bpm avg / 141 max (45.7% Z1, 54.3% Z2, 0.0% Z3–Z5), 175.5 spm, 363 W, load 49.7, TE 2.4/0.0, negative decoupling −4.40% (−7.18% excl. 2 min). Km splits (watch / EAP / HR): 5:24.9 / 4:58.5 (113) · 5:17.2 / 5:00.3 (121) · 5:31.3 / 4:53.1 (121) · 5:43.4 / 4:30.6 (+36 m, 128/141) · 4:47.0 / 4:45.1 (124) · 4:55.5 / 4:44.4 (128) · 5:22.2 / 4:38.3 (128). At 08:20, a controlled 49 min Gym A strength catch-up wrapped 16 sets / 209 reps at just 92 bpm avg / 130 max (load 6.8, TE 0.5/0.0).",
+      "summary": "Less than 11 hours after Tuesday evening's 12.02 km VO2 6 × 800 m session, Wednesday morning delivered a textbook easy absorb double with zero extra volume (combined load 56.5, clean afternoon/evening with no additional sessions): 7.02 km in 37:09 moving (42:19 elapsed with three brief stops of 48/54/198 s, +77/−80 m, refreshed 20.9 °C, DP 17.7 °C, 22.9 km/h NW wind), averaging 5:17.6/km watch → 4:47.2/km EAP v2.0 acclim (10 am snapshot: 4:47.5/km, 211.5 s penalty: hills 77.5 s, altitude 64.1 s, heat 46.0 s, wind 25.3 s, corners 0.1 s, thin_air −1.5 s). Heart rate never touched Z3: 123.0 bpm avg / 141 max (45.7% Z1, 54.3% Z2, 0.0% Z3–Z5), 175.5 spm, 363 W, load 49.7, TE 2.4/0.0, negative decoupling −4.40% (−7.18% excl. 2 min). Km splits (watch / EAP / HR): 5:24.9 / 4:58.5 (113) · 5:17.2 / 5:00.3 (121) · 5:31.3 / 4:53.1 (121) · 5:43.4 / 4:30.6 (+36 m, 128/141) · 4:47.0 / 4:45.1 (124) · 4:55.5 / 4:44.4 (128) · 5:22.2 / 4:38.3 (128). At 08:20, a controlled 49 min Gym A strength catch-up wrapped 16 sets / 209 reps at just 92 bpm avg / 130 max (load 6.8, TE 0.5/0.0).",
       "metrics": [
         {
           "label": "Morning Run",
@@ -218,7 +218,7 @@
         },
         {
           "label": "Watch → EAP v2.0",
-          "value": "5:17.6 → 4:47.5/km acclim"
+          "value": "5:17.6 → 4:47.2/km acclim"
         },
         {
           "label": "Avg / Max HR",
@@ -237,7 +237,7 @@
           "value": "25.88 / 50 km (51.8%)"
         }
       ],
-      "adaptation": "Skipped optional extra km and paired a 123 bpm flush with low-HR Gym A (combined load 56.5), keeping Week 12's 50 km down week cleanly past halfway ahead of Thursday's 7 km easy + controlled HIIT."
+      "adaptation": "Skipped optional extra km, paired a 123 bpm flush with low-HR Gym A (combined load 56.5), and closed with a clean evening — keeping Week 12's 50 km down week smoothly past halfway ahead of Thursday's 7 km easy + controlled HIIT."
     },
     {
       "id": "2026-12-29-track-vo2-6x800m-1202km",
