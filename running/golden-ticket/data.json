@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 10:14 AEDT",
+  "updated_at": "2026-12-31 20:01 AEDT",
   "today": "2026-12-31",
   "current_week": 12,
   "total_weeks": 22,
@@ -177,29 +177,29 @@
   "current_call": {
     "date": "2026-12-31",
     "verdict": "Adjusted",
-    "headline": "7.07 km w/ 10 progressive pickups to 2:38.6/km done early — Week 12 hits 32.95 / 50 km",
-    "summary": "Thursday's 7 km run shifted to 06:06 ahead of midday gusts and rain, turning into a crisp 10-rep progressive pickups/strides ladder (7.07 km, 39:25 moving, 21.6 °C / DP 13.8 °C / 18.6 km/h wind; 5:34.2/km → 5:14.4/km EAP v2.0 acclim, avg HR 124 / max 165, 96.8% Z1–Z2 / 3.3% Z3 / 0.0% Z4–Z5, load 101.8, TE 2.6/2.3) topping out at 189 m @ 2:38.6/km (604 W). Week 12 climbs to 32.95 / 50 km (65.9%), 4-week rolling avg stands at 47.35 km/wk run-only, and block total hits 437.30 km across 62 runs. PM HIIT is skipped Thursday and Week 12 is adjusted to fit back-to-back NYD + Saturday parkruns inside the 50 km down-week budget (Sun trimmed 13 → 8 km or optional rest) ahead of Week 13.",
+    "headline": "7.07 km pickups to 2:38.6/km + clean rest wraps NYE — back-to-back parkruns next",
+    "summary": "Evening wrap-up confirms a clean Thursday afternoon with PM HIIT skipped after the early 06:06 progressive pickups ladder (7.07 km, 39:25 moving, refreshed 20.2 °C / DP 12.8 °C / 12.9 km/h N wind; 5:34.2/km → 5:16.7/km EAP v2.0 acclim, avg HR 124 / max 165, 96.8% Z1–Z2 / 3.3% Z3 / 0.0% Z4–Z5, load 101.8, TE 2.6/2.3) topping out at 189 m @ 2:38.6/km (604 W). Week 12 sits at 32.95 / 50 km (65.9%), 4-week rolling avg is 47.35 km/wk run-only, and block total reaches 437.30 km across 62 runs — rolling straight into Fri NYD 5 km easy + Sat 7 km steady parkruns.",
     "next_three_days": [
       {
         "date": "2027-01-01",
         "day": "Fri 1 Jan",
         "status": "Adjusted",
         "title": "NYD Special Parkrun — Easy (5 km)",
-        "target": "Crisp 14.8 °C @ 08:00 (0% rain) · strictly easy aerobic cruise @ E 4:51.7–5:21.7/km (HR ≤145), no extra jogs"
+        "target": "Crisp 14.7 °C @ 08:00 (DP 8.4, 0% rain) · strictly easy cruise @ E 4:51.8–5:21.8/km (HR ≤145), no extra jogs"
       },
       {
         "date": "2027-01-02",
         "day": "Sat 2 Jan",
         "status": "As planned",
         "title": "Steady Parkrun + Light Gym B (7 km)",
-        "target": "Crisp 13.9 °C @ 08:00 (0% rain) · relaxed 4 km @ E 4:52.6–5:22.6/km + last 1 km @ T 4:01.7/km + lighter Gym B (2 sets, 3 RIR)"
+        "target": "Crisp 13.7 °C @ 08:00 (DP 10.1, 0% rain) · relaxed 4 km @ E 4:52.4–5:22.4/km + last 1 km @ T 4:01.6/km + lighter Gym B (2 sets, 3 RIR)"
       },
       {
         "date": "2027-01-03",
         "day": "Sun 3 Jan",
         "status": "Adjusted",
         "title": "Easy Run or Rest (8 km)",
-        "target": "Calm 13.1–16.7 °C (0% rain) · trimmed to 8 km easy @ E 4:52.0–5:23.2/km (or full rest) to keep Week 12 at 50 km ahead of Week 13"
+        "target": "Calm 13.3–17.1 °C (0% rain) · trimmed to 8 km easy @ E 4:52.3–5:23.5/km (or full rest) to keep Week 12 at 50 km ahead of Week 13"
       }
     ]
   },
@@ -210,7 +210,7 @@
       "week": 12,
       "tag": "Strides Ladder",
       "title": "7.07 km w/ 10 progressive pickups peaking at 2:38.6/km (96.8% Z1–Z2, load 101.8)",
-      "summary": "Moved Thursday's run early to 06:06 ahead of incoming midday gusts and afternoon rain: 7.07 km (7.06 km stream) in 39:25 moving / 41:11 elapsed (1 stop of 96 s, +13/−13 m, 21.6 °C, DP 13.8 °C, 18.6 km/h N wind), averaging 5:34.2/km watch → 5:14.4/km EAP v2.0 acclim (140.0 s penalty: altitude 67.2 s, heat 40.3 s, hills 17.0 s, wind 16.6 s, corners 0.5 s, thin_air −1.6 s), avg HR 124.0 / max 165 (50.5% Z1, 46.3% Z2, 3.3% Z3, 0.0% Z4–Z5), 168.2 spm, 331 W, 514 kcal, load 101.8, TE 2.6/2.3. After a 1.17 km easy warm-up (5:57.6/km, HR 108/121), the main block built through a 10-rep progressive pickups/strides ladder with 40–88 s jog recoveries: four moderate pickups (229–380 m @ 4:45.8–5:02.5/km), three brisk pickups (190–238 m @ 4:13.2–4:16.9/km), and three fast sprints — 171 m @ 2:57.5/km (535 W), 189 m @ 2:38.6/km (604 W, peaking 165 bpm on the jog), and 119 m @ 2:57.9/km (522 W) — closing with a 2.11 km easy cool-down (6:20.1/km, HR 125/160, final km 123.7 bpm).",
+      "summary": "Moved Thursday's run early to 06:06 ahead of incoming midday gusts and afternoon rain, followed by a clean evening rest (no additional sessions): 7.07 km (7.06 km stream) in 39:25 moving / 41:11 elapsed (1 stop of 96 s, +13/−13 m, refreshed 20.2 °C, DP 12.8 °C, 12.9 km/h N wind), averaging 5:34.2/km watch → 5:16.7/km EAP v2.0 acclim (10 am forecast snapshot: 5:14.4/km, 140.0 s penalty: altitude 67.2 s, heat 40.3 s, hills 17.0 s, wind 16.6 s, corners 0.5 s, thin_air −1.6 s), avg HR 124.0 / max 165 (50.5% Z1, 46.3% Z2, 3.3% Z3, 0.0% Z4–Z5), 168.2 spm, 331 W, 514 kcal, load 101.8, TE 2.6/2.3. After a 1.17 km easy warm-up (5:57.6/km, HR 108/121), the main block built through a 10-rep progressive pickups/strides ladder with 40–88 s jog recoveries: four moderate pickups (229–380 m @ 4:45.8–5:02.5/km), three brisk pickups (190–238 m @ 4:13.2–4:16.9/km), and three fast sprints — 171 m @ 2:57.5/km (535 W), 189 m @ 2:38.6/km (604 W, peaking 165 bpm on the jog), and 119 m @ 2:57.9/km (522 W) — closing with a 2.11 km easy cool-down (6:20.1/km, HR 125/160, final km 123.7 bpm).",
       "metrics": [
         {
           "label": "Total Distance",
@@ -218,7 +218,7 @@
         },
         {
           "label": "Watch → EAP v2.0",
-          "value": "5:34.2 → 5:14.4/km acclim"
+          "value": "5:34.2 → 5:16.7/km acclim"
         },
         {
           "label": "Peak Sprint",
@@ -237,7 +237,7 @@
           "value": "32.95 / 50 km (65.9%)"
         }
       ],
-      "adaptation": "Running done for Thursday and PM HIIT skipped — Week 12 rebalanced (50 km preserved) to fit back-to-back parkruns: Fri 1 Jan NYD 5 km strictly easy (HR ≤145), Sat 2 Jan 7 km steady (4 km E + last km @ T) + lighter Gym B, and Sun 3 Jan trimmed 13 → 8 km easy (or full rest) ahead of Week 13."
+      "adaptation": "Clean Thursday wrap with PM HIIT skipped — Week 12 rebalanced (50 km preserved) to fit back-to-back parkruns: Fri 1 Jan NYD 5 km strictly easy (HR ≤145), Sat 2 Jan 7 km steady (4 km E + last km @ T) + lighter Gym B, and Sun 3 Jan trimmed 13 → 8 km easy (or full rest) ahead of Week 13."
     },
     {
       "id": "2026-12-30-recovery-social-7km-gym-a",
