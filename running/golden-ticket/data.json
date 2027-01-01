@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-01 20:02 AEDT",
-  "today": "2027-01-01",
+  "updated_at": "2027-01-02 10:02 AEDT",
+  "today": "2027-01-02",
   "current_week": 12,
   "total_weeks": 22,
-  "days_to_golden_ticket": 71,
+  "days_to_golden_ticket": 70,
   "goal": {
     "date": "2027-03-14",
     "event": "Armidale Running Festival — Golden Ticket (Sat 13 Mar: 1k+1k+1k+3k+5k+10k; Sun 14 Mar: Half Marathon)",
@@ -128,12 +128,12 @@
     }
   },
   "summary": {
-    "block_km": 442.4,
-    "block_runs": 63,
-    "current_week_actual_km": 37.98,
+    "block_km": 447.4,
+    "block_runs": 64,
+    "current_week_actual_km": 42.98,
     "current_week_planned_km": 40,
-    "rolling_7d_km": 51.8,
-    "rolling_28d_avg_km": 48.6
+    "rolling_7d_km": 43.0,
+    "rolling_28d_avg_km": 46.1
   },
   "checkpoints": [
     {
@@ -175,18 +175,11 @@
     }
   ],
   "current_call": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "verdict": "Adjusted",
-    "headline": "5.03 km NYD parkrun (4:09.0 EAP, 0% Z4–Z5) + clean PM rest — Sat 5 km easy next",
-    "summary": "Evening wrap-up confirms a clean New Year's Day afternoon (no extra sessions) following the crisp negative-split 5.03 km parkrun (22:19.4, 15.2 °C / DP 6.9 °C / 9.8 km/h wind; 4:26.1/km → 4:09.0/km EAP v2.0 acclim, avg HR 143 / max 158, 4.2% Z1 / 79.8% Z2 / 16.0% Z3 / 0.0% Z4–Z5, load 86.6, +2.33% decoupling) building from 4:46.4 down to 3:58.5 (3:50.9 EAP) on the final km — plus the late NYE brisk walk (1.66 km, 10.8 m, load 17.9). Week 12 sits at 37.98 / 40 km (95.0%), 4-week rolling avg 48.61 km/wk run-only, block total 442.33 km across 63 runs.",
+    "headline": "5.00 km parkrun @ 3:49.4 EAP / 149 bpm (0% Z4–Z5!) — Wk 12 wraps at 42.99 km",
+    "summary": "Saturday's 08:03 parkrun delivered a striking aerobic efficiency jump: 5.00 km in 20:25.9 (14.3 °C / DP 9.6 °C / 13.1 km/h E wind; 4:05.1/km → 3:49.4/km EAP v2.0 acclim, eq 19:07.3) at just 148.6 bpm avg / 166 max (0.0% Z4–Z5, load 91.5) — ~13 bpm lower than the comparable 16 Dec 5.02 km @ 3:47.9 EAP (162 bpm). Closing km 5 hit 3:39.2 (3:32.1 EAP @ 162 bpm). Week 12 wraps at 42.99 / 40 km (6 runs, load 684.5), 4-week avg 46.10 km/wk run-only, and block total 447.34 km (64 runs). Gym B skipped Saturday to hit Sunday's full rest and Week 13's 71 km TT2 build fresh.",
     "next_three_days": [
-      {
-        "date": "2027-01-02",
-        "day": "Sat 2 Jan",
-        "status": "Adjusted",
-        "title": "Parkrun Easy — Recovery (5 km)",
-        "target": "Crisp 13.9 °C @ 08:00 (DP 10.7, 0% rain) · 5 km strictly easy @ E 4:52.6–5:22.7/km (HR ≤145), no extra jogs; skip Gym B unless fresh"
-      },
       {
         "date": "2027-01-03",
         "day": "Sun 3 Jan",
@@ -199,11 +192,53 @@
         "day": "Mon 4 Jan",
         "status": "As planned",
         "title": "Easy Aerobic Double (7 + 5 km)",
-        "target": "Week 13 opener · 13.8–16.4 °C AM (0% rain), E 4:52.4–5:23.7/km (PM 5 km optional)"
+        "target": "Week 13 opener · 13.7–15.9 °C AM (0% rain), E 4:52.3–5:23.4/km (PM 5 km optional; 78% PM rain)"
+      },
+      {
+        "date": "2027-01-05",
+        "day": "Tue 5 Jan",
+        "status": "As planned",
+        "title": "Track: Pre-TT2 Threshold 3 × 2 km (12 km)",
+        "target": "Calm 13.1–17.3 °C (0% rain) · 3 × 2 km @ T 4:01.5–4:02.7/km (90 s jog, Z3 cap HR ≤168) + crisp Gym A"
       }
     ]
   },
   "reports": [
+    {
+      "id": "2027-01-02-parkrun-efficiency-jump-500km",
+      "date": "2027-01-02",
+      "week": 12,
+      "tag": "Aerobic Jump",
+      "title": "5.00 km parkrun @ 3:49.4 EAP / 149 bpm (−13 bpm vs 16 Dec, 0% Z4–Z5)",
+      "summary": "Saturday's 08:03 parkrun turned from a planned easy cruise into a sharp, controlled progression that highlighted a major aerobic efficiency step: 5.00 km in 20:25.9 (0 pauses, +37/−43 m, 14.3 °C, DP 9.6 °C, 13.1 km/h E wind), averaging 4:05.1/km watch → 3:49.4/km EAP v2.0 acclim (eq 19:07.3, 78.7 s penalty: altitude 35.8 s, hills 32.9 s, wind 6.6 s, heat 4.2 s, corners 0.4 s, thin_air −1.1 s), avg HR 148.6 / max 166 (4.6% Z1, 58.4% Z2, 36.9% Z3, 0.0% Z4–Z5), 175.5 spm, 465 W, 351 kcal, load 91.5, TE 3.1/0.0, decoupling +6.19% across the negative split. Km splits (watch / EAP / HR): km 1 4:18.3 / 4:04.6 (129.7/142) · km 2 4:09.2 / 3:53.7 (147.1/151) · km 3 4:26.6 / 3:51.8 (151.9/157) · km 4 3:52.2 / 3:44.7 (154.9/159) · km 5 3:39.2 / 3:32.1 (162.1/166). Compared with 16 Dec's 5.02 km (3:47.9 EAP @ 162 bpm avg), average heart rate sat ~13 bpm lower at virtually the same adjusted pace — not an all-out TT, so VDOT 56.0 holds until Sat 9 Jan TT2.",
+      "metrics": [
+        {
+          "label": "Distance / Time",
+          "value": "5.00 km (20:25.9)"
+        },
+        {
+          "label": "Watch → EAP v2.0",
+          "value": "4:05.1 → 3:49.4/km acclim"
+        },
+        {
+          "label": "Closing km 5",
+          "value": "3:39.2 (3:32.1 EAP @ 162)"
+        },
+        {
+          "label": "Avg / Max HR",
+          "value": "149 / 166 bpm (0% Z4–Z5)"
+        },
+        {
+          "label": "Session Load / TE",
+          "value": "Load 91.5 · TE 3.1/0.0"
+        },
+        {
+          "label": "Week 12 Total",
+          "value": "42.99 / 40 km (6 runs)"
+        }
+      ],
+      "adaptation": "Back-to-back tempo parkruns capped off Week 12 at 42.99 km (still well under budget for a down week). Gym B is skipped today and Sunday's full rest locks in ahead of Week 13's 71 km TT2 build (Mon easy double + Tue 3 × 2 km @ T)."
+    },
     {
       "id": "2027-01-01-nyd-parkrun-progression-503km",
       "date": "2027-01-01",
@@ -2937,7 +2972,7 @@
       "phase": "dev",
       "planned_km": 40,
       "optional_km": 5,
-      "actual_km": 37.98,
+      "actual_km": 42.98,
       "down": true,
       "mark": null,
       "days": [
@@ -3080,8 +3115,17 @@
               "text": "Gym B (PM, lighter): step-ups, hip thrust, straight-leg calf raise, core stability."
             }
           ],
-          "actual_km": 0,
-          "actual_runs": []
+          "actual_km": 5.0,
+          "actual_runs": [
+            {
+              "km": 5.0,
+              "duration_min": 20.4,
+              "pace": "4:05/km",
+              "avg_hr": 149,
+              "elev_m": 37,
+              "surface": "Road"
+            }
+          ]
         },
         {
           "date": "2027-01-03",
